@@ -116,6 +116,9 @@ select pg_temp.ok(pg_temp.try('update public.departments set summary = summary w
 select pg_temp.ok(pg_temp.try('update public.departments set summary = summary where code = ''DTIS''') = 1, 'department manager can edit their own department') \g /dev/null
 select pg_temp.ok((public.complaint_report('2000-01-01', '2999-01-01') ->> 'total')::int = (select count(*) from public.complaints), 'department manager report covers only their complaints') \g /dev/null
 
+select pg_temp.ok(pg_temp.try('insert into public.departments (slug, code, name) values (''t-x'', ''TX'', ''T department'')') = -1, 'department manager cannot create departments') \g /dev/null
+select pg_temp.ok(pg_temp.try('delete from public.departments') < 1, 'department manager cannot delete departments') \g /dev/null
+
 -- Complaint workflow -----------------------------------------------------------------
 select pg_temp.become('aaaaaaaa-0000-0000-0000-000000000007') \g /dev/null
 select pg_temp.ok(pg_temp.try('update public.complaints set description = ''changed by staff'' where reference = ''RLM-2026-TESTAAA''') = -1, 'staff cannot rewrite what a resident reported') \g /dev/null
