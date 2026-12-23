@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "@/i18n/link";
 import { Banknote, Briefcase, FileSearch, FileText, Megaphone, MessageSquareWarning, SearchCheck, TriangleAlert } from "lucide-react";
 import { HomeHero, type Announcement } from "@/components/site/home-hero";
