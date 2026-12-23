@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "@/i18n/link";
 import { Banknote, Briefcase, FileSearch, FileText, Megaphone, MessageSquareWarning, SearchCheck, TriangleAlert } from "lucide-react";
 import { HomeHero, type Announcement } from "@/components/site/home-hero";
-import { BankingDetails } from "@/components/site/banking-details";
+import { BankingCard } from "@/components/site/banking-details";
 import { PlacesMap } from "@/components/site/map/municipal-map";
 import { NewsMagazine } from "@/components/site/news/news-magazine";
 import { AlertItem, NoticeItem, TenderItem } from "@/components/site/rows";
@@ -89,11 +89,6 @@ export default async function HomePage() {
         </section>
       ) : null}
 
-      <div id="pay" className="wrap mt-14 scroll-mt-28 md:mt-20">
-        <SectionTitle action={{ href: "/pay-account", label: t("How to pay") }}>{t("Pay your municipal account")}</SectionTitle>
-        <BankingDetails className="mt-7" />
-      </div>
-
       <section className="wrap mt-20 grid gap-x-16 gap-y-12 md:mt-28 lg:grid-cols-[1.05fr_1fr] lg:items-center">
         <div className="relative pb-10 pr-8 sm:pr-24">
           <Image src="/images/municipal-offices.jpg" alt={t("Missionary Mpheni House, the head office of the municipality")} width={1100} height={790} sizes="(min-width: 1024px) 48vw, 100vw" className="aspect-4/3 w-full object-cover" />
@@ -125,16 +120,19 @@ export default async function HomePage() {
               ))}
             </ul>
           </div>
-          <aside className="self-start bg-navy-900 p-8 text-white">
-            <h2 className="text-2xl font-semibold leading-tight">{t("Something not working?")}</h2>
-            <p className="mt-3 text-navy-100">{t("Log a water, electricity, road, refuse or sewer problem. You get a reference number to follow its progress.")}</p>
-            <LinkButton href="/customer-care/report" variant="gold" className="mt-6 w-full">{t("Report a problem")}</LinkButton>
-            <LinkButton href="/customer-care/track" variant="outlineLight" className="mt-3 w-full">{t("Track a complaint")}</LinkButton>
-            <p className="mt-7 border-t border-white/20 pt-5 text-sm text-navy-100">{rich("Prefer to call? Phone <phone>{number}</phone> and choose option 2, or use the <directory>contact directory</directory>.", {
-              phone: (x) => <a className="tabular font-semibold text-white underline" href={telHref(settings.customer_care)}>{x}</a>,
-              directory: (x) => <Link href="/contact/directory" className="font-semibold text-white underline">{x}</Link>,
-            }, { number: settings.customer_care })}</p>
-          </aside>
+          <div className="grid gap-6 self-start sm:max-lg:grid-cols-2">
+            <aside className="bg-navy-900 p-8 text-white">
+              <h2 className="text-2xl font-semibold leading-tight">{t("Something not working?")}</h2>
+              <p className="mt-3 text-navy-100">{t("Log a water, electricity, road, refuse or sewer problem. You get a reference number to follow its progress.")}</p>
+              <LinkButton href="/customer-care/report" variant="gold" className="mt-6 w-full">{t("Report a problem")}</LinkButton>
+              <LinkButton href="/customer-care/track" variant="outlineLight" className="mt-3 w-full">{t("Track a complaint")}</LinkButton>
+              <p className="mt-7 border-t border-white/20 pt-5 text-sm text-navy-100">{rich("Prefer to call? Phone <phone>{number}</phone> and choose option 2, or use the <directory>contact directory</directory>.", {
+                phone: (x) => <a className="tabular font-semibold text-white underline" href={telHref(settings.customer_care)}>{x}</a>,
+                directory: (x) => <Link href="/contact/directory" className="font-semibold text-white underline">{x}</Link>,
+              }, { number: settings.customer_care })}</p>
+            </aside>
+            <BankingCard />
+          </div>
         </div>
       </section>
 

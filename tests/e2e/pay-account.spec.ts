@@ -20,10 +20,10 @@ for (const [language, name] of Object.entries(labels)) test(`the bank details ar
   expect(errors).toEqual([]);
 });
 
-for (const language of Object.keys(labels)) test(`the copy buttons copy the exact numbers one after the other in ${language}`, async ({ page, context }) => {
+for (const path of ["", "/pay-account"]) for (const language of Object.keys(labels)) test(`the copy buttons copy the exact numbers one after the other on /${language}${path}`, async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto(`/${language}/pay-account`);
-  const buttons = page.locator("main section dl button"), place = () => buttons.evaluateAll((all) => all.map((b) => JSON.stringify(b.getBoundingClientRect())));
+  await page.goto(`/${language}${path}`);
+  const buttons = page.getByRole("region", { name: labels[language as keyof typeof labels], exact: true }).getByRole("button"), place = () => buttons.evaluateAll((all) => all.map((b) => { const r = b.getBoundingClientRect(); return [r.x + scrollX, r.y + scrollY, r.width, r.height].map(Math.round).join(); }));
   const before = await place();
   // No pause between the taps: a button that moves after the first tap would miss the second one.
   for (const [i, value] of ["033054657", "017045", "033054657", "017045"].entries()) {
