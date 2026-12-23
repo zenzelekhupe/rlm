@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { expectNoSidewaysScroll, session, watchErrors } from "./helpers";
 
-const main = ["/", "/about", "/about/leadership", "/about/municipal-manager", "/about/council", "/departments", "/services", "/customer-care", "/customer-care/report", "/customer-care/track", "/tenders", "/vacancies", "/news", "/notices", "/documents", "/idp", "/budgets-and-reports", "/participation", "/tourism", "/business", "/projects", "/service-alerts", "/contact", "/privacy-and-paia", "/accessibility", "/image-credits", "/search?q=water", "/contact/directory", "/contact/directory?topic=Emergencies", "/facilities", "/facilities?kind=cemetery", "/libraries", "/gallery", "/tenders/archive", "/tenders/archive?category=bid_award", "/tourism/plan-your-visit", "/documents?category=policy", "/services/waste-disposal", "/departments/community-development"];
+const main = ["/", "/about", "/about/leadership", "/about/municipal-manager", "/about/council", "/departments", "/services", "/customer-care", "/customer-care/report", "/customer-care/track", "/tenders", "/vacancies", "/news", "/news?topic=all", "/news?topic=projects", "/news?topic=events", "/news?topic=community", "/news?topic=tenders", "/news?topic=vacancies", "/news?topic=notices", "/news/thabang-rampou-elected-executive-mayor-of-rustenburg", "/news/led-connect-brings-business-licensing-online", "/projects/phatsima-bulk-water-supply", "/notices", "/documents", "/idp", "/budgets-and-reports", "/participation", "/tourism", "/business", "/projects", "/service-alerts", "/contact", "/privacy-and-paia", "/accessibility", "/image-credits", "/search?q=water", "/contact/directory", "/contact/directory?topic=Emergencies", "/facilities", "/facilities?kind=cemetery", "/libraries", "/gallery", "/tenders/archive", "/tenders/archive?category=bid_award", "/tourism/plan-your-visit", "/documents?category=policy", "/services/waste-disposal", "/departments/community-development"];
 const admin = ["/admin", "/admin/complaints", "/admin/messages", "/admin/reports", "/admin/users", "/admin/audit", "/admin/settings", ...["news", "notices", "alerts", "tenders", "vacancies", "documents", "departments", "leaders", "councillors", "projects", "participation", "tourism", "services", "facilities", "contacts", "sections", "statistics", "photos", "listings"].flatMap((r) => [`/admin/content/${r}`, `/admin/content/${r}/new`])];
 
 async function check(page: import("@playwright/test").Page, path: string, axe: boolean) {
@@ -32,7 +32,7 @@ test.describe("public pages", () => {
       expect(results.filter(([, s]) => s !== 200)).toEqual([]);
     }
     // One detail page of every kind is also opened in the browser.
-    for (const kind of ["departments", "services", "tenders", "vacancies", "news", "notices", "documents", "tourism"]) {
+    for (const kind of ["departments", "services", "tenders", "vacancies", "news", "notices", "documents", "tourism", "projects", "participation"]) {
       const path = paths.find((p) => p.startsWith(`/${kind}/`))!;
       await page.goto(path);
       await expect(page.locator("h1")).toHaveCount(1);

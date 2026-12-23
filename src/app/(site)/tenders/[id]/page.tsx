@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
+import { NewsFooter } from "@/components/site/news/article";
 import { FileLink } from "@/components/site/files";
 import { Countdown, TenderStatus } from "@/components/site/rows";
 import { DemoBadge, EmptyState, Facts, PageHeader, RichText } from "@/components/ui";
@@ -47,6 +48,7 @@ export default async function TenderPage({ params }: PageProps<"/tenders/[id]">)
           {t.source_url ? <p className="mt-5 text-sm text-muted">Check the <a href={t.source_url} className="text-link">official tender page</a> for changes before you bid.</p> : null}
         </aside>
       </div>
+      <div className="wrap"><NewsFooter id={t.id} path={`/tenders/${t.id}`} title={t.title} category="tenders" /></div>
     </>
   );
 }

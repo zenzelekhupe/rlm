@@ -82,3 +82,19 @@ export const roles: Record<Enums<"app_role">, string> = {
 export function effectiveTenderStatus(t: { tender_status: Enums<"tender_status">; closing_at: string }): Enums<"tender_status"> {
   return t.tender_status === "open" && new Date(t.closing_at) <= new Date() ? "closed" : t.tender_status;
 }
+
+/** The magazine categories, in the order of the filter bar. Staff choose one of the editorial ones for a story. */
+export const newsCategories = [
+  { key: "municipal", label: "Municipal News" },
+  { key: "community", label: "Community" },
+  { key: "projects", label: "Projects & Development" },
+  { key: "events", label: "Events" },
+  { key: "notices", label: "Public Notices" },
+  { key: "vacancies", label: "Vacancies" },
+  { key: "tenders", label: "Tenders" },
+] as const;
+export type NewsCategory = (typeof newsCategories)[number]["key"];
+/** Vacancies and tenders come from their own records, so a story cannot use those two. */
+export const storyCategories = newsCategories.filter((c) => c.key !== "vacancies" && c.key !== "tenders").map((c) => c.label);
+export const newsCategoryLabel = (key: string) => newsCategories.find((c) => c.key === key)?.label ?? "";
+export const newsCategoryKey = (label: string): NewsCategory => newsCategories.find((c) => c.label === label)?.key ?? "municipal";

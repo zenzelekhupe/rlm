@@ -6,7 +6,7 @@ This is a development preview. It does not replace https://www.rustenburg.gov.za
 
 ## What it does
 
-- **Public website:** news, notices, service alerts, tenders, vacancies, a library of more than 2,000 official documents, a tender archive, services, departments, leadership, council, libraries and facilities, IDP, budgets, tourism, projects, photo gallery, search and a contact directory.
+- **Public website:** a news magazine with a slideshow and categories, notices, service alerts, tenders, vacancies, a library of more than 2,000 official documents, a tender archive, services, departments, leadership, council, libraries and facilities, IDP, budgets, tourism, projects, photo gallery, search and a contact directory.
 - **Customer care:** residents report a problem with photos, receive a reference number and follow the progress.
 - **Administration at `/admin`:** seven staff roles, complaint handling, publishing, document versions, reports, users, settings and an audit log.
 
@@ -51,6 +51,8 @@ The browser tests need the local database and the test staff from `scripts/seed-
 | `supabase/seed.sql` | Published content, with the source of each record |
 | `supabase/seed_official.sql` | Services, facilities, contacts, council and other facts brought over from the official website |
 | `supabase/seed_official_documents.sql` | The document library and tender archive, linked to the official files |
+| `supabase/seed_news_magazine.sql` | Categories, photos, captions and links of the news stories |
+| `src/content/file-photos.ts` | Which file photo a notice, project, meeting, vacancy or tender gets |
 | `supabase/seed_demo.sql` | Clearly labelled demonstration complaints |
 | `supabase/preview/schema.sql` | Read-only copy of the content tables for online previews |
 

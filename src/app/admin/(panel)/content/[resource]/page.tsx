@@ -13,6 +13,8 @@ import { staffDb } from "@/lib/supabase/server";
 
 type Props = { params: Promise<{ resource: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
 const SIZE = 20;
+/** A published story with a future date stays hidden until that moment. */
+const isScheduled = (row: Record<string, unknown>) => typeof row.published_at === "string" && new Date(row.published_at) > new Date();
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: findResource((await params).resource)?.title };
@@ -40,7 +42,7 @@ export default async function ResourceList({ params, searchParams }: Props) {
     if (v === null || v === undefined || v === "") return <span className="text-muted">Not set</span>;
     if (c.kind === "date") return <span className="whitespace-nowrap">{formatShortDate(String(v))}</span>;
     if (c.kind === "datetime") return <span className="whitespace-nowrap">{formatDateTime(String(v))}</span>;
-    if (c.kind === "status") return <PublishBadge status={String(v)} />;
+    if (c.kind === "status") return v === "published" && isScheduled(row) ? <Badge tone="gold">Scheduled</Badge> : <PublishBadge status={String(v)} />;
     if (c.kind === "label") return c.labels?.[String(v)] ?? String(v);
     return String(v);
   };

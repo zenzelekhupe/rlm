@@ -15,6 +15,7 @@ export default defineConfig({
     { name: "desktop", testMatch: /pages\.spec\.ts/, use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } }, dependencies: ["setup"] },
     { name: "tablet", testMatch: /pages\.spec\.ts/, use: { ...devices["Desktop Chrome"], viewport: { width: 820, height: 1180 }, hasTouch: true }, dependencies: ["setup"] },
     { name: "mobile", testMatch: /pages\.spec\.ts/, use: devices["Pixel 7"], dependencies: ["setup"] },
-    { name: "journeys", testMatch: /(residents|admin|roles)\.spec\.ts/, use: { ...devices["Desktop Chrome"], viewport: { width: 1360, height: 900 } }, dependencies: ["setup"] },
+    { name: "journeys", testMatch: /(residents|admin|roles|news)\.spec\.ts/, use: { ...devices["Desktop Chrome"], viewport: { width: 1360, height: 900 } }, dependencies: ["setup"] },
+    { name: "news on a phone", testMatch: /news\.spec\.ts/, use: devices["Pixel 7"], dependencies: ["setup"] },
   ],
 });

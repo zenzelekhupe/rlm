@@ -90,3 +90,9 @@
 @media print {
   header, footer, nav, form, .no-print { display: none !important; }
 }
+
+/* News magazine */
+.news-progress { animation: news-progress linear both; }
+@keyframes news-progress { from { transform: scaleX(0); } }
+.news-scroll { scrollbar-width: thin; scrollbar-color: var(--color-navy-200) transparent; }
+.news-body > p:first-child::first-letter { float: left; padding: 0.08em 0.12em 0 0; font-family: var(--font-sans); font-size: 3.4em; font-weight: 650; line-height: 0.82; color: var(--color-navy-800); }

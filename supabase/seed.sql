@@ -138,27 +138,27 @@ Cllr Thabang David Rampou was elected Executive Mayor unopposed. Council also el
 
 Rustenburg''s council has 90 members: 45 ward councillors, elected directly by residents of each ward, and 45 councillors elected through proportional representation.
 
-The minutes of the inaugural meeting are available in the document library.', 'Council', '2026-11-24 16:00+02', '/images/plein-street.jpg', 'Historic white gabled building on Plein Street in central Rustenburg', true, 'https://www.rustenburg.gov.za/', 'published'),
+The minutes of the inaugural meeting are available in the document library.', 'Municipal News', '2026-11-24 16:00+02', '/images/plein-street.jpg', 'Historic white gabled building on Plein Street in central Rustenburg', true, 'https://www.rustenburg.gov.za/', 'published'),
   ('led-connect-brings-business-licensing-online', 'LED Connect brings business licensing online', 'Business owners can apply for licences and permits through LED Connect, the municipality''s online business support platform.', 'LED Connect is the municipality''s digital platform for business licensing and permitting. It lets business owners start an application online and find support from the Local Economic Development directorate.
 
 The municipality describes itself as the only municipality in North West gazetted as a Business Licensing Authority.
 
-To use the service, visit rustenburgconnect.com. For help with an application, call Enterprise Development on 014 590 3054 during office hours.', 'Business', '2026-12-10 09:00+02', '/images/municipal-offices.jpg', 'Missionary Mpheni House, the municipal head office', false, 'https://rustenburgconnect.com/index.php', 'published'),
+To use the service, visit rustenburgconnect.com. For help with an application, call Enterprise Development on 014 590 3054 during office hours.', 'Municipal News', '2026-12-10 09:00+02', '/images/municipal-offices.jpg', 'Missionary Mpheni House, the municipal head office', false, 'https://rustenburgconnect.com/index.php', 'published'),
   ('executive-mayor-meets-business-owners-at-the-old-town-hall', 'Executive Mayor meets business owners at the Old Town Hall', 'The Executive Mayor invited business owners to a meeting on 9 December under the theme "A Clean, Safe and Working Rustenburg".', 'The Executive Mayor invited Rustenburg''s business owners to the Old Town Hall on 9 December at 18h00.
 
 The meeting was held under the theme "A Clean, Safe and Working Rustenburg: Rebuilding Trust, Delivering Services".
 
-Businesses that want to raise a matter with the municipality can contact the Local Economic Development directorate on 014 590 3528.', 'Business', '2026-12-04 10:00+02', null, null, false, 'https://www.rustenburg.gov.za/', 'published'),
+Businesses that want to raise a matter with the municipality can contact the Local Economic Development directorate on 014 590 3528.', 'Municipal News', '2026-12-04 10:00+02', null, null, false, 'https://www.rustenburg.gov.za/', 'published'),
   ('lethabong-residents-meet-internal-roads-maintenance-contractor', 'Lethabong residents meet internal roads maintenance contractor', 'Residents of wards 27 and 28 were invited to the B. Tause Community Hall for the introduction of the internal roads maintenance contractor.', 'The municipality invited residents of wards 27 and 28 in Lethabong to a community meeting at the B. Tause Community Hall on 3 December 2026 at 16h00.
 
 The purpose of the meeting was to introduce the contractor appointed for internal roads maintenance in the area.
 
-To report a pothole or a damaged road anywhere in the municipality, log it with customer care or call Roads and Stormwater on 014 590 3066.', 'Service delivery', '2026-12-01 09:00+02', null, null, false, 'https://www.rustenburg.gov.za/', 'published'),
+To report a pothole or a damaged road anywhere in the municipality, log it with customer care or call Roads and Stormwater on 014 590 3066.', 'Projects & Development', '2026-12-01 09:00+02', null, null, false, 'https://www.rustenburg.gov.za/', 'published'),
   ('council-starts-work-on-the-2027-to-2032-integrated-development-plan', 'Council starts work on the 2027 to 2032 Integrated Development Plan', 'The process plan for the next five-year IDP, budget and performance management cycle has been published.', 'Rustenburg has begun preparing the Integrated Development Plan that will guide municipal spending and projects from 2027 to 2032.
 
 The process plan sets out how the IDP, the budget and the performance management system will be prepared, and when residents and organisations can take part. The IDP Representative Forum is the main meeting place for stakeholders.
 
-The process plan and Notice 41 of 2026 can be read in the document library. For questions, contact the IDP unit on 014 590 3251.', 'Planning', '2026-10-06 09:00+02', '/images/magaliesberg-mist.jpg', 'Low cloud over the Magaliesberg', false, 'https://www.rustenburg.gov.za/Documents/IDP%20Budget%20and%20PMS%20Process%20Plan%20for%202027%20-%202032.pdf', 'published');
+The process plan and Notice 41 of 2026 can be read in the document library. For questions, contact the IDP unit on 014 590 3251.', 'Projects & Development', '2026-10-06 09:00+02', '/images/magaliesberg-mist.jpg', 'Low cloud over the Magaliesberg', false, 'https://www.rustenburg.gov.za/Documents/IDP%20Budget%20and%20PMS%20Process%20Plan%20for%202027%20-%202032.pdf', 'published');
 
 -- Public notices. Each links to the signed notice on the municipal website.
 insert into public.notices (slug, title, category, summary, published_on, expires_on, external_url, notice_number, status) values
