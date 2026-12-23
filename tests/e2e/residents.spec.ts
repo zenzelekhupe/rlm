@@ -191,3 +191,13 @@ test("the council page finds a councillor by name, area or ward", async ({ page 
   await page.goto("/about/council?q=Phatsima");
   await expect(page.getByRole("main").getByText("Phatsima, Boshoek", { exact: false })).toBeVisible();
 });
+
+for (const [language, words] of [["en", "Designed by"], ["tn", "E dirilwe ke"], ["af", "Ontwerp deur"], ["xh", "Iyilwe ngu-"]]) {
+  test(`the footer credits the web designer in ${language}`, async ({ page }) => {
+    await page.goto(`/${language}`);
+    const footer = page.getByRole("contentinfo");
+    await expect(footer.getByText(words)).toBeVisible();
+    await expect(footer.getByRole("link", { name: "Top Service Solutions (Pty) Ltd" })).toHaveAttribute("href", "https://www.topss.co.za/");
+    await expect(footer.getByRole("link", { name: "082 087 3938" })).toHaveAttribute("href", "https://wa.me/27820873938");
+  });
+}

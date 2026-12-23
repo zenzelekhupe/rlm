@@ -29,6 +29,8 @@
   {"en": "PAIA", "tn": "PAIA", "af": "PAIA", "xh": "PAIA"},
   {"en": "Image credits", "tn": "Ditebogo tsa ditshwantsho", "af": "Beelderkenning", "xh": "Abanikazi bemifanekiso"},
   {"en": "Staff sign in", "tn": "Badiri ba tsena fa", "af": "Personeel meld aan", "xh": "Abasebenzi mabangene apha"},
+  {"en": "Designed by <a>{name}</a>", "tn": "E dirilwe ke <a>{name}</a>", "af": "Ontwerp deur <a>{name}</a>", "xh": "Iyilwe ngu-<a>{name}</a>"},
+  {"en": "Chat with {name} on WhatsApp", "tn": "Buisana le {name} mo WhatsApp", "af": "Gesels met {name} op WhatsApp", "xh": "Ncokola no-{name} kuWhatsApp"},
   {"en": "Development preview, not the official municipal website. Reports sent here do not reach the municipality.", "tn": "Ponelopele ya tlhabololo, e seng webosaete ya semmuso ya mmasepala. Dipego tse di romelwang fa ga di gorogele kwa mmasepaleng.", "af": "Ontwikkelingsvoorskou, nie die amptelike munisipale webwerf nie. Verslae wat hier gestuur word, bereik nie die munisipaliteit nie.", "xh": "Umboniso wophuhliso, asiyowebhusayithi esemthethweni kamasipala. Iingxelo ezithunyelwa apha azifiki kumasipala."},
   {"en": "Go to rustenburg.gov.za", "tn": "Yaa kwa rustenburg.gov.za", "af": "Gaan na rustenburg.gov.za", "xh": "Yiya ku-rustenburg.gov.za"},
   {"en": "Skip to main content", "tn": "Tlolela kwa diteng tse dikgolo", "af": "Slaan oor na hoofinhoud", "xh": "Tsibela kumxholo ongundoqo"},

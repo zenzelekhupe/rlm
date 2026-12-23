@@ -8,6 +8,10 @@ import { Arc } from "@/components/ui";
 import { msg } from "@/i18n/translate";
 import { getI18n } from "@/i18n/server";
 import { SocialLinks } from "./social-links";
+import { whatsappMark } from "./whatsapp-mark";
+
+/** The web designer. Kept apart from the municipality's own contact details. */
+const designer = { name: "Top Service Solutions (Pty) Ltd", url: "https://www.topss.co.za/", phone: "082 087 3938", whatsapp: "https://wa.me/27820873938" };
 
 const columns = [
   { title: msg("Quick links"), links: [[msg("About us"), "/about"], [msg("Leadership"), "/about/leadership"], [msg("Council"), "/about/council"], [msg("Departments"), "/departments"], [msg("Tourism"), "/tourism"], [msg("Contact directory"), "/contact/directory"]] },
@@ -16,7 +20,7 @@ const columns = [
 ];
 
 export async function SiteFooter({ settings }: { settings: Settings }) {
-  const { t } = await getI18n();
+  const { t, rich } = await getI18n();
   const vision = (await getSections("strategy"))[0]?.body;
   return (
     <footer className="relative mt-24 bg-navy-950 text-white">
@@ -46,6 +50,14 @@ export async function SiteFooter({ settings }: { settings: Settings }) {
             {[[msg("Privacy policy"), "/privacy-and-paia"], [msg("PAIA"), "/privacy-and-paia#paia"], [msg("Accessibility"), "/accessibility"], [msg("Image credits"), "/image-credits"], [msg("Staff sign in"), "/admin"]].map(([l, h]) => <li key={h}><Link href={h} className="hover:text-white hover:underline">{t(l)}</Link></li>)}
           </ul>
         </div>
+        <p className="mt-6 flex flex-wrap items-center gap-x-4 border-t border-white/10 pt-4 text-sm text-navy-200">
+          <span>{rich("Designed by <a>{name}</a>", { a: (x) => <a href={designer.url} target="_blank" rel="noopener" className="inline-block py-1 font-semibold text-white hover:underline">{x}<span className="sr-only">{" "}{t("(opens in a new tab)")}</span></a> }, { name: designer.name })}</span>
+          <a href={designer.whatsapp} target="_blank" rel="noopener" title={t("Chat with {name} on WhatsApp", { name: "Top Service Solutions" })} className="inline-flex items-center gap-2 py-1 hover:text-white hover:underline">
+            <svg viewBox="0 0 24 24" aria-hidden className="size-4 shrink-0 fill-current"><path d={whatsappMark} /></svg>
+            <span className="tabular">{designer.phone}</span>
+            <span className="sr-only">{t("Chat with {name} on WhatsApp", { name: "Top Service Solutions" })} {t("(opens in a new tab)")}</span>
+          </a>
+        </p>
       </div>
     </footer>
   );
