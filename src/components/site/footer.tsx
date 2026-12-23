@@ -11,7 +11,7 @@ import { SocialLinks } from "./social-links";
 
 const columns = [
   { title: msg("Quick links"), links: [[msg("About us"), "/about"], [msg("Leadership"), "/about/leadership"], [msg("Council"), "/about/council"], [msg("Departments"), "/departments"], [msg("Tourism"), "/tourism"], [msg("Contact directory"), "/contact/directory"]] },
-  { title: msg("Public services"), links: [[msg("Customer care"), "/customer-care"], [msg("Report a problem"), "/customer-care/report"], [msg("Municipal services"), "/services"], [msg("Tenders"), "/tenders"], [msg("Vacancies"), "/vacancies"], [msg("Libraries"), "/libraries"]] },
+  { title: msg("Public services"), links: [[msg("Pay your account"), "/pay-account"], [msg("Customer care"), "/customer-care"], [msg("Report a problem"), "/customer-care/report"], [msg("Municipal services"), "/services"], [msg("Tenders"), "/tenders"], [msg("Vacancies"), "/vacancies"], [msg("Libraries"), "/libraries"]] },
   { title: msg("Resources"), links: [[msg("Municipal documents"), "/documents"], [msg("Annual reports"), "/documents?category=annual_report"], [msg("Budgets"), "/budgets-and-reports"], [msg("Integrated Development Plan"), "/idp"], [msg("Policies"), "/documents?category=policy"], [msg("By-laws"), "/documents?category=by_law"]] },
 ];
 

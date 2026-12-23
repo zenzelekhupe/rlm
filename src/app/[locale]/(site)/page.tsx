@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "@/i18n/link";
-import { Briefcase, FileSearch, FileText, Megaphone, MessageSquareWarning, SearchCheck, TriangleAlert } from "lucide-react";
+import { Banknote, Briefcase, FileSearch, FileText, Megaphone, MessageSquareWarning, SearchCheck, TriangleAlert } from "lucide-react";
 import { HomeHero, type Announcement } from "@/components/site/home-hero";
+import { BankingDetails } from "@/components/site/banking-details";
 import { PlacesMap } from "@/components/site/map/municipal-map";
 import { NewsMagazine } from "@/components/site/news/news-magazine";
 import { AlertItem, NoticeItem, TenderItem } from "@/components/site/rows";
@@ -20,6 +21,7 @@ import { msg } from "@/i18n/translate";
 import { getI18n } from "@/i18n/server";
 
 const quickTasks = [
+  { href: "/pay-account", label: msg("Pay your account"), icon: Banknote },
   { href: "/customer-care/report", label: msg("Report a problem"), icon: MessageSquareWarning },
   { href: "/customer-care/track", label: msg("Track a complaint"), icon: SearchCheck },
   { href: "/tenders", label: msg("Find a tender"), icon: FileSearch },
@@ -66,9 +68,9 @@ export default async function HomePage() {
       <HomeHero title={settings.hero_title} intro={settings.hero_intro} announcements={announcements} />
 
       <section aria-label={t("Common tasks")} className="wrap relative z-10 -mt-24 md:-mt-28">
-        <ul className="grid grid-cols-2 bg-white shadow-[0_18px_40px_-18px_rgb(7_21_48/0.45)] sm:grid-cols-3 lg:grid-cols-5">
+        <ul className="grid grid-cols-2 bg-white shadow-[0_18px_40px_-18px_rgb(7_21_48/0.45)] sm:grid-cols-3 lg:grid-cols-6">
           {quickTasks.map(({ href, label, icon: Icon }) => (
-            <li key={href} className="border-b border-r border-line last:max-sm:col-span-2">
+            <li key={href} className="border-b border-r border-line">
               <Link href={href} className="group flex h-full items-center gap-4 border-b-4 border-transparent px-5 py-6 text-lg font-semibold leading-tight transition-colors hover:border-gold-500 hover:bg-navy-900 hover:text-white max-sm:flex-col max-sm:items-start lg:flex-col lg:items-start lg:pb-7 lg:pt-8">
                 <Icon aria-hidden strokeWidth={1.5} className="size-9 text-gold-700 transition-colors group-hover:text-gold-400" />{t(label)}
               </Link>
@@ -86,6 +88,11 @@ export default async function HomePage() {
           </div>
         </section>
       ) : null}
+
+      <div id="pay" className="wrap mt-14 scroll-mt-28 md:mt-20">
+        <SectionTitle action={{ href: "/pay-account", label: t("How to pay") }}>{t("Pay your municipal account")}</SectionTitle>
+        <BankingDetails className="mt-7" />
+      </div>
 
       <section className="wrap mt-20 grid gap-x-16 gap-y-12 md:mt-28 lg:grid-cols-[1.05fr_1fr] lg:items-center">
         <div className="relative pb-10 pr-8 sm:pr-24">

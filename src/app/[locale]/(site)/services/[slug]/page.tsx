@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "@/i18n/link";
 import { notFound } from "next/navigation";
+import { BankingDetails } from "@/components/site/banking-details";
 import { EnglishNote, LinkList } from "@/components/site/content-blocks";
 import { LinkButton, PageHeader, RichText } from "@/components/ui";
 import { linksOf, mediaUrl, servicePhones } from "@/lib/content";
@@ -29,6 +30,7 @@ export default async function ServicePage({ params }: PageProps<"/[locale]/servi
       <div className="wrap mt-6 grid gap-x-20 gap-y-12 lg:grid-cols-[minmax(0,1fr)_23rem]">
         <div>
           <p className="max-w-[44rem] font-serif text-xl leading-relaxed md:text-2xl">{s.intro}</p>
+          {s.slug === "accounts" ? <BankingDetails className="mt-9" /> : null}
           {s.image_path ? <Image src={mediaUrl(s.image_path)!} alt={s.image_alt ?? ""} width={1000} height={560} priority sizes="(min-width: 1024px) 60vw, 100vw" className="mt-9 aspect-16/9 w-full max-w-[52rem] object-cover" /> : null}
           <EnglishNote text={s.body} />
           <RichText text={s.body} lang={langOf(s.body)} className="mt-10 max-w-[44rem] text-lg" />

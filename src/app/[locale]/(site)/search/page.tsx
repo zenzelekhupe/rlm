@@ -41,7 +41,7 @@ export default async function SearchPage({ searchParams }: PageProps<"/[locale]/
     const has = (text: string) => words.every((w) => text.toLowerCase().includes(w));
     const [found, translated] = await Promise.all([publicDb.rpc("search_site", { p_query: q }), translatedResults(has)]);
     results = [
-      ...pages.filter((p) => has(`${p.label} ${t(p.label)}`)).map((p) => ({ kind: "Page", title: t(p.label), summary: null, href: p.href, dated: null })),
+      ...pages.filter((p) => has(`${p.label} ${t(p.label)} ${"keywords" in p ? p.keywords : ""}`)).map((p) => ({ kind: "Page", title: t(p.label), summary: null, href: p.href, dated: null })),
       ...translated.slice(0, 40),
       ...must(found).map((r) => {
         const ward = /^Ward (\d+) councillor$/.exec(r.summary ?? "");
