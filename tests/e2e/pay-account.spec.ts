@@ -20,14 +20,16 @@ for (const [language, name] of Object.entries(labels)) test(`the bank details ar
   expect(errors).toEqual([]);
 });
 
-test("the copy buttons copy the exact numbers", async ({ page, context }) => {
+for (const language of Object.keys(labels)) test(`the copy buttons copy the exact numbers one after the other in ${language}`, async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto("/en/pay-account");
-  for (const [name, value] of [["Copy the account number", "033054657"], ["Copy the branch code", "017045"]]) {
-    await page.getByRole("button", { name }).click();
-    await expect(page.getByRole("status").filter({ hasText: "Copied" })).toHaveCount(1);
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(value);
-    await page.getByRole("button", { name }).blur();
+  await page.goto(`/${language}/pay-account`);
+  const buttons = page.locator("main section dl button"), place = () => buttons.evaluateAll((all) => all.map((b) => JSON.stringify(b.getBoundingClientRect())));
+  const before = await place();
+  // No pause between the taps: a button that moves after the first tap would miss the second one.
+  for (const [i, value] of ["033054657", "017045", "033054657", "017045"].entries()) {
+    await buttons.nth(i % 2).click();
+    await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(value);
+    expect(await place()).toEqual(before);
   }
 });
 
