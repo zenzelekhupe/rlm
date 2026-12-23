@@ -56,7 +56,7 @@ export default async function Complaints({ searchParams }: { searchParams: Promi
           </DataTable>
         ) : <div className="p-5"><EmptyState title="No complaints here">Choose another list or clear the filters.</EmptyState></div>}
       </div>
-      <ResultCount total={total} noun="complaint" plural="complaints" />
+      <ResultCount total={total} none="No complaints found" one="1 complaint" many={`${total} complaints`} />
       <Pagination page={page} total={total} size={SIZE} path="/admin/complaints" params={f} />
     </>
   );

@@ -40,7 +40,7 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
           );
         })}</ul> : <div className="p-5"><EmptyState title="Nothing matches your search" /></div>}
       </div>
-      <ResultCount total={result.count ?? 0} noun="entry" plural="entries" />
+      <ResultCount total={result.count ?? 0} none="No entries found" one="1 entry" many={`${result.count} entries`} />
       <Pagination page={page} total={result.count ?? 0} size={SIZE} path="/admin/audit" params={{ q, entity, action }} />
     </>
   );

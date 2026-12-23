@@ -7,6 +7,8 @@ export type NewsPhoto = { src: string; alt: string; portrait: boolean; /** A fil
 export type NewsItem = {
   id: string; kind: NewsKind; category: NewsCategory; href: string;
   title: string; summary: string;
+  /** Set when the title and summary are official text that is only published in English. */
+  lang?: string;
   /** Empty for projects without a published start date. */
   date: string | null; dateLabel: string;
   status: { label: string; open: boolean } | null;

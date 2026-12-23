@@ -146,6 +146,8 @@ select pg_temp.ok(pg_temp.try('delete from public.complaints') < 1, 'customer ca
 select pg_temp.ok(pg_temp.try('insert into public.complaint_notes (complaint_id, body, created_by) values (''cccccccc-0000-0000-0000-000000000001'', ''forged'', ''aaaaaaaa-0000-0000-0000-000000000001'')') = -1, 'a note cannot be written in someone else''s name') \g /dev/null
 select pg_temp.ok((select count(*) = 0 from public.audit_logs), 'customer care cannot read the audit log') \g /dev/null
 
+select pg_temp.ok(pg_temp.try('insert into public.translations (locale, source, text, approved_by) values (''tn'', ''x'', ''y'', ''aaaaaaaa-0000-0000-0000-000000000004'')') = -1, 'customer care cannot approve a translation') \g /dev/null
+
 -- Municipal Manager reads widely, but does not administer ------------------------------
 select pg_temp.become('aaaaaaaa-0000-0000-0000-000000000002') \g /dev/null
 select pg_temp.ok((select count(*) >= 2 from public.complaints), 'Municipal Manager sees all complaints') \g /dev/null
@@ -156,6 +158,8 @@ select pg_temp.ok(pg_temp.try('update public.news set title = ''x''') < 1, 'Muni
 -- Super Administrator -----------------------------------------------------------------
 select pg_temp.become('aaaaaaaa-0000-0000-0000-000000000001') \g /dev/null
 select pg_temp.ok(pg_temp.try('update public.site_settings set value = value || '' '' where key = ''hero_title''') = 1, 'administrator can change settings') \g /dev/null
+select pg_temp.ok(pg_temp.try('insert into public.translations (locale, source, text, approved_by) values (''tn'', ''Test text'', ''Mokwalo'', ''aaaaaaaa-0000-0000-0000-000000000001'')') = 1, 'administrator can approve a translation') \g /dev/null
+select pg_temp.ok(pg_temp.try('insert into public.translations (locale, source, text, approved_by) values (''af'', ''Test text'', ''Teks'', ''aaaaaaaa-0000-0000-0000-000000000002'')') = -1, 'a translation cannot be approved in someone else''s name') \g /dev/null
 select pg_temp.ok(pg_temp.try('delete from public.audit_logs') < 1, 'even an administrator cannot delete audit entries') \g /dev/null
 select pg_temp.ok(not exists (select 1 from public.audit_logs where entity in ('complaints', 'complaint_notes') and (changes::text like '%0820000001%' or changes::text like '%T Person%' or changes::text like '%Internal only%' or summary like '%Internal only%')), 'the audit log holds no personal details of residents') \g /dev/null
 select pg_temp.ok(pg_temp.try('delete from public.complaints where reference = ''RLM-2026-TESTBBB''') = 1, 'administrator can erase a complaint') \g /dev/null

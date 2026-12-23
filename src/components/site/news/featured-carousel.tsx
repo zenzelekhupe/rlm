@@ -1,10 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/i18n/link";
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { Arcs, FilePhotoLabel, ItemMeta } from "@/components/site/news/bits";
+import { T, useI18n } from "@/i18n/client";
 import { buttonClass, cx } from "@/components/ui";
 import type { NewsItem } from "@/lib/news-types";
 
@@ -12,6 +13,7 @@ const SECONDS = 6;
 
 /** The large slideshow. It turns every six seconds, stops while someone points at it or uses it, and never starts for visitors who asked for less motion. */
 export function FeaturedCarousel({ items, level = 3, priority }: { items: NewsItem[]; level?: 2 | 3; priority?: boolean }) {
+  const { t } = useI18n();
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [held, setHeld] = useState(false);
@@ -33,7 +35,7 @@ export function FeaturedCarousel({ items, level = 3, priority }: { items: NewsIt
   const control = "grid size-12 shrink-0 place-items-center transition-colors hover:bg-white hover:text-navy-950 focus-visible:-outline-offset-4";
   return (
     <section
-      aria-roledescription="carousel" aria-label="Featured stories" className="flex h-full flex-col bg-navy-900 text-white shadow-[0_24px_48px_-28px_rgb(7_21_48/0.55)]"
+      aria-roledescription={t("carousel")} aria-label={t("Featured stories")} data-carousel className="flex h-full flex-col bg-navy-900 text-white shadow-[0_24px_48px_-28px_rgb(7_21_48/0.55)]"
       onPointerEnter={(e) => { if (e.pointerType === "mouse") setHeld(true); }} onPointerLeave={() => setHeld(false)}
       onFocus={() => setHeld(true)} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setHeld(false); }}
       onTouchStart={(e) => { touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY }; }}
@@ -46,7 +48,7 @@ export function FeaturedCarousel({ items, level = 3, priority }: { items: NewsIt
       {/* All slides share one grid cell, so the tallest one sets the height and nothing jumps. */}
       <div aria-live={running ? "off" : "polite"} className="grid flex-1">
         {items.map((item, i) => (
-          <div key={item.id} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${items.length}`} inert={i !== index}
+          <div key={item.id} role="group" aria-roledescription={t("slide")} aria-label={t("{n} of {total}", { n: i + 1, total: items.length })} data-slide inert={i !== index}
             className={cx("col-start-1 row-start-1 min-w-0 transition-[opacity,visibility] duration-700", i === index ? "opacity-100" : "invisible opacity-0")}>
             <Slide item={item} level={level} eager={i === 0 && priority} />
           </div>
@@ -56,16 +58,16 @@ export function FeaturedCarousel({ items, level = 3, priority }: { items: NewsIt
         <div className="flex items-stretch border-t border-white/20">
           <div className="flex min-w-0 flex-1 items-center gap-1 px-3 sm:gap-2 sm:px-5">
             {items.map((item, i) => (
-              <button key={item.id} type="button" aria-label={`Show story ${i + 1}: ${item.title}`} aria-current={i === index} onClick={() => go(i)} className="group/dot flex h-12 min-w-6 max-w-16 flex-1 items-center focus-visible:-outline-offset-4">
+              <button key={item.id} type="button" aria-label={t("Show story {n}: {title}", { n: i + 1, title: item.title })} aria-current={i === index} onClick={() => go(i)} className="group/dot flex h-12 min-w-6 max-w-16 flex-1 items-center focus-visible:-outline-offset-4">
                 <span className="relative block h-1 w-full overflow-hidden bg-white/35 group-hover/dot:bg-white/70">
                   {i === index ? <span key={String(running)} className={cx("absolute inset-0 origin-left bg-gold-400", running && "news-progress")} style={running ? { animationDuration: `${SECONDS}s` } : undefined} /> : null}
                 </span>
               </button>
             ))}
           </div>
-          <button type="button" aria-label={playing ? "Pause the slideshow" : "Play the slideshow"} onClick={() => setPlaying(!playing)} className={cx(control, "border-l border-white/20")}>{playing ? <Pause aria-hidden className="size-4" /> : <Play aria-hidden className="size-4" />}</button>
-          <button type="button" aria-label="Previous story" onClick={() => go(index - 1)} className={cx(control, "border-l border-white/20")}><ChevronLeft aria-hidden className="size-6" /></button>
-          <button type="button" aria-label="Next story" onClick={() => go(index + 1)} className={cx(control, "border-l border-white/20")}><ChevronRight aria-hidden className="size-6" /></button>
+          <button type="button" aria-label={playing ? t("Pause the slideshow") : t("Play the slideshow")} onClick={() => setPlaying(!playing)} className={cx(control, "border-l border-white/20")}>{playing ? <Pause aria-hidden className="size-4" /> : <Play aria-hidden className="size-4" />}</button>
+          <button type="button" aria-label={t("Previous story")} onClick={() => go(index - 1)} className={cx(control, "border-l border-white/20")}><ChevronLeft aria-hidden className="size-6" /></button>
+          <button type="button" aria-label={t("Next story")} onClick={() => go(index + 1)} className={cx(control, "border-l border-white/20")}><ChevronRight aria-hidden className="size-6" /></button>
         </div>
       ) : null}
     </section>
@@ -73,13 +75,14 @@ export function FeaturedCarousel({ items, level = 3, priority }: { items: NewsIt
 }
 
 function Slide({ item, level, eager }: { item: NewsItem; level: 2 | 3; eager?: boolean }) {
+  const { t } = useI18n();
   const H = `h${level}` as "h2" | "h3", p = item.photo;
   const text = (
     <>
       <ItemMeta item={item} light />
-      <H className="mt-3 text-[1.7rem] font-semibold leading-[1.12] tracking-tight sm:text-4xl xl:text-[2.75rem]"><Link href={item.href} className="decoration-gold-400 decoration-2 underline-offset-[0.18em] after:absolute after:inset-0 hover:underline">{item.title}</Link></H>
-      <p className="mt-4 line-clamp-4 max-w-xl font-serif text-lg leading-relaxed text-navy-100">{item.summary}</p>
-      <Link href={item.href} aria-label={`Read more: ${item.title}`} className={buttonClass("gold", "relative mt-6 w-fit")}>Read More</Link>
+      <H className="mt-3 text-[1.7rem] font-semibold leading-[1.12] tracking-tight sm:text-4xl xl:text-[2.75rem]"><Link href={item.href} className="decoration-gold-400 decoration-2 underline-offset-[0.18em] after:absolute after:inset-0 hover:underline" lang={item.lang}>{item.title}</Link></H>
+      <p lang={item.lang} className="mt-4 line-clamp-4 max-w-xl font-serif text-lg leading-relaxed text-navy-100">{item.summary}</p>
+      <Link href={item.href} aria-label={t("Read more: {title}", { title: item.title })} className={buttonClass("gold", "relative mt-6 w-fit")}><T text="Read More" /></Link>
     </>
   );
   const image = (className: string, sizes: string) => <Image src={p!.src} alt={p!.archive ? "" : p!.alt} fill priority={eager} sizes={sizes} className={cx("object-cover", className)} />;

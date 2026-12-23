@@ -1,5 +1,6 @@
-import Link from "next/link";
+import Link from "@/i18n/link";
 import { Arcs, FilePhotoLabel, ItemMeta, KindIcon, Thumb } from "@/components/site/news/bits";
+import { T } from "@/i18n/client";
 import { cx } from "@/components/ui";
 import type { NewsItem } from "@/lib/news-types";
 
@@ -13,9 +14,9 @@ export function LeadCard({ item, as: H = "h2" }: { item: NewsItem; as?: Level })
       <div className="relative"><Thumb item={item} sizes="(min-width: 1024px) 58vw, 100vw" className={cx("h-full w-full lg:min-h-[27rem]", item.photo?.portrait ? "aspect-square sm:aspect-auto" : "aspect-16/10 lg:aspect-auto")} />{item.photo?.archive ? <FilePhotoLabel className="absolute right-0 top-0" /> : null}</div>
       <div className="flex flex-col justify-center border-t-4 border-gold-500 p-6 sm:p-10 lg:border-l-4 lg:border-t-0">
         <ItemMeta item={item} />
-        <H className="mt-3 text-3xl font-semibold leading-[1.12] xl:text-[2.5rem]"><Link href={item.href} className={link}>{item.title}</Link></H>
-        <p className="mt-4 line-clamp-5 font-serif text-lg leading-relaxed">{item.summary}</p>
-        <span aria-hidden className="mt-6 font-semibold text-navy-800 underline decoration-gold-500 decoration-2 underline-offset-[0.3em]">Read More</span>
+        <H className="mt-3 text-3xl font-semibold leading-[1.12] xl:text-[2.5rem]"><Link href={item.href} className={link} lang={item.lang}>{item.title}</Link></H>
+        <p lang={item.lang} className="mt-4 line-clamp-5 font-serif text-lg leading-relaxed">{item.summary}</p>
+        <span aria-hidden className="mt-6 font-semibold text-navy-800 underline decoration-gold-500 decoration-2 underline-offset-[0.3em]"><T text="Read More" /></span>
       </div>
     </article>
   );
@@ -28,16 +29,16 @@ export function StoryCard({ item, as: H = "h2" }: { item: NewsItem; as?: Level }
       <Arcs className="text-gold-400 opacity-10" />
       <KindIcon kind={item.kind} className="mb-auto size-10 text-gold-400" />
       <ItemMeta item={item} light />
-      <H className="mt-2 text-2xl font-semibold leading-tight"><Link href={item.href} className={link}>{item.title}</Link></H>
-      <p className="mt-3 line-clamp-3 text-navy-100">{item.summary}</p>
+      <H className="mt-2 text-2xl font-semibold leading-tight"><Link href={item.href} className={link} lang={item.lang}>{item.title}</Link></H>
+      <p lang={item.lang} className="mt-3 line-clamp-3 text-navy-100">{item.summary}</p>
     </article>
   );
   return (
     <article className="group relative flex h-full flex-col border-b border-line pb-6">
       <div className="relative"><Thumb item={item} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 48vw, 100vw" className="aspect-3/2 w-full" />{item.photo.archive ? <FilePhotoLabel className="absolute right-0 top-0" /> : null}</div>
       <div className="mt-4"><ItemMeta item={item} /></div>
-      <H className="mt-1.5 text-xl font-semibold leading-snug sm:text-[1.4rem]"><Link href={item.href} className={link}>{item.title}</Link></H>
-      <p className="mt-2 line-clamp-3 text-muted">{item.summary}</p>
+      <H className="mt-1.5 text-xl font-semibold leading-snug sm:text-[1.4rem]"><Link href={item.href} className={link} lang={item.lang}>{item.title}</Link></H>
+      <p lang={item.lang} className="mt-2 line-clamp-3 text-muted">{item.summary}</p>
     </article>
   );
 }
@@ -49,8 +50,8 @@ export function BriefCard({ item, as: H = "h2", showThumb = true, className }: {
       {showThumb ? <Thumb item={item} sizes="144px" className="aspect-4/3 w-28 shrink-0 self-start sm:w-36" /> : null}
       <div className="min-w-0">
         <ItemMeta item={item} hideCategory={!showThumb} />
-        <H className="mt-1 text-lg font-semibold leading-snug"><Link href={item.href} className={link}>{item.title}</Link></H>
-        {item.summary ? <p className="mt-1 line-clamp-2 text-muted">{item.summary}</p> : null}
+        <H className="mt-1 text-lg font-semibold leading-snug"><Link href={item.href} className={link} lang={item.lang}>{item.title}</Link></H>
+        {item.summary ? <p lang={item.lang} className="mt-1 line-clamp-2 text-muted">{item.summary}</p> : null}
       </div>
     </article>
   );

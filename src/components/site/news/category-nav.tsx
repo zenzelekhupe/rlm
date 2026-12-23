@@ -1,5 +1,7 @@
-import Link from "next/link";
+import Link from "@/i18n/link";
+import { LabelledNav, T } from "@/i18n/client";
 import { cx } from "@/components/ui";
+import { msg } from "@/i18n/translate";
 import { newsCategories } from "@/lib/labels";
 
 export const chipClass = (active: boolean) => cx(
@@ -13,12 +15,12 @@ export const chipRow = "-mx-5 flex gap-2 overflow-x-auto px-5 py-1 [scrollbar-wi
 /** Category links on the news page, so that every category has its own address. */
 export function CategoryNav({ active }: { active: string }) {
   return (
-    <nav aria-label="News categories">
+    <LabelledNav label="News categories">
       <ul className={chipRow}>
-        {[{ key: "", label: "All News" }, ...newsCategories].map((c) => (
-          <li key={c.key}><Link href={c.key ? `/news?topic=${c.key}` : "/news"} aria-current={active === c.key ? "page" : undefined} className={chipClass(active === c.key)}>{c.label}</Link></li>
+        {[{ key: "", label: msg("All News") }, ...newsCategories].map((c) => (
+          <li key={c.key}><Link href={c.key ? `/news?topic=${c.key}` : "/news"} aria-current={active === c.key ? "page" : undefined} className={chipClass(active === c.key)}><T text={c.label} /></Link></li>
         ))}
       </ul>
-    </nav>
+    </LabelledNav>
   );
 }

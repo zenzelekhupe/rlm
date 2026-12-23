@@ -52,5 +52,8 @@ export const pageRange = (page: number, size = PAGE_SIZE) => [(page - 1) * size,
 export const readPage = (value: unknown) => Math.min(500, Math.max(1, Number.parseInt(String(value ?? "1"), 10) || 1));
 export const readText = (value: unknown, max = 100) => (typeof value === "string" ? value.trim().slice(0, max) : "");
 
+/** An extra `or` clause for titles that were found through their translation. */
+export const titlesIn = (titles: string[]) => (titles.length ? `,title.in.(${titles.map((x) => JSON.stringify(x)).join(",")})` : "");
+
 /** Makes a search phrase safe inside a PostgREST `or` filter. */
 export const likePattern = (text: string) => `%${text.replace(/[%_,()"\\*]/g, " ").trim()}%`;

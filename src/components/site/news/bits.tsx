@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Briefcase, CalendarDays, Gavel, HardHat, Megaphone, Newspaper } from "lucide-react";
 import { cx, DemoBadge } from "@/components/ui";
+import { T } from "@/i18n/client";
 import { newsCategoryLabel } from "@/lib/labels";
 import type { NewsItem, NewsKind } from "@/lib/news-types";
 
@@ -38,7 +39,7 @@ export function Arcs({ className }: { className?: string }) {
 export function ItemMeta({ item, light, hideCategory }: { item: NewsItem; light?: boolean; hideCategory?: boolean }) {
   return (
     <p className={cx("flex flex-wrap items-center gap-x-3 gap-y-1 text-sm", light ? "text-navy-100" : "text-muted")}>
-      {hideCategory ? null : <span className={cx("font-semibold", light ? "text-gold-400" : "text-gold-700")}>{newsCategoryLabel(item.category)}</span>}
+      {hideCategory ? null : <span className={cx("font-semibold", light ? "text-gold-400" : "text-gold-700")}><T text={newsCategoryLabel(item.category)} /></span>}
       {item.dateLabel ? (item.date ? <time dateTime={item.date.slice(0, 10)}>{item.dateLabel}</time> : <span>{item.dateLabel}</span>) : null}
       {item.status ? <span className={cx("font-semibold", light ? "text-white" : item.status.open ? "text-success" : "text-ink")}>{item.status.label}</span> : null}
       {item.demo ? <DemoBadge /> : null}
@@ -46,4 +47,4 @@ export function ItemMeta({ item, light, hideCategory }: { item: NewsItem; light?
   );
 }
 
-export const FilePhotoLabel = ({ className }: { className?: string }) => <span className={cx("bg-navy-950/75 px-2 py-0.5 text-xs text-white", className)}>File photo</span>;
+export const FilePhotoLabel = ({ className }: { className?: string }) => <span className={cx("bg-navy-950/75 px-2 py-0.5 text-xs text-white", className)}><T text="File photo" /></span>;

@@ -3,7 +3,9 @@ import { expect, test } from "@playwright/test";
 import { expectNoSidewaysScroll, session, watchErrors } from "./helpers";
 
 const main = ["/", "/about", "/about/leadership", "/about/municipal-manager", "/about/council", "/departments", "/services", "/customer-care", "/customer-care/report", "/customer-care/track", "/tenders", "/vacancies", "/news", "/news?topic=all", "/news?topic=projects", "/news?topic=events", "/news?topic=community", "/news?topic=tenders", "/news?topic=vacancies", "/news?topic=notices", "/news/thabang-rampou-elected-executive-mayor-of-rustenburg", "/news/led-connect-brings-business-licensing-online", "/projects/phatsima-bulk-water-supply", "/notices", "/documents", "/idp", "/budgets-and-reports", "/participation", "/tourism", "/business", "/projects", "/service-alerts", "/contact", "/privacy-and-paia", "/accessibility", "/image-credits", "/search?q=water", "/contact/directory", "/contact/directory?topic=Emergencies", "/facilities", "/facilities?kind=cemetery", "/libraries", "/gallery", "/tenders/archive", "/tenders/archive?category=bid_award", "/tourism/plan-your-visit", "/documents?category=policy", "/services/waste-disposal", "/departments/community-development"];
-const admin = ["/admin", "/admin/complaints", "/admin/messages", "/admin/reports", "/admin/users", "/admin/audit", "/admin/settings", ...["news", "notices", "alerts", "tenders", "vacancies", "documents", "departments", "leaders", "councillors", "projects", "participation", "tourism", "services", "facilities", "contacts", "sections", "statistics", "photos", "listings"].flatMap((r) => [`/admin/content/${r}`, `/admin/content/${r}/new`])];
+// Every other language is opened on the same pages.
+const languages = ["tn", "af", "xh"];
+const admin = ["/admin", "/admin/translations", "/admin/translations?language=xh&group=official", "/admin/complaints", "/admin/messages", "/admin/reports", "/admin/users", "/admin/audit", "/admin/settings", ...["news", "notices", "alerts", "tenders", "vacancies", "documents", "departments", "leaders", "councillors", "projects", "participation", "tourism", "services", "facilities", "contacts", "sections", "statistics", "photos", "listings"].flatMap((r) => [`/admin/content/${r}`, `/admin/content/${r}/new`])];
 
 async function check(page: import("@playwright/test").Page, path: string, axe: boolean) {
   const errors = watchErrors(page);
@@ -21,6 +23,13 @@ async function check(page: import("@playwright/test").Page, path: string, axe: b
 test.describe("public pages", () => {
   for (const path of main) test(`${path} loads, fits and passes the accessibility rules`, async ({ page }) => check(page, path, true));
 
+  for (const language of languages) test.describe(`in ${language}`, () => {
+    for (const path of main) test(`/${language}${path} loads, fits and passes the accessibility rules`, async ({ page }, info) => {
+      await check(page, `/${language}${path === "/" ? "" : path}`, info.project.name !== "tablet");
+      await expect(page.locator("html")).toHaveAttribute("lang", `${language}-ZA`);
+    });
+  });
+
   test("every address in the sitemap opens", async ({ request, page }, info) => {
     test.skip(info.project.name !== "desktop", "One screen size is enough for status codes.");
     const xml = await (await request.get("/sitemap.xml")).text();
@@ -33,7 +42,7 @@ test.describe("public pages", () => {
     }
     // One detail page of every kind is also opened in the browser.
     for (const kind of ["departments", "services", "tenders", "vacancies", "news", "notices", "documents", "tourism", "projects", "participation"]) {
-      const path = paths.find((p) => p.startsWith(`/${kind}/`))!;
+      const path = paths.find((p) => p.startsWith(`/en/${kind}/`))!;
       await page.goto(path);
       await expect(page.locator("h1")).toHaveCount(1);
       await expectNoSidewaysScroll(page);

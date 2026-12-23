@@ -1,16 +1,21 @@
 import "server-only";
 import { cache } from "react";
 import { filePhoto } from "@/content/file-photos";
+import { getI18n } from "@/i18n/server";
 import { mediaUrl, must } from "@/lib/content";
-import { formatDate, formatShortDate } from "@/lib/format";
+import type { TranslatedTable } from "@/i18n/columns";
 import { effectiveTenderStatus, eventKinds, newsCategories, newsCategoryKey, projectProgress, tenderStatuses, type NewsCategory } from "@/lib/labels";
 import type { NewsItem } from "@/lib/news-types";
 import { publicDb } from "@/lib/supabase/public";
 
 const byDate = (a: NewsItem, b: NewsItem) => (b.date ?? "").localeCompare(a.date ?? "");
 
-/** Everything the magazine can show, newest first. Vacancies, tenders, notices, meetings and projects are read from their own records. */
-export const getNewsFeed = cache(async (): Promise<NewsItem[]> => {
+/**
+ * Everything the magazine can show, newest first. Vacancies, tenders, notices, meetings and projects are read from their own records.
+ * The rules for photos and double entries look at the English words, so they run before the translation.
+ */
+const readFeed = cache(async (): Promise<{ items: NewsItem[]; words: Map<string, string> }> => {
+  const { t, rows, langOf, formatDate, formatShortDate } = await getI18n();
   const [news, notices, projects, events, vacancies, tenders] = await Promise.all([
     publicDb.from("news").select("id, slug, title, summary, category, published_at, image_path, image_alt, image_shape, image_is_archive, is_featured, is_demo").order("published_at", { ascending: false }).limit(300),
     publicDb.from("notices").select("id, slug, title, summary, category, published_on, is_demo").order("published_on", { ascending: false }).limit(200),
@@ -22,44 +27,52 @@ export const getNewsFeed = cache(async (): Promise<NewsItem[]> => {
   const now = new Date().toISOString();
   // A meeting that already has its own story is not listed a second time.
   const headlines = must(news).map((n) => n.title);
+  const photoFor = (words: string) => { const p = filePhoto(words); return p && { ...p, alt: t(p.alt) }; };
+  /** Pairs every stored row with its translation: [translated, English]. */
+  const both = <T extends { id: string; title: string }>(table: TranslatedTable, list: T[]) => rows(table, list).map((row, i) => [row, list[i]] as const);
+  const words = new Map([...must(news), ...must(notices), ...must(projects), ...must(events), ...must(vacancies), ...must(tenders)]
+    .map((x) => [x.id, `${x.title} ${"summary" in x ? x.summary : x.description}`]));
   const items: NewsItem[] = [
-    ...must(news).map((n): NewsItem => ({
-      id: n.id, kind: "news", category: newsCategoryKey(n.category), href: `/news/${n.slug}`, title: n.title, summary: n.summary,
+    ...both("news", must(news)).map(([n]): NewsItem => ({
+      id: n.id, kind: "news", category: newsCategoryKey(n.category), href: `/news/${n.slug}`, title: n.title, summary: n.summary, lang: langOf(n.title),
       date: n.published_at, dateLabel: formatDate(n.published_at), status: null, featured: n.is_featured, demo: n.is_demo,
       photo: n.image_path ? { src: mediaUrl(n.image_path)!, alt: n.image_alt ?? "", portrait: n.image_shape === "portrait", archive: n.image_is_archive } : null,
     })),
-    ...must(notices).map((n): NewsItem => ({
-      id: n.id, kind: "notice", category: "notices", href: `/notices/${n.slug}`, title: n.title, summary: n.summary,
-      date: n.published_on, dateLabel: formatDate(n.published_on), status: null, featured: false, demo: n.is_demo, photo: filePhoto(`${n.title} ${n.category}`),
+    ...both("notices", must(notices)).map(([n, en]): NewsItem => ({
+      id: n.id, kind: "notice", category: "notices", href: `/notices/${n.slug}`, title: n.title, summary: n.summary, lang: langOf(n.title),
+      date: n.published_on, dateLabel: formatDate(n.published_on), status: null, featured: false, demo: n.is_demo, photo: photoFor(`${en.title} ${en.category}`),
     })),
-    ...must(projects).map((p): NewsItem => ({
-      id: p.id, kind: "project", category: "projects", href: `/projects/${p.slug}`, title: p.title, summary: p.summary,
+    ...both("projects", must(projects)).map(([p, en]): NewsItem => ({
+      id: p.id, kind: "project", category: "projects", href: `/projects/${p.slug}`, title: p.title, summary: p.summary, lang: langOf(p.title),
       date: p.starts_on && p.starts_on <= now ? p.starts_on : null,
-      dateLabel: p.starts_on ? `Start date ${formatDate(p.starts_on)}` : p.financial_year ? `Budget year ${p.financial_year}` : "",
-      status: { label: projectProgress[p.progress], open: p.progress === "in_progress" }, featured: false, demo: p.is_demo, photo: filePhoto(`${p.title} ${p.sector}`),
+      dateLabel: p.starts_on ? t("Start date {date}", { date: formatDate(p.starts_on) }) : p.financial_year ? t("Budget year {year}", { year: p.financial_year }) : "",
+      status: { label: t(projectProgress[p.progress]), open: p.progress === "in_progress" }, featured: false, demo: p.is_demo, photo: photoFor(`${en.title} ${en.sector}`),
     })),
-    ...must(events).filter((e) => !headlines.some((h) => h.startsWith(e.title))).map((e): NewsItem => ({
+    ...both("participation_events", must(events).filter((e) => !headlines.some((h) => h.startsWith(e.title)))).map(([e, en]): NewsItem => ({
       id: e.id, kind: "event", category: e.kind === "council_meeting" || e.kind === "municipal_event" ? "events" : "community", href: `/participation/${e.id}`,
-      title: e.title, summary: e.description, date: e.starts_at, dateLabel: formatDate(e.starts_at),
-      status: { label: e.starts_at > now ? "Upcoming" : eventKinds[e.kind], open: e.starts_at > now }, featured: false, demo: e.is_demo, photo: filePhoto(`${e.title} ${eventKinds[e.kind]}`),
+      title: e.title, summary: e.description, lang: langOf(e.title), date: e.starts_at, dateLabel: formatDate(e.starts_at),
+      status: { label: e.starts_at > now ? t("Upcoming") : t(eventKinds[e.kind]), open: e.starts_at > now }, featured: false, demo: e.is_demo, photo: photoFor(`${en.title} ${eventKinds[e.kind]}`),
     })),
-    ...must(vacancies).map((v): NewsItem => {
+    ...both("vacancies", must(vacancies)).map(([v, en]): NewsItem => {
       const open = v.closing_at > now;
       return {
-        id: v.id, kind: "vacancy", category: "vacancies", href: `/vacancies/${v.slug}`, title: v.title, summary: v.description, date: v.published_on, dateLabel: formatDate(v.published_on),
-        status: { label: open ? `Closes ${formatShortDate(v.closing_at)}` : "Closed", open }, featured: false, demo: v.is_demo, photo: filePhoto(v.title),
+        id: v.id, kind: "vacancy", category: "vacancies", href: `/vacancies/${v.slug}`, title: v.title, summary: v.description, lang: langOf(v.title), date: v.published_on, dateLabel: formatDate(v.published_on),
+        status: { label: open ? t("Closes {date}", { date: formatShortDate(v.closing_at) }) : t("Closed"), open }, featured: false, demo: v.is_demo, photo: photoFor(en.title),
       };
     }),
-    ...must(tenders).map((t): NewsItem => {
-      const status = effectiveTenderStatus(t), open = status === "open";
+    ...both("tenders", must(tenders)).map(([x, en]): NewsItem => {
+      const status = effectiveTenderStatus(x), open = status === "open";
       return {
-        id: t.id, kind: "tender", category: "tenders", href: `/tenders/${t.id}`, title: t.title, summary: t.description, date: t.published_on, dateLabel: formatDate(t.published_on),
-        status: { label: open ? `Closes ${formatShortDate(t.closing_at)}` : tenderStatuses[status], open }, featured: false, demo: t.is_demo, photo: filePhoto(t.title),
+        id: x.id, kind: "tender", category: "tenders", href: `/tenders/${x.id}`, title: x.title, summary: x.description, lang: langOf(x.title), date: x.published_on, dateLabel: formatDate(x.published_on),
+        status: { label: open ? t("Closes {date}", { date: formatShortDate(x.closing_at) }) : t(tenderStatuses[status]), open }, featured: false, demo: x.is_demo, photo: photoFor(en.title),
       };
     }),
   ];
-  return items.sort(byDate);
+  return { items: items.sort(byDate), words };
 });
+export const getNewsFeed = async () => (await readFeed()).items;
+/** The English title and summary of every item, so that a search in another language also finds English words. */
+export const getEnglishWords = async () => (await readFeed()).words;
 
 /**
  * The items for one category, or for the front page when no category is given. The front page leaves out

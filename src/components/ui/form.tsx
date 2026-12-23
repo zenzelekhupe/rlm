@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ComponentProps, type ReactNode } from "react";
+import { useI18n } from "@/i18n/client";
 
 export type FieldErrors = Record<string, string>;
 
@@ -8,12 +9,13 @@ type FieldProps = { name: string; label: string; hint?: ReactNode; error?: strin
 const describedBy = (name: string, hint: unknown, error?: string) => [hint ? `${name}-hint` : "", error ? `${name}-error` : ""].filter(Boolean).join(" ") || undefined;
 
 export function Field({ name, label, hint, error, optional, children }: FieldProps & { children: ReactNode }) {
+  const { t } = useI18n();
   return (
     <div>
-      <label htmlFor={name} className="mb-1 block font-semibold">{label}{optional ? <span className="font-normal text-muted"> (optional)</span> : null}</label>
+      <label htmlFor={name} className="mb-1 block font-semibold">{label}{optional ? <span className="font-normal text-muted"> {t("(optional)")}</span> : null}</label>
       {hint ? <p id={`${name}-hint`} className="mb-1.5 text-sm text-muted">{hint}</p> : null}
       {children}
-      {error ? <p id={`${name}-error`} className="mt-1.5 text-sm font-semibold text-danger">{error}</p> : null}
+      {error ? <p id={`${name}-error`} className="mt-1.5 text-sm font-semibold text-danger">{t(error)}</p> : null}
     </div>
   );
 }
@@ -37,6 +39,7 @@ export function SelectField({ name, label, hint, error, optional, options, place
 
 /** Lists every problem and moves focus to the list, so nobody has to hunt for the red field. */
 export function ErrorSummary({ errors, message }: { errors?: FieldErrors; message?: string }) {
+  const { t } = useI18n();
   const ref = useRef<HTMLDivElement>(null);
   const entries = Object.entries(errors ?? {}).filter(([k]) => k !== "form");
   const top = message ?? errors?.form;
@@ -45,8 +48,8 @@ export function ErrorSummary({ errors, message }: { errors?: FieldErrors; messag
   if (!show) return null;
   return (
     <div ref={ref} role="alert" tabIndex={-1} className="border-l-4 border-danger bg-danger-soft px-5 py-4">
-      <p className="font-semibold text-danger">{top ?? (entries.length === 1 ? "One answer needs attention" : `${entries.length} answers need attention`)}</p>
-      {entries.length ? <ul className="mt-1.5 list-inside list-disc text-sm">{entries.map(([k, v]) => <li key={k}><a href={`#${k}`} className="underline underline-offset-2">{v}</a></li>)}</ul> : null}
+      <p className="font-semibold text-danger">{top ? t(top) : entries.length === 1 ? t("One answer needs attention") : t("{count} answers need attention", { count: entries.length })}</p>
+      {entries.length ? <ul className="mt-1.5 list-inside list-disc text-sm">{entries.map(([k, v]) => <li key={k}><a href={`#${k}`} className="underline underline-offset-2">{t(v)}</a></li>)}</ul> : null}
     </div>
   );
 }

@@ -2,6 +2,7 @@
 
 import { useState, useSyncExternalStore } from "react";
 import { Check, Link2, Mail } from "lucide-react";
+import { useI18n } from "@/i18n/client";
 import { cx } from "@/components/ui";
 
 const marks = {
@@ -13,27 +14,28 @@ const nothing = () => () => {};
 
 /** Shares the address of the open page. Nothing is loaded from the social networks until someone presses a button. */
 export function ShareBar({ title, address, className }: { title: string; address: string; className?: string }) {
+  const { t } = useI18n();
   const url = useSyncExternalStore(nothing, () => location.origin + location.pathname, () => address);
   const [copied, setCopied] = useState<boolean | null>(null);
-  const u = encodeURIComponent(url), t = encodeURIComponent(title);
+  const u = encodeURIComponent(url), words = encodeURIComponent(title);
   const button = "grid size-11 place-items-center border border-[#c9cfd8] text-navy-900 transition-colors hover:border-navy-900 hover:bg-navy-900 hover:text-white";
   const networks = [
-    { label: "WhatsApp", href: `https://wa.me/?text=${t}%20${u}`, mark: marks.whatsapp },
+    { label: "WhatsApp", href: `https://wa.me/?text=${words}%20${u}`, mark: marks.whatsapp },
     { label: "Facebook", href: `https://www.facebook.com/sharer/sharer.php?u=${u}`, mark: marks.facebook },
-    { label: "X", href: `https://x.com/intent/post?text=${t}&url=${u}`, mark: marks.x },
+    { label: "X", href: `https://x.com/intent/post?text=${words}&url=${u}`, mark: marks.x },
   ];
   async function copy() {
     try { await navigator.clipboard.writeText(url); setCopied(true); } catch { setCopied(false); }
   }
   return (
     <div className={cx("no-print flex flex-wrap items-center gap-x-4 gap-y-3", className)}>
-      <p className="font-semibold">Share this page</p>
+      <p className="font-semibold">{t("Share this page")}</p>
       <ul className="flex flex-wrap gap-2">
-        {networks.map((n) => <li key={n.label}><a href={n.href} target="_blank" rel="noreferrer" aria-label={`Share on ${n.label} (opens in a new tab)`} className={button}><svg viewBox="0 0 24 24" aria-hidden className="size-5 fill-current"><path d={n.mark} /></svg></a></li>)}
-        <li><a href={`mailto:?subject=${t}&body=${u}`} aria-label="Share by email" className={button}><Mail aria-hidden className="size-5" /></a></li>
-        <li><button type="button" aria-label="Copy the link" onClick={copy} className={button}>{copied ? <Check aria-hidden className="size-5" /> : <Link2 aria-hidden className="size-5" />}</button></li>
+        {networks.map((n) => <li key={n.label}><a href={n.href} target="_blank" rel="noreferrer" aria-label={t("Share on {network} (opens in a new tab)", { network: n.label })} className={button}><svg viewBox="0 0 24 24" aria-hidden className="size-5 fill-current"><path d={n.mark} /></svg></a></li>)}
+        <li><a href={`mailto:?subject=${words}&body=${u}`} aria-label={t("Share by email")} className={button}><Mail aria-hidden className="size-5" /></a></li>
+        <li><button type="button" aria-label={t("Copy the link")} onClick={copy} className={button}>{copied ? <Check aria-hidden className="size-5" /> : <Link2 aria-hidden className="size-5" />}</button></li>
       </ul>
-      <p role="status" className="text-sm text-muted empty:hidden">{copied === null ? "" : copied ? "The link has been copied." : "Copying is blocked in this browser. Copy the address at the top of the window."}</p>
+      <p role="status" className="text-sm text-muted empty:hidden">{copied === null ? "" : copied ? t("The link has been copied.") : t("Copying is blocked in this browser. Copy the address at the top of the window.")}</p>
     </div>
   );
 }

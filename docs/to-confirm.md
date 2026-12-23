@@ -48,3 +48,9 @@ The content comes from rustenburg.gov.za, the documents published there and a fe
 - Permission to use the municipal logo, the portraits and the photographs taken from the official website and newsletters. The image credits page lists them.
 - The privacy text and the PAIA section, which need legal approval.
 - The security certificate of the official website expires on 30 December 2026. Document links open files there, so they depend on its renewal.
+
+## Translations
+
+- Setswana, Afrikaans and isiXhosa texts need a check by fluent speakers. Start with the menus, the report form and its error messages, emergency information, and the names of the directorates and offices.
+- The municipality may have its own approved names for directorates, committees and plans in Setswana, Afrikaans and isiXhosa. The website uses descriptive translations and shows the official English name on each directorate page.
+- Tenders, vacancies and official notices are in English until the municipality approves a translation. See [translations.md](translations.md).

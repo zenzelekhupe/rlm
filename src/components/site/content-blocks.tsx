@@ -1,14 +1,16 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/i18n/link";
 import type { ReactNode } from "react";
 import { cx, RichText } from "@/components/ui";
 import { linksOf, mediaUrl, type PageLink, type Statistic, type Unit } from "@/lib/content";
 import type { Tables } from "@/lib/database.types";
 import { telHref } from "@/lib/format";
+import { getI18n } from "@/i18n/server";
 
 /** Opens other websites in a new tab and says so to screen readers. */
-export function SmartLink({ href, className = "text-link", children }: { href: string; className?: string; children: ReactNode }) {
-  if (/^https?:\/\//.test(href)) return <a href={href} target="_blank" rel="noreferrer" className={className}>{children}<span className="sr-only"> (opens in a new tab)</span></a>;
+export async function SmartLink({ href, className = "text-link", children }: { href: string; className?: string; children: ReactNode }) {
+  const { t } = await getI18n();
+  if (/^https?:\/\//.test(href)) return <a href={href} target="_blank" rel="noreferrer" className={className}>{children}<span className="sr-only">{" "}{t("(opens in a new tab)")}</span></a>;
   return <Link href={href} className={className}>{children}</Link>;
 }
 
@@ -17,8 +19,20 @@ export function LinkList({ links, className }: { links: PageLink[]; className?: 
   return <ul className={cx("space-y-2.5", className)}>{links.map((l) => <li key={l.href}><SmartLink href={l.href}>{l.label}</SmartLink></li>)}</ul>;
 }
 
-export function ConfirmNote({ children }: { children?: ReactNode }) {
-  return <p className="mt-2 max-w-xl border-l-2 border-gold-500 pl-3 text-sm text-muted"><strong className="font-semibold text-gold-700">To be confirmed.</strong> {children}</p>;
+export async function ConfirmNote({ children }: { children?: ReactNode }) {
+  const { t } = await getI18n();
+  return <p className="mt-2 max-w-xl border-l-2 border-gold-500 pl-3 text-sm text-muted"><strong className="font-semibold text-gold-700">{t("To be confirmed.")}</strong> {children}</p>;
+}
+
+/** Tells visitors who chose another language why they are about to read English. */
+export async function EnglishNote({ text, official }: { text: string | null | undefined; official?: boolean }) {
+  const { t, inEnglish } = await getI18n();
+  if (!inEnglish(text)) return null;
+  return (
+    <p className="mb-8 max-w-[44rem] border-l-4 border-gold-500 bg-mist px-5 py-4">
+      {official ? t("This is an official text, so it is shown in English, as the municipality published it. If you need help to understand it, phone 014 590 3111.") : t("This text is available in English only.")}
+    </p>
+  );
 }
 
 /** Name and phone pairs, with an optional note under the name. */
@@ -36,7 +50,8 @@ export function PhoneList({ items, className }: { items: Unit[]; className?: str
 }
 
 /** One managed text block: heading, text, links and an optional photograph. */
-export function ContentSection({ section: s, level = 2, className }: { section: Tables<"content_sections">; level?: 2 | 3; className?: string }) {
+export async function ContentSection({ section: s, level = 2, className }: { section: Tables<"content_sections">; level?: 2 | 3; className?: string }) {
+  const { t } = await getI18n();
   const H = level === 2 ? "h2" : "h3";
   return (
     <section className={className}>
@@ -44,7 +59,7 @@ export function ContentSection({ section: s, level = 2, className }: { section: 
       {s.image_path ? <Image src={mediaUrl(s.image_path)!} alt={s.image_alt ?? ""} width={1000} height={560} sizes="(min-width: 1024px) 50vw, 100vw" className="mt-6 aspect-16/9 w-full object-cover" /> : null}
       <RichText text={s.body} className="mt-4 max-w-[44rem] text-lg leading-relaxed" />
       <LinkList links={linksOf(s)} className="mt-5" />
-      {s.needs_confirmation && !s.source ? <ConfirmNote>Phone the municipality before you rely on this.</ConfirmNote> : null}
+      {s.needs_confirmation && !s.source ? <ConfirmNote>{t("Phone the municipality before you rely on this.")}</ConfirmNote> : null}
     </section>
   );
 }
@@ -56,9 +71,10 @@ export function SectionColumns({ sections, className }: { sections: Tables<"cont
 }
 
 const sources = (rows: Statistic[]) => [...new Set(rows.map((r) => r.source?.replace(/\.$/, "")).filter(Boolean))].join("; ");
-export function SourceLine({ rows, className }: { rows: Statistic[]; className?: string }) {
+export async function SourceLine({ rows, className }: { rows: Statistic[]; className?: string }) {
+  const { t } = await getI18n();
   const text = sources(rows);
-  return text ? <p className={cx("mt-3 text-sm text-muted", className)}>Source: {text}.</p> : null;
+  return text ? <p className={cx("mt-3 text-sm text-muted", className)}>{t("Source: {source}.", { source: text })}</p> : null;
 }
 
 /** Large figures in a ruled row. */
@@ -76,7 +92,8 @@ export function FigureRow({ rows, className }: { rows: Statistic[]; className?: 
 }
 
 /** A table whose rows carry a bar, so that the numbers stay readable without the drawing. */
-export function BarTable({ caption, rows, labelHeading, valueHeading }: { caption: string; rows: Statistic[]; labelHeading: string; valueHeading: string }) {
+export async function BarTable({ caption, rows, labelHeading, valueHeading }: { caption: string; rows: Statistic[]; labelHeading: string; valueHeading: string }) {
+  const { t } = await getI18n();
   const max = Math.max(...rows.map((r) => r.amount ?? 0), 1);
   return (
     <table className="w-full border-t border-line text-left">
@@ -85,7 +102,7 @@ export function BarTable({ caption, rows, labelHeading, valueHeading }: { captio
       <tbody>
         {rows.map((r) => (
           <tr key={r.id} className="border-b border-line align-top">
-            <th scope="row" className="w-2/5 py-2.5 pr-4 font-normal">{r.label}{r.note ? <span className="block text-sm text-muted">{r.note}</span> : null}{r.needs_confirmation ? <span className="block text-sm font-semibold text-gold-700">To be confirmed</span> : null}</th>
+            <th scope="row" className="w-2/5 py-2.5 pr-4 font-normal">{r.label}{r.note ? <span className="block text-sm text-muted">{r.note}</span> : null}{r.needs_confirmation ? <span className="block text-sm font-semibold text-gold-700">{t("To be confirmed")}</span> : null}</th>
             <td className="py-2.5"><span className="flex items-center gap-3"><span className="tabular w-24 shrink-0 text-right font-semibold">{r.value}</span><span className="h-3 flex-1"><span aria-hidden className="block h-full rounded-r-[2px] bg-navy-800" style={{ width: `${Math.max(1.5, ((r.amount ?? 0) / max) * 100)}%` }} /></span></span></td>
           </tr>
         ))}

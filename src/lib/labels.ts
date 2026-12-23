@@ -83,6 +83,9 @@ export function effectiveTenderStatus(t: { tender_status: Enums<"tender_status">
   return t.tender_status === "open" && new Date(t.closing_at) <= new Date() ? "closed" : t.tender_status;
 }
 
+/** The kinds of result that the search_site function of the database returns, and the website's own pages. */
+export const searchKinds = ["Page", "Service", "News", "Notice", "Tender", "Vacancy", "Document", "Tender archive", "Department", "Facility", "Contact", "Councillor", "Leadership", "Project", "Attraction", "Visitor information"];
+
 /** The magazine categories, in the order of the filter bar. Staff choose one of the editorial ones for a story. */
 export const newsCategories = [
   { key: "municipal", label: "Municipal News" },

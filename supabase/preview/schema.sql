@@ -295,7 +295,7 @@ CREATE TABLE preview.news (
     title text NOT NULL,
     summary text NOT NULL,
     body text DEFAULT ''::text NOT NULL,
-    category text DEFAULT 'Municipal news'::text NOT NULL,
+    category text DEFAULT 'Municipal News'::text NOT NULL,
     image_path text,
     image_alt text,
     is_featured boolean DEFAULT false NOT NULL,
@@ -306,6 +306,14 @@ CREATE TABLE preview.news (
     created_by uuid,
     created_at timestamp with time zone DEFAULT now() NOT NULL,
     updated_at timestamp with time zone DEFAULT now() NOT NULL,
+    image_caption text,
+    image_shape text DEFAULT 'landscape'::text NOT NULL,
+    image_is_archive boolean DEFAULT false NOT NULL,
+    links jsonb DEFAULT '[]'::jsonb NOT NULL,
+    CONSTRAINT news_category_known CHECK ((category = ANY (ARRAY['Municipal News'::text, 'Community'::text, 'Projects & Development'::text, 'Events'::text, 'Public Notices'::text]))),
+    CONSTRAINT news_image_caption_check CHECK ((char_length(image_caption) <= 300)),
+    CONSTRAINT news_image_shape_check CHECK ((image_shape = ANY (ARRAY['landscape'::text, 'portrait'::text]))),
+    CONSTRAINT news_links_check CHECK ((jsonb_typeof(links) = 'array'::text)),
     CONSTRAINT news_slug_check CHECK ((slug ~ '^[a-z0-9-]+$'::text)),
     CONSTRAINT news_summary_check CHECK (((char_length(summary) >= 10) AND (char_length(summary) <= 500))),
     CONSTRAINT news_title_check CHECK (((char_length(title) >= 5) AND (char_length(title) <= 200))),
@@ -512,6 +520,18 @@ CREATE TABLE preview.tourism_listings (
     CONSTRAINT tourism_listings_name_check CHECK (((char_length(name) >= 3) AND (char_length(name) <= 160))),
     CONSTRAINT tourism_listings_website_check CHECK ((website ~ '^https?://'::text))
 );
+CREATE TABLE preview.translations (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    locale text NOT NULL,
+    source text NOT NULL,
+    source_hash text GENERATED ALWAYS AS (md5(source)) STORED NOT NULL,
+    text text NOT NULL,
+    approved_by uuid,
+    updated_at timestamp with time zone DEFAULT now() NOT NULL,
+    CONSTRAINT translations_locale_check CHECK ((locale = ANY (ARRAY['tn'::text, 'af'::text, 'xh'::text]))),
+    CONSTRAINT translations_source_check CHECK (((length(source) >= 1) AND (length(source) <= 20000))),
+    CONSTRAINT translations_text_check CHECK (((length(TRIM(BOTH FROM text)) >= 1) AND (length(TRIM(BOTH FROM text)) <= 40000)))
+);
 CREATE TABLE preview.vacancies (
     id uuid DEFAULT gen_random_uuid() NOT NULL,
     reference text NOT NULL,
@@ -622,6 +642,10 @@ ALTER TABLE ONLY preview.tourism_listings
     ADD CONSTRAINT tourism_listings_kind_name_key UNIQUE (kind, name);
 ALTER TABLE ONLY preview.tourism_listings
     ADD CONSTRAINT tourism_listings_pkey PRIMARY KEY (id);
+ALTER TABLE ONLY preview.translations
+    ADD CONSTRAINT translations_locale_source_hash_key UNIQUE (locale, source_hash);
+ALTER TABLE ONLY preview.translations
+    ADD CONSTRAINT translations_pkey PRIMARY KEY (id);
 ALTER TABLE ONLY preview.vacancies
     ADD CONSTRAINT vacancies_pkey PRIMARY KEY (id);
 ALTER TABLE ONLY preview.vacancies
@@ -640,6 +664,7 @@ CREATE INDEX documents_created_by_idx ON preview.documents USING btree (created_
 CREATE INDEX documents_title_idx ON preview.documents USING btree (title);
 CREATE INDEX facilities_kind_idx ON preview.facilities USING btree (kind, sort_order);
 CREATE INDEX leaders_department_id_idx ON preview.leaders USING btree (department_id);
+CREATE INDEX news_category_idx ON preview.news USING btree (category, published_at DESC) WHERE (status = 'published'::preview.publish_status);
 CREATE INDEX news_created_by_idx ON preview.news USING btree (created_by);
 CREATE INDEX news_published_idx ON preview.news USING btree (published_at DESC) WHERE (status = 'published'::preview.publish_status);
 CREATE INDEX notices_created_by_idx ON preview.notices USING btree (created_by);
@@ -652,6 +677,7 @@ CREATE INDEX services_department_id_idx ON preview.services USING btree (departm
 CREATE INDEX tenders_closing_idx ON preview.tenders USING btree (closing_at) WHERE (status = 'published'::preview.publish_status);
 CREATE INDEX tenders_created_by_idx ON preview.tenders USING btree (created_by);
 CREATE INDEX tenders_department_id_idx ON preview.tenders USING btree (department_id);
+CREATE INDEX translations_approved_by_idx ON preview.translations USING btree (approved_by);
 CREATE INDEX vacancies_closing_idx ON preview.vacancies USING btree (closing_at) WHERE (status = 'published'::preview.publish_status);
 CREATE INDEX vacancies_created_by_idx ON preview.vacancies USING btree (created_by);
 CREATE INDEX vacancies_department_id_idx ON preview.vacancies USING btree (department_id);
@@ -673,6 +699,7 @@ ALTER TABLE ONLY preview.vacancies
     ADD CONSTRAINT vacancies_department_id_fkey FOREIGN KEY (department_id) REFERENCES preview.departments(id) ON DELETE SET NULL;
 CREATE POLICY "Everyone reads active departments" ON preview.departments FOR SELECT TO anon USING (is_active);
 CREATE POLICY "Everyone reads settings" ON preview.site_settings FOR SELECT TO authenticated, anon USING (true);
+CREATE POLICY "Everyone reads translations" ON preview.translations FOR SELECT TO authenticated, anon USING (true);
 CREATE POLICY "Everyone reads wards" ON preview.wards FOR SELECT TO authenticated, anon USING (true);
 CREATE POLICY "Public reads current version" ON preview.document_versions FOR SELECT TO anon USING ((is_current AND (EXISTS ( SELECT 1
    FROM preview.documents d
@@ -721,6 +748,7 @@ ALTER TABLE preview.site_settings ENABLE ROW LEVEL SECURITY;
 ALTER TABLE preview.statistics ENABLE ROW LEVEL SECURITY;
 ALTER TABLE preview.tenders ENABLE ROW LEVEL SECURITY;
 ALTER TABLE preview.tourism_listings ENABLE ROW LEVEL SECURITY;
+ALTER TABLE preview.translations ENABLE ROW LEVEL SECURITY;
 ALTER TABLE preview.vacancies ENABLE ROW LEVEL SECURITY;
 ALTER TABLE preview.wards ENABLE ROW LEVEL SECURITY;
 grant usage on schema preview to anon, authenticated, service_role;

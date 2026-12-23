@@ -1,52 +1,54 @@
+import { msg } from "@/i18n/translate";
+
 export type NavItem = { label: string; href: string; children?: { label: string; href: string }[] };
 
 export const navigation: NavItem[] = [
-  { label: "Home", href: "/" },
-  { label: "About Us", href: "/about", children: [
-    { label: "About the municipality", href: "/about" },
-    { label: "Mayor and political leadership", href: "/about/leadership" },
-    { label: "Municipal Manager and directors", href: "/about/municipal-manager" },
-    { label: "Council and ward councillors", href: "/about/council" },
-    { label: "Development projects", href: "/projects" },
-    { label: "Business and investment", href: "/business" },
-    { label: "Tourism and attractions", href: "/tourism" },
-    { label: "Plan your visit", href: "/tourism/plan-your-visit" },
-    { label: "Photo gallery", href: "/gallery" },
+  { label: msg("Home"), href: "/" },
+  { label: msg("About Us"), href: "/about", children: [
+    { label: msg("About the municipality"), href: "/about" },
+    { label: msg("Mayor and political leadership"), href: "/about/leadership" },
+    { label: msg("Municipal Manager and directors"), href: "/about/municipal-manager" },
+    { label: msg("Council and ward councillors"), href: "/about/council" },
+    { label: msg("Development projects"), href: "/projects" },
+    { label: msg("Business and investment"), href: "/business" },
+    { label: msg("Tourism and attractions"), href: "/tourism" },
+    { label: msg("Plan your visit"), href: "/tourism/plan-your-visit" },
+    { label: msg("Photo gallery"), href: "/gallery" },
   ] },
-  { label: "Municipal Services", href: "/services", children: [
-    { label: "All services", href: "/services" },
-    { label: "Customer care", href: "/customer-care" },
-    { label: "Report a problem", href: "/customer-care/report" },
-    { label: "Track a complaint", href: "/customer-care/track" },
-    { label: "Service alerts", href: "/service-alerts" },
-    { label: "Libraries", href: "/libraries" },
-    { label: "Halls, parks and other facilities", href: "/facilities" },
+  { label: msg("Municipal Services"), href: "/services", children: [
+    { label: msg("All services"), href: "/services" },
+    { label: msg("Customer care"), href: "/customer-care" },
+    { label: msg("Report a problem"), href: "/customer-care/report" },
+    { label: msg("Track a complaint"), href: "/customer-care/track" },
+    { label: msg("Service alerts"), href: "/service-alerts" },
+    { label: msg("Libraries"), href: "/libraries" },
+    { label: msg("Halls, parks and other facilities"), href: "/facilities" },
   ] },
-  { label: "Departments", href: "/departments" },
-  { label: "Tenders", href: "/tenders", children: [
-    { label: "Current tenders", href: "/tenders" },
-    { label: "Awarded bids", href: "/tenders/archive?category=bid_award" },
-    { label: "Tender archive", href: "/tenders/archive" },
+  { label: msg("Departments"), href: "/departments" },
+  { label: msg("Tenders"), href: "/tenders", children: [
+    { label: msg("Current tenders"), href: "/tenders" },
+    { label: msg("Awarded bids"), href: "/tenders/archive?category=bid_award" },
+    { label: msg("Tender archive"), href: "/tenders/archive" },
   ] },
-  { label: "Vacancies", href: "/vacancies" },
-  { label: "News & Notices", href: "/news", children: [
-    { label: "News and announcements", href: "/news" },
-    { label: "Public notices", href: "/notices" },
-    { label: "Public participation", href: "/participation" },
+  { label: msg("Vacancies"), href: "/vacancies" },
+  { label: msg("News & Notices"), href: "/news", children: [
+    { label: msg("News and announcements"), href: "/news" },
+    { label: msg("Public notices"), href: "/notices" },
+    { label: msg("Public participation"), href: "/participation" },
   ] },
-  { label: "Documents", href: "/documents", children: [
-    { label: "All municipal documents", href: "/documents" },
-    { label: "Integrated Development Plan", href: "/idp" },
-    { label: "Budgets and annual reports", href: "/budgets-and-reports" },
-    { label: "Council minutes", href: "/documents?category=council_document" },
-    { label: "Policies", href: "/documents?category=policy" },
-    { label: "By-laws", href: "/documents?category=by_law" },
-    { label: "Application forms", href: "/documents?category=form" },
+  { label: msg("Documents"), href: "/documents", children: [
+    { label: msg("All municipal documents"), href: "/documents" },
+    { label: msg("Integrated Development Plan"), href: "/idp" },
+    { label: msg("Budgets and annual reports"), href: "/budgets-and-reports" },
+    { label: msg("Council minutes"), href: "/documents?category=council_document" },
+    { label: msg("Policies"), href: "/documents?category=policy" },
+    { label: msg("By-laws"), href: "/documents?category=by_law" },
+    { label: msg("Application forms"), href: "/documents?category=form" },
   ] },
-  { label: "Contact", href: "/contact", children: [
-    { label: "Contact us", href: "/contact" },
-    { label: "Contact directory", href: "/contact/directory" },
-    { label: "Emergency numbers", href: "/contact#emergency" },
+  { label: msg("Contact"), href: "/contact", children: [
+    { label: msg("Contact us"), href: "/contact" },
+    { label: msg("Contact directory"), href: "/contact/directory" },
+    { label: msg("Emergency numbers"), href: "/contact#emergency" },
   ] },
 ];
 

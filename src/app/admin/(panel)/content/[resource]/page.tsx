@@ -64,7 +64,7 @@ export default async function ResourceList({ params, searchParams }: Props) {
           </DataTable>
         ) : <div className="p-5"><EmptyState title={q || chosen ? "Nothing matches your search" : `No ${r.title.toLowerCase()} yet`}>{q || chosen ? "Try other words or clear the filters." : null}</EmptyState></div>}
       </div>
-      <ResultCount total={total} noun={r.singular} plural={`${r.title.toLowerCase()}`} />
+      <ResultCount total={total} none={`No ${r.title.toLowerCase()} found`} one={`1 ${r.singular}`} many={`${total} ${r.title.toLowerCase()}`} />
       <Pagination page={page} total={total} size={SIZE} path={`/admin/content/${key}`} params={{ q, filter: chosen }} />
     </>
   );

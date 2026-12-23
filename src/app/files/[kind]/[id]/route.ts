@@ -1,4 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { allMessages } from "@/i18n/catalogue";
+import { defaultLocale, isLocale, LOCALE_COOKIE } from "@/i18n/config";
+import { msg } from "@/i18n/translate";
 import { serviceDb } from "@/lib/supabase/admin";
 import { staffDb } from "@/lib/supabase/server";
 
@@ -10,7 +13,8 @@ const uuid = /^[0-9a-f-]{36}$/;
  */
 export async function GET(request: NextRequest, { params }: RouteContext<"/files/[kind]/[id]">) {
   const { kind, id } = await params;
-  const missing = () => new NextResponse("This file is not available.", { status: 404 });
+  const saved = request.cookies.get(LOCALE_COOKIE)?.value, text = msg("This file is not available.");
+  const missing = () => new NextResponse(allMessages[isLocale(saved) ? saved : defaultLocale][text] ?? text, { status: 404 });
   if (!uuid.test(id)) return missing();
 
   const db = await staffDb();
