@@ -7,6 +7,7 @@ This is a development preview. It does not replace https://www.rustenburg.gov.za
 ## What it does
 
 - **Public website:** a news magazine with a slideshow and categories, notices, service alerts, tenders, vacancies, a library of more than 2,000 official documents, a tender archive, services, departments, leadership, council, libraries and facilities, IDP, budgets, tourism, projects, photo gallery, search and a contact directory.
+- **Four languages:** English, Setswana, Afrikaans and isiXhosa, each with its own addresses (`/en`, `/tn`, `/af`, `/xh`). See [docs/translations.md](docs/translations.md).
 - **Customer care:** residents report a problem with photos, receive a reference number and follow the progress.
 - **Administration at `/admin`:** seven staff roles, complaint handling, publishing, document versions, reports, users, settings and an audit log.
 
@@ -43,7 +44,8 @@ The browser tests need the local database and the test staff from `scripts/seed-
 
 | Path | Contents |
 | --- | --- |
-| `src/app/(site)` | Public pages |
+| `src/app/[locale]/(site)` | Public pages |
+| `src/i18n` | Languages: addresses, translator and the catalogue of translations |
 | `src/app/admin` | Administration |
 | `src/lib/admin/resources.ts` | The fields, columns and options of every content editor |
 | `src/lib/labels.ts` | Statuses, categories and role names |

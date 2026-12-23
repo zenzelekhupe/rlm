@@ -73,7 +73,7 @@ function MobileItem({ item, active, close }: { item: NavItem; active: boolean; c
 }
 
 export function MainNav({ settings }: { settings: Record<string, string> }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const section = activeSection(splitLocale(usePathname()).path);
   const [menu, setMenu] = useState<string | null>(null);
   const [search, setSearch] = useState(false);
@@ -105,7 +105,7 @@ export function MainNav({ settings }: { settings: Record<string, string> }) {
   return (
     <div ref={root} className="flex flex-1 items-stretch justify-end nav:justify-between nav:pl-[14.75rem] min-[86rem]:pl-[15.25rem]">
       <nav aria-label={t("Main")} className="hidden nav:flex">
-        <ul className="flex whitespace-nowrap text-[0.875rem] font-semibold text-ink min-[86rem]:text-[0.9375rem]">
+        <ul className={`flex whitespace-nowrap font-semibold text-ink ${locale === "en" ? "text-[0.875rem] min-[86rem]:text-[0.9375rem]" : "text-[0.8125rem] min-[86rem]:text-[0.875rem] min-[100rem]:text-[0.9375rem]"}`}>
           {navigation.map((item, i) => <DesktopItem key={item.href} item={item} end={i > navigation.length - 3} active={section === item.href} open={menu === item.href} setOpen={setMenu} />)}
         </ul>
       </nav>
@@ -114,7 +114,7 @@ export function MainNav({ settings }: { settings: Record<string, string> }) {
         <button ref={searchButton} type="button" aria-expanded={search} aria-controls="site-search" aria-label={t("Search")} onClick={() => { setMenu(null); setSearch(!search); }} className="grid size-11 place-items-center hover:text-gold-700">
           {search ? <X aria-hidden className="size-5" /> : <Search aria-hidden className="size-5" />}
         </button>
-        <button type="button" onClick={() => setMobile(true)} aria-haspopup="dialog" className="flex h-11 items-center gap-2 pl-2 font-semibold nav:hidden"><Menu aria-hidden className="size-6" />{t("Menu")}</button>
+        <button type="button" onClick={() => setMobile(true)} aria-haspopup="dialog" className="flex h-11 items-center gap-2 pl-2 font-semibold nav:hidden"><Menu aria-hidden className="size-6" /><span className="max-[26rem]:sr-only">{t("Menu")}</span></button>
       </div>
       <div id="site-search" data-origin="top-right" className={`t-dropdown absolute inset-x-0 top-full border-t-[3px] border-gold-500 bg-white p-5 shadow-xl nav:left-auto nav:right-12 nav:w-[34rem] ${search ? "is-open" : ""}`}>
         <SearchBox id="header-search" autoFocus={search} onDone={() => setSearch(false)} />

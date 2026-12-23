@@ -47,10 +47,11 @@ export function LanguageMenu({ id, compact }: { id: string; compact?: boolean })
   const name = languageOf(locale).name;
   return (
     <div ref={root} className="relative">
-      <button ref={button} type="button" aria-expanded={open} aria-controls={id} aria-label={t("Language: {name}", { name })} onClick={() => setOpen(!open)}
+      <button ref={button} type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}
         className={compact ? "flex h-11 items-center gap-1 px-1.5 font-semibold hover:text-gold-700" : "flex h-9 items-center gap-2 px-2 font-semibold hover:text-gold-400"}>
         <Globe aria-hidden className={compact ? "size-5" : "size-4 text-gold-400"} />
-        {compact ? <><span className="max-sm:hidden">{name}</span><span className="uppercase sm:hidden">{locale}</span></> : name}
+        <span className="sr-only">{t("Language: {name}", { name })}</span>
+        <span aria-hidden>{compact ? <><span className="max-sm:hidden">{name}</span><span className="uppercase sm:hidden">{locale}</span></> : name}</span>
         <ChevronDown aria-hidden className={`size-3.5 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
       </button>
       <div id={id} data-origin="top-right" className={`t-dropdown absolute right-0 top-full z-20 w-52 border-t-[3px] border-gold-500 bg-white py-2 text-base text-ink shadow-xl ring-1 ring-line ${open ? "is-open" : ""}`}>

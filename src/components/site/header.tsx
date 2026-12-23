@@ -24,18 +24,18 @@ async function PreviewNotice() {
 }
 
 export async function SiteHeader({ settings }: { settings: Settings }) {
-  const { t } = await getI18n();
+  const { t, locale } = await getI18n();
   return (
     <>
       <a href="#main" className="absolute left-4 top-2 z-[60] -translate-y-20 bg-gold-400 px-4 py-3 font-semibold text-navy-950 focus:translate-y-0">{t("Skip to main content")}</a>
       <PreviewNotice />
       <header className="sticky top-0 z-50 bg-white shadow-[0_1px_0_var(--color-line)] nav:relative">
         <div className="hidden h-11 bg-navy-950 text-sm text-white nav:block">
-          <div className="wrap flex h-full items-center justify-between pl-[calc(clamp(1.25rem,4vw,3rem)+15rem)]">
+          <div className="wrap flex h-full items-center justify-between gap-4 whitespace-nowrap pl-[calc(clamp(1.25rem,4vw,3rem)+15rem)]">
             <div className="flex items-center gap-7">
               <a href={telHref(settings.switchboard)} className="flex items-center gap-2 hover:text-gold-400"><Phone aria-hidden className="size-4 text-gold-400" />{t("Switchboard")} <span className="tabular font-semibold">{settings.switchboard}</span></a>
               <a href={telHref(settings.emergency_fire)} className="flex items-center gap-2 hover:text-gold-400"><Siren aria-hidden className="size-4 text-gold-400" />{t("Fire and emergency")} <span className="tabular font-semibold">{settings.emergency_fire}</span></a>
-              <Link href="/contact#emergency" className="underline decoration-white/40 underline-offset-4 hover:decoration-gold-400">{t("All emergency numbers")}</Link>
+              <Link href="/contact#emergency" className={`${locale === "en" ? "max-[86rem]:hidden " : "max-[100rem]:hidden "}underline decoration-white/40 underline-offset-4 hover:decoration-gold-400`}>{t("All emergency numbers")}</Link>
             </div>
             <div className="flex items-center gap-2">
               <SocialLinks settings={settings} />

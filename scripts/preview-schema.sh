@@ -7,12 +7,12 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 db="docker exec -i supabase_db_rlm"
-tables="attachments|attractions|contacts|content_sections|councillors|departments|document_versions|documents|facilities|leaders|news|notices|participation_events|photos|projects|service_alerts|services|site_settings|statistics|tenders|tourism_listings|vacancies|wards"
+tables="attachments|attractions|contacts|content_sections|councillors|departments|document_versions|documents|facilities|leaders|news|notices|participation_events|photos|projects|service_alerts|services|site_settings|statistics|tenders|tourism_listings|translations|vacancies|wards"
 types="alert_severity|complaint_category|document_category|publish_status|tender_status"
 
 $db sh -c 'pg_dump -U postgres -Fc -s -n public postgres > /tmp/preview.dump && pg_restore -l /tmp/preview.dump' |
   grep -E " (TYPE public ($types)|FUNCTION public (search_site|document_counts)\([a-z, ]*\)|TABLE public ($tables)|(CONSTRAINT|FK CONSTRAINT) public ($tables)|INDEX public|POLICY public ($tables) (Public|Everyone)|ROW SECURITY public ($tables)) " |
-  grep -vE "FK CONSTRAINT .*_(created_by|uploaded_by|updated_by|assigned_to)_fkey |INDEX public (complaint|audit|profiles|contact_messages|rate)" |
+  grep -vE "FK CONSTRAINT .*_(created_by|uploaded_by|updated_by|assigned_to|approved_by)_fkey |INDEX public (complaint|audit|profiles|contact_messages|rate)" |
   $db sh -c 'cat > /tmp/preview.list'
 
 {

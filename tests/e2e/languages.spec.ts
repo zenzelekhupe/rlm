@@ -50,6 +50,18 @@ test("display choices survive a change of language", async ({ page }) => {
   await expectNoSidewaysScroll(page);
 });
 
+test("the header fits in every language at every width", async ({ page, isMobile }) => {
+  test.skip(isMobile, "This test sets its own sizes.");
+  for (const code of ["en", "tn", "af", "xh"]) for (const width of [340, 412, 768, 1100, 1245, 1366, 1440, 1600, 1920]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto(`/${code}/contact`);
+    const where = `${code} at ${width}`;
+    expect(await page.evaluate(() => [...document.querySelectorAll("header a, header button")].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 1 && !e.closest("dialog, .t-dropdown") && r.right > innerWidth - 8; }).map((e) => e.textContent)), where).toEqual([]);
+    expect(await page.evaluate(() => [...document.querySelectorAll("header .nav\\:block a, header .nav\\:block button")].filter((e) => !e.closest(".t-dropdown") && e.getBoundingClientRect().height > 40).map((e) => e.textContent)), where).toEqual([]);
+    await expectNoSidewaysScroll(page);
+  }
+});
+
 test("a first visit opens in English, and search engines find every language", async ({ page }) => {
   await page.goto("/about");
   await expect(page).toHaveURL(/\/en\/about$/);
