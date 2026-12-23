@@ -1,7 +1,7 @@
 "use client";
 
 import NextLink from "next/link";
-import { createContext, useContext, useMemo, type ComponentProps, type ReactNode } from "react";
+import { createContext, useContext, useLayoutEffect, useMemo, type ComponentProps, type ReactNode } from "react";
 import { formatters } from "@/lib/format";
 import { defaultLocale, localePath, type Locale } from "./config";
 import { createTranslator, type Messages, type Values } from "./translate";
@@ -12,6 +12,15 @@ const Context = createContext<I18n>({ locale: defaultLocale, localised: false, m
 
 export function I18nProvider({ locale, messages, children }: { locale: Locale; messages: Messages; children: ReactNode }) {
   const value = useMemo(() => ({ locale, messages, localised: true }), [locale, messages]);
+  // A change of language replaces the html element, and with it the text size and contrast that the visitor chose.
+  useLayoutEffect(() => {
+    const root = document.documentElement.dataset;
+    try {
+      const text = localStorage.getItem("rlm-text"), contrast = localStorage.getItem("rlm-contrast");
+      if (text) root.text = text;
+      if (contrast) root.contrast = contrast;
+    } catch { /* storage may be blocked */ }
+  }, [locale]);
   return <Context value={value}>{children}</Context>;
 }
 

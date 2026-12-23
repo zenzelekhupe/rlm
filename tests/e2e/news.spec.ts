@@ -2,8 +2,8 @@ import { expect, test } from "@playwright/test";
 import { expectNoSidewaysScroll, session, sql, unique } from "./helpers";
 
 const magazine = "section[aria-labelledby=latest-news]";
-const carousel = '[aria-roledescription="carousel"]';
-const shown = `${carousel} [aria-roledescription="slide"]:not([inert])`;
+const carousel = "[data-carousel]";
+const shown = `${carousel} [data-slide]:not([inert])`;
 
 test("the slideshow turns by itself, pauses, and follows the arrows and indicators", async ({ page, isMobile }) => {
   await page.goto("/");
@@ -40,7 +40,7 @@ test("the filters change the homepage section and lead to the category page", as
     await section.getByRole("button", { name, exact: true }).click();
     await expect(section.getByRole("button", { name, exact: true })).toHaveAttribute("aria-pressed", "true");
     await expect(section.locator(shown).getByText(name, { exact: true })).toBeVisible();
-    await expect(section.getByRole("link", { name: `All in ${name}` })).toHaveAttribute("href", `/news?topic=${topic}`);
+    await expect(section.getByRole("link", { name: `All in ${name}` })).toHaveAttribute("href", `/en/news?topic=${topic}`);
     await expectNoSidewaysScroll(page);
   }
   await section.getByRole("link", { name: "All in Municipal News" }).click();
@@ -107,7 +107,7 @@ test.describe("the news editor", () => {
       await page.getByRole("button", { name: "Save changes" }).click();
       await expect(page.getByText("Your changes have been saved.")).toBeVisible();
       expect((await visitor.goto(address))?.status()).toBe(200);
-      await expect(visitor.getByRole("link", { name: "Another article" })).toHaveAttribute("href", "/news/led-connect-brings-business-licensing-online");
+      await expect(visitor.getByRole("link", { name: "Another article" })).toHaveAttribute("href", "/en/news/led-connect-brings-business-licensing-online");
       await expect(visitor.getByRole("link", { name: /Official website/ })).toHaveAttribute("href", "https://www.rustenburg.gov.za/");
       await visitor.goto("/");
       await expect(visitor.locator(`${magazine} ${carousel} h3`).filter({ hasText: title })).toHaveCount(1);

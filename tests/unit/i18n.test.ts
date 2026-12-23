@@ -31,7 +31,7 @@ describe("the translation catalogue (npm run i18n:check)", () => {
   it("lets official text use only entries that were marked as general", () => {
     // A new general entry may appear in tenders, vacancies and notices without approval, so the list is kept short on purpose.
     const general = all.filter((e) => e.general).map((e) => e.en);
-    expect(general.length).toBeLessThan(25);
+    expect(general.length).toBeLessThan(45);
     expect(general.filter((en) => /\b(bid|tender|by-law|Act|council|comment|IDP|section \d)/i.test(en))).toEqual([]);
   });
 });

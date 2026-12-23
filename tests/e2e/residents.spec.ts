@@ -28,7 +28,7 @@ test.describe("on a phone", () => {
     await menu.getByRole("navigation").getByRole("button").first().tap();
     await menu.getByRole("navigation").getByRole("link").filter({ visible: true }).nth(1).tap();
     await expect(menu).toBeHidden();
-    await expect(page).not.toHaveURL(/3100\/$/);
+    await expect(page).not.toHaveURL(/3100\/en$/);
   });
 });
 
@@ -49,7 +49,7 @@ test("the document library filters, previews and downloads", async ({ page, requ
   await page.locator("main select").first().selectOption("budget");
   await page.locator("main").getByRole("button", { name: "Search" }).click();
   await expect(page).toHaveURL(/category=budget/);
-  await page.locator("main a[href^='/documents/']").first().click();
+  await page.locator("main a[href^='/en/documents/']").first().click();
   await expect(page.getByText("Financial year").first()).toBeVisible();
   const href = await page.getByRole("link", { name: /Download this document/ }).getAttribute("href");
   const response = await request.get(href!, { maxRedirects: 0 });
@@ -179,9 +179,9 @@ test("the contact directory, facilities and tender archive can be searched", asy
 
   await page.goto("/tenders/archive?year=2024&category=quotation");
   await expect(page.locator("main select[name=year]")).toHaveValue("2024");
-  await expect(page.locator("main a[href^='/documents/']").first()).toBeVisible();
+  await expect(page.locator("main a[href^='/en/documents/']").first()).toBeVisible();
   await page.goto("/documents?category=quotation");
-  await expect(page).toHaveURL(/\/tenders\/archive\?category=quotation/);
+  await expect(page).toHaveURL(/\/en\/tenders\/archive\?category=quotation/);
 });
 
 test("the council page finds a councillor by name, area or ward", async ({ page }) => {

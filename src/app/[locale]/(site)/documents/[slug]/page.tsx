@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/document
 }
 
 export default async function DocumentPage({ params }: PageProps<"/[locale]/documents/[slug]">) {
-  const { t, row, formatDate } = await getI18n();
+  const { t, row, content, langOf, formatDate } = await getI18n();
   const d = row("documents", await getDocument((await params).slug));
   if (!d) notFound();
   const file = d.document_versions.find((v) => v.is_current);
@@ -27,10 +27,10 @@ export default async function DocumentPage({ params }: PageProps<"/[locale]/docu
   const more = `${home.href}?category=${d.category}`;
   return (
     <>
-      <PageHeader title={d.title} crumbs={[...(archive ? [{ label: t("Tenders"), href: "/tenders" }] : []), home, { label, href: more }]} intro={d.description || undefined} />
+      <PageHeader title={d.title} titleLang={langOf(d.title)} crumbs={[...(archive ? [{ label: t("Tenders"), href: "/tenders" }] : []), home, { label, href: more }]} intro={d.description || undefined} />
       <div className="wrap mt-6 grid gap-x-16 gap-y-10 lg:grid-cols-[21rem_minmax(0,1fr)]">
         <div>
-          <Facts items={[[t("Category"), label], [t("Financial year"), d.financial_year], [t("Date"), formatDate(d.published_on)], [t("Version"), file ? String(file.version) : null], [t("About this version"), file?.change_note], [t("Original title"), d.source_title && d.source_title !== d.title ? d.source_title : null], [t("Source"), file?.external_url ? t("Official municipal website") : null]]} />
+          <Facts items={[[t("Category"), label], [t("Financial year"), d.financial_year], [t("Date"), formatDate(d.published_on)], [t("Version"), file ? String(file.version) : null], [t("About this version"), content(file?.change_note)], [t("Original title"), d.source_title && d.source_title !== d.title ? d.source_title : null], [t("Source"), file?.external_url ? t("Official municipal website") : null]]} />
           {file ? <div className="mt-6"><FileLink file={{ href: `/files/document/${file.id}`, title: t("Download this document"), mime: file.mime_type, size: file.size_bytes, external: Boolean(file.external_url) }} /></div> : null}
           <Link href={more} className="text-link mt-6 inline-block">{t("More {category}", { category: label.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase()) })}</Link>
         </div>

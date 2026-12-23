@@ -5,6 +5,7 @@ import { session, sql, staff, type StaffKey } from "./helpers";
 const sections: Record<string, StaffKey[]> = {
   "/admin/complaints": ["admin", "manager", "water", "care"], "/admin/messages": ["admin", "manager", "comms", "care"], "/admin/reports": ["admin", "manager", "water", "care"],
   "/admin/content/news": ["admin", "manager", "comms"], "/admin/content/tenders": ["admin", "manager", "scm"], "/admin/content/vacancies": ["admin", "manager", "hr"], "/admin/content/documents": ["admin", "manager", "comms"],
+  "/admin/translations": ["admin", "comms"],
   "/admin/content/services": ["admin", "manager", "comms"], "/admin/content/photos": ["admin", "manager", "comms"], "/admin/content/departments": ["admin", "manager", "water"], "/admin/users": ["admin", "manager"], "/admin/audit": ["admin", "manager"], "/admin/settings": ["admin"],
 };
 for (const who of staff) {
