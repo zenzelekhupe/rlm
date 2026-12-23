@@ -16,7 +16,7 @@ export const translatedColumns = {
   projects: ["title", "summary", "location"],
   photos: ["title", "image_alt"],
   participation_events: ["title", "description", "venue"],
-  news: ["title", "summary", "body", "image_alt"],
+  news: ["title", "summary", "body", "image_alt", "image_caption", "links"],
   service_alerts: ["title", "message", "affected_areas"],
   notices: ["title", "summary", "body"],
   tenders: ["title", "description", "submission_details", "contract_period", "departments"],

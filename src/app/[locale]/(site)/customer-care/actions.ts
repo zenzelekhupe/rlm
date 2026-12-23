@@ -5,7 +5,6 @@ import { looksAutomated, sniffType, withinLimit } from "@/lib/server-guard";
 import { serviceDb } from "@/lib/supabase/admin";
 import { msg } from "@/i18n/translate";
 import { complaintSchema, fieldErrors, trackSchema, type FieldErrors } from "@/lib/validation";
-import { getI18n } from "@/i18n/server";
 
 const BUCKET = "complaint-photos";
 const extensions: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
@@ -15,7 +14,6 @@ export type UploadTicket = { path: string; url: string };
 
 /** Issues one-time upload links, so photos go straight to private storage. */
 export async function createPhotoUploads(types: string[]): Promise<{ tickets?: UploadTicket[]; error?: string }> {
-  const { path } = await getI18n();
   if (!Array.isArray(types) || types.length < 1 || types.length > 4 || types.some((t) => !(t in extensions))) {
     return { error: msg("Add up to four photos in JPG, PNG or WebP format.") };
   }
@@ -33,7 +31,6 @@ export async function createPhotoUploads(types: string[]): Promise<{ tickets?: U
 
 /** Confirms that each uploaded file exists, is small enough and really is an image. */
 async function checkPhotos(paths: string[]) {
-  const { path } = await getI18n();
   const storage = serviceDb().storage.from(BUCKET);
   const photos = [];
   for (const path of paths) {

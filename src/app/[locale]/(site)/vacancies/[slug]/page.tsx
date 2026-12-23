@@ -3,6 +3,7 @@ import Link from "@/i18n/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { EnglishNote } from "@/components/site/content-blocks";
+import { NewsFooter } from "@/components/site/news/article";
 import { FileLink } from "@/components/site/files";
 import { Countdown } from "@/components/site/rows";
 import { Badge, DemoBadge, Facts, PageHeader, RichText } from "@/components/ui";
@@ -53,6 +54,7 @@ export default async function VacancyPage({ params }: PageProps<"/[locale]/vacan
           ]} /></div>
         </aside>
       </div>
+      <div className="wrap"><NewsFooter id={v.id} path={`/vacancies/${v.slug}`} title={v.title} category="vacancies" /></div>
     </>
   );
 }

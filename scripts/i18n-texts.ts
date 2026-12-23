@@ -7,7 +7,7 @@ import { sentencesOf } from "@/i18n/translate";
 const src = join(import.meta.dirname, "../src");
 const staff = /^(app\/admin|components\/admin|lib\/admin)\//;
 /** Files whose texts reach the browser. Their translations have to be in interface.json. */
-const inBrowser = (file: string, code: string) => code.startsWith('"use client"') || /^(components\/ui\/|components\/site\/filters|content\/|lib\/validation|i18n\/)|\/actions\.ts$/.test(file);
+const inBrowser = (file: string, code: string) => code.startsWith('"use client"') || /^(components\/ui\/|components\/site\/filters|content\/(?!file-photos)|lib\/validation|i18n\/(?!server))|\/actions\.ts$/.test(file);
 
 /** Label lists that the public website shows. */
 const browserLabels = ["complaintCategories", "complaintStatuses", "complaintStatusHelp"] as const;
@@ -39,5 +39,6 @@ export function websiteTexts() {
     visit(ts.createSourceFile(file, code, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX));
   }
   for (const name of [...browserLabels, ...pageLabels]) for (const text of Object.values(labels[name])) add(text, "lib/labels.ts", (browserLabels as readonly string[]).includes(name));
+  for (const { label } of labels.newsCategories) add(label, "lib/labels.ts", true);
   return found;
 }

@@ -339,14 +339,14 @@ isOneToOne: false
                   ]
                 },"news": {
                   Row: {
-                    "body": string,"category": string,"created_at": string,"created_by": string | null,"id": string,"image_alt": string | null,"image_path": string | null,"is_demo": boolean,"is_featured": boolean,"published_at": string | null,"slug": string,"source_url": string | null,"status": Database["public"]['Enums']["publish_status"],"summary": string,"title": string,"updated_at": string
+                    "body": string,"category": string,"created_at": string,"created_by": string | null,"id": string,"image_alt": string | null,"image_caption": string | null,"image_is_archive": boolean,"image_path": string | null,"image_shape": string,"is_demo": boolean,"is_featured": boolean,"links": Json,"published_at": string | null,"slug": string,"source_url": string | null,"status": Database["public"]['Enums']["publish_status"],"summary": string,"title": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "body"?: string,"category"?: string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"image_alt"?: string | null,"image_path"?: string | null,"is_demo"?: boolean,"is_featured"?: boolean,"published_at"?: string | null,"slug": string,"source_url"?: string | null,"status"?: Database["public"]['Enums']["publish_status"],"summary": string,"title": string,"updated_at"?: string
+                    "body"?: string,"category"?: string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"image_alt"?: string | null,"image_caption"?: string | null,"image_is_archive"?: boolean,"image_path"?: string | null,"image_shape"?: string,"is_demo"?: boolean,"is_featured"?: boolean,"links"?: Json,"published_at"?: string | null,"slug": string,"source_url"?: string | null,"status"?: Database["public"]['Enums']["publish_status"],"summary": string,"title": string,"updated_at"?: string
                   }
                   Update: {
-                    "body"?: string,"category"?: string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"image_alt"?: string | null,"image_path"?: string | null,"is_demo"?: boolean,"is_featured"?: boolean,"published_at"?: string | null,"slug"?: string,"source_url"?: string | null,"status"?: Database["public"]['Enums']["publish_status"],"summary"?: string,"title"?: string,"updated_at"?: string
+                    "body"?: string,"category"?: string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"image_alt"?: string | null,"image_caption"?: string | null,"image_is_archive"?: boolean,"image_path"?: string | null,"image_shape"?: string,"is_demo"?: boolean,"is_featured"?: boolean,"links"?: Json,"published_at"?: string | null,"slug"?: string,"source_url"?: string | null,"status"?: Database["public"]['Enums']["publish_status"],"summary"?: string,"title"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     {

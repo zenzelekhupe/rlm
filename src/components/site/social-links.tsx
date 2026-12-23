@@ -9,7 +9,7 @@ const icons = {
 } as const;
 
 export function SocialLinks({ settings, className }: { settings: Record<string, string>; className?: string }) {
-  const { t, path } = useI18n();
+  const { t } = useI18n();
   const links = (["facebook", "x", "linkedin"] as const).filter((k) => settings[`${k}_url`]?.startsWith("https://"));
   return (
     <ul className={`flex items-center ${className ?? ""}`}>

@@ -32,7 +32,8 @@ export function createTranslator(messages: Messages) {
    */
   const content = <T extends string | null | undefined>(text: T): T => {
     if (!text) return text;
-    if (messages[text] !== undefined) return messages[text] as T;
+    const whole = messages[text] ?? messages[text.trim()];
+    if (whole !== undefined) return whole as T;
     if (!text.includes("\n") && !/^(## |- )/.test(text)) return text;
     const lines = linesOf(text);
     if (lines.some((l) => l.text && isWords(l.text) && messages[l.text] === undefined)) return text;
@@ -42,6 +43,9 @@ export function createTranslator(messages: Messages) {
   return { t, rich, content };
 }
 export type Translator = ReturnType<typeof createTranslator>;
+
+/** The parts that a translation has to keep: {values} and <links>. */
+export const marksOf = (text: string) => (text.match(/\{\w+\}|<\/?\w+>/g) ?? []).sort().join(" ");
 
 const isWords = (text: string) => /\p{L}{2}/u.test(text);
 /** Separates the "## " and "- " marks of the editor from the words that follow them. */

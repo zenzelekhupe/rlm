@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { cache } from "react";
 import { EnglishNote } from "@/components/site/content-blocks";
 import { FileLink, PdfPreview } from "@/components/site/files";
+import { NewsFooter } from "@/components/site/news/article";
 import { DemoBadge, Facts, PageHeader, RichText } from "@/components/ui";
 import { must } from "@/lib/content";
 import { publicDb } from "@/lib/supabase/public";
@@ -39,6 +40,7 @@ export default async function NoticePage({ params }: PageProps<"/[locale]/notice
           {hasFile ? <PdfPreview src={external ? n.external_url! : `/files/notice/${n.id}?preview=1`} title={n.title} size={null} /> : null}
         </div>
       </div>
+      <div className="wrap"><NewsFooter id={n.id} path={`/notices/${n.slug}`} title={n.title} category="notices" /></div>
     </>
   );
 }

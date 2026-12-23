@@ -11,7 +11,6 @@ import { getI18n } from "@/i18n/server";
 
 const find = async (slug: string) => (await getServices()).find((s) => s.slug === slug);
 export async function generateMetadata({ params }: PageProps<"/[locale]/services/[slug]">): Promise<Metadata> {
-  const { row } = await getI18n();
   const s = await find((await params).slug);
   return s ? { title: s.name, description: s.summary } : {};
 }

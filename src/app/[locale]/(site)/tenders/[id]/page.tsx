@@ -3,6 +3,7 @@ import Link from "@/i18n/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { EnglishNote } from "@/components/site/content-blocks";
+import { NewsFooter } from "@/components/site/news/article";
 import { FileLink } from "@/components/site/files";
 import { Countdown, TenderStatus } from "@/components/site/rows";
 import { DemoBadge, EmptyState, Facts, PageHeader, RichText } from "@/components/ui";
@@ -51,6 +52,7 @@ export default async function TenderPage({ params }: PageProps<"/[locale]/tender
           {tender.source_url ? <p className="mt-5 text-sm text-muted">{rich("Check the <a>official tender page</a> for changes before you bid.", { a: (x) => <a href={tender.source_url!} className="text-link">{x}</a> })}</p> : null}
         </aside>
       </div>
+      <div className="wrap"><NewsFooter id={tender.id} path={`/tenders/${tender.id}`} title={tender.title} category="tenders" /></div>
     </>
   );
 }
