@@ -54,8 +54,8 @@ export async function BankingCard({ className }: { className?: string }) {
         {numbers.map(([label, value, copy], i) => (
           <div key={label} className="py-2.5"><dt className="text-sm text-muted">{label}</dt><dd className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1"><span className={cx("tabular font-semibold text-navy-900", i ? "text-2xl" : "text-[1.6875rem] leading-tight")}>{value}</span><CopyButton value={value} label={copy} className={i ? "px-3! border border-navy-900 text-navy-900 hover:bg-navy-900 hover:text-white" : "px-3! border border-gold-400 bg-gold-400 text-navy-950 hover:bg-gold-100"} /></dd></div>
         ))}
-        <div className="space-y-1 py-3 text-[0.9375rem]">{facts.map(([label, value]) => <div key={label} className="flex flex-wrap justify-between gap-x-4"><dt className="text-muted">{label}</dt><dd className="font-semibold">{value}</dd></div>)}</div>
       </dl>
+      <dl className="mx-6 space-y-1 border-t border-line py-3 text-[0.9375rem]">{facts.map(([label, value]) => <div key={label} className="flex flex-wrap justify-between gap-x-4"><dt className="text-muted">{label}</dt><dd className="font-semibold">{value}</dd></div>)}</dl>
       <dl className="grow bg-gold-100 px-6 py-3.5 text-[0.9375rem]"><dt className="text-sm">{t("Reference")}</dt><dd><span className="block text-lg font-semibold leading-snug">{t("Your municipal account number")}</span><span className="mt-0.5 block leading-snug">{t("It is on your municipal account. Do not use the bank account number as the reference.")}</span></dd></dl>
       <p className="flex flex-wrap items-baseline justify-between gap-x-4 px-6 py-3"><span className="text-[0.9375rem] text-muted">{t("Help with payments")}</span><a href={telHref(helpPhone)} className="tabular font-semibold text-navy-900 underline-offset-4 hover:underline">{helpPhone}</a></p>
     </section>
