@@ -1,7 +1,9 @@
 import Image from "next/image";
 import Link from "@/i18n/link";
 import { BarTable, SectionColumns, FigureRow, SourceLine } from "@/components/site/content-blocks";
+import { PhotoSlideshow } from "@/components/site/photo-slideshow";
 import { PageHeader, RichText } from "@/components/ui";
+import { atWork } from "@/content/municipal-photos";
 import { getSections, getStatistics } from "@/i18n/content";
 import { msg } from "@/i18n/translate";
 import { getI18n, pageMetadata } from "@/i18n/server";
@@ -25,6 +27,11 @@ export default async function AboutPage() {
         </div>
       </div>
       <div className="wrap mt-16"><FigureRow rows={topic("overview")} /><SourceLine rows={topic("overview")} /></div>
+
+      <section className="wrap mt-20 grid items-center gap-x-16 gap-y-8 lg:grid-cols-[1.6fr_1fr]">
+        <PhotoSlideshow label={t("The municipality at work")} photos={atWork.map((p) => ({ ...p, alt: t(p.alt), caption: t(p.caption) }))} sizes="(min-width: 1024px) 60vw, 100vw" className="max-lg:order-2" />
+        <div><h2 className="text-3xl font-semibold leading-tight md:text-[2.25rem]">{t("The municipality at work")}</h2><p className="mt-4 max-w-md text-lg text-muted">{t("Roads, meetings and time spent with communities, in photographs.")}</p><p className="mt-5"><Link href="/gallery" className="text-link">{t("See all photographs")}</Link></p></div>
+      </section>
 
       <div className="wrap mt-20"><SectionColumns sections={sections} /></div>
 

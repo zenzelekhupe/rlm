@@ -10,6 +10,7 @@ import { Badge, DemoBadge, LinkButton, SectionTitle } from "@/components/ui";
 import { ServiceIcon } from "@/components/site/service-icon";
 import { PlacePanels } from "@/components/site/place-panels";
 import { Portrait } from "@/components/site/person";
+import { hallMeeting } from "@/content/municipal-photos";
 import { must } from "@/lib/content";
 import { getServices, getSettings, getStatistics } from "@/i18n/content";
 import { telHref } from "@/lib/format";
@@ -222,7 +223,9 @@ export default async function HomePage() {
             ))}
           </ul>
         </div>
-        <div className="border-t-4 border-gold-500 bg-mist p-6 sm:p-9">
+        <div className="border-t-4 border-gold-500 bg-mist">
+          <Image src={hallMeeting.src} alt={t(hallMeeting.alt)} width={1280} height={854} sizes="(min-width: 1024px) 46vw, 100vw" className="aspect-2/1 w-full object-cover object-[50%_60%]" />
+          <div className="p-6 sm:p-9">
           <div className="flex items-center gap-3"><Megaphone aria-hidden strokeWidth={1.5} className="size-8 text-navy-800" /><h2 className="text-2xl font-semibold leading-tight">{t("Public participation")}</h2></div>
           <ul className="mt-5 divide-y divide-[#c9cfd8]">
             {events.map((e) => (
@@ -230,6 +233,7 @@ export default async function HomePage() {
             ))}
           </ul>
           <Link href="/participation" className="text-link mt-4 inline-block">{t("How to take part")}</Link>
+          </div>
         </div>
       </section>
 
