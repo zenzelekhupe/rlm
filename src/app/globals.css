@@ -34,6 +34,9 @@
   h1, h2, h3, h4 { text-wrap: balance; }
   h1, h2 { font-stretch: 110%; letter-spacing: -0.015em; }
   p, li { text-wrap: pretty; }
+  /* Long words, common in Afrikaans, wrap instead of widening the page on a phone. */
+  main :is(h1, h2, h3, h4, p, li, dt, dd) { overflow-wrap: anywhere; }
+  html:lang(af) main :is(h1, h2, h3, h4, p, li, dt, dd) { hyphens: auto; hyphenate-limit-chars: 14 5 5; }
   button, select, label[for], summary { cursor: pointer; }
   button:disabled { cursor: not-allowed; }
   :focus-visible { outline: 3px solid var(--color-gold-500); outline-offset: 2px; }

@@ -67,8 +67,9 @@ export async function proxy(request: NextRequest) {
     response.headers.set("cache-control", "private, no-store");
   }
 
-  // Remembers the language of the page that was opened. Pages that the browser only loads ahead do not count.
-  if (locale && locale !== saved && !request.headers.has("next-router-prefetch") && request.headers.get("sec-purpose") !== "prefetch") {
+  // Remembers the language of the page that was opened. Only a visit counts: links that the browser loads ahead may
+  // arrive after the visitor has chosen another language, and Next.js hides from this file which requests those are.
+  if (locale && locale !== saved && request.headers.get("sec-fetch-mode") === "navigate" && !request.headers.get("sec-purpose")?.includes("prefetch")) {
     response.cookies.set(LOCALE_COOKIE, locale, { path: "/", maxAge: 31_536_000, sameSite: "lax", secure: request.nextUrl.protocol === "https:" });
   }
 

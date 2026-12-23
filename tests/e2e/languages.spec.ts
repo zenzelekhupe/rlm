@@ -173,3 +173,12 @@ test.describe("staff", () => {
     await expect(form.getByText(/Keep the parts in/)).toBeVisible();
   });
 });
+
+test("long words do not widen the page on a small phone", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  for (const path of ["projects/phatsima-bulk-water-supply", "services/land-use", "departments/community-development", "business", "about/leadership", "facilities", "participation"]) {
+    const response = await page.goto(`/af/${path}`);
+    expect(response?.status(), path).toBe(200);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), path).toBeLessThanOrEqual(0);
+  }
+});

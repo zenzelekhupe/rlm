@@ -3,7 +3,7 @@
 import NextLink from "next/link";
 import { createContext, useContext, useLayoutEffect, useMemo, type ComponentProps, type ReactNode } from "react";
 import { formatters } from "@/lib/format";
-import { defaultLocale, localePath, type Locale } from "./config";
+import { defaultLocale, LOCALE_COOKIE, localePath, type Locale } from "./config";
 import { createTranslator, type Messages, type Values } from "./translate";
 
 type I18n = { locale: Locale; localised: boolean; messages: Messages };
@@ -12,6 +12,10 @@ const Context = createContext<I18n>({ locale: defaultLocale, localised: false, m
 
 export function I18nProvider({ locale, messages, children }: { locale: Locale; messages: Messages; children: ReactNode }) {
   const value = useMemo(() => ({ locale, messages, localised: true }), [locale, messages]);
+  // Remembers the language of the page that is open. src/proxy.ts does the same for pages opened without JavaScript.
+  useLayoutEffect(() => {
+    document.cookie = `${LOCALE_COOKIE}=${locale}; path=/; max-age=31536000; samesite=lax${location.protocol === "https:" ? "; secure" : ""}`;
+  }, [locale]);
   // A change of language replaces the html element, and with it the text size and contrast that the visitor chose.
   useLayoutEffect(() => {
     const root = document.documentElement.dataset;
