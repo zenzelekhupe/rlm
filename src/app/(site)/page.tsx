@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Briefcase, FileSearch, FileText, Megaphone, MessageSquareWarning, SearchCheck, TriangleAlert } from "lucide-react";
 import { HomeHero, type Announcement } from "@/components/site/home-hero";
+import { NewsMagazine } from "@/components/site/news/news-magazine";
 import { AlertItem, NoticeItem, TenderItem } from "@/components/site/rows";
 import { Badge, DemoBadge, LinkButton, SectionTitle } from "@/components/ui";
 import { ServiceIcon } from "@/components/site/service-icon";
@@ -9,6 +10,7 @@ import { Portrait } from "@/components/site/person";
 import { getServices, getSettings, getStatistics, mediaUrl, must } from "@/lib/content";
 import { formatDate, formatRand, formatShortDate, telHref } from "@/lib/format";
 import { effectiveTenderStatus, eventKinds, projectProgress } from "@/lib/labels";
+import { getNewsGroups } from "@/lib/news-feed";
 import { publicDb } from "@/lib/supabase/public";
 
 const quickTasks = [
@@ -21,9 +23,9 @@ const quickTasks = [
 
 export default async function HomePage() {
   const now = new Date().toISOString();
-  const [settings, newsR, noticesR, alertsR, tendersR, vacanciesR, projectsR, attractionsR, eventsR, leadersR, services, stats] = await Promise.all([
+  const [settings, newsR, noticesR, alertsR, tendersR, vacanciesR, projectsR, attractionsR, eventsR, leadersR, services, stats, newsGroups] = await Promise.all([
     getSettings(),
-    publicDb.from("news").select("slug, title, summary, category, published_at, image_path, image_alt, is_demo").order("is_featured", { ascending: false }).order("published_at", { ascending: false }).limit(5),
+    publicDb.from("news").select("slug, title, published_at").order("is_featured", { ascending: false }).order("published_at", { ascending: false }).limit(1),
     publicDb.from("notices").select("slug, title, category, published_on, is_demo, notice_number").order("published_on", { ascending: false }).limit(4),
     publicDb.from("service_alerts").select("*").order("starts_at", { ascending: false }).limit(6),
     publicDb.from("tenders").select("id, reference, title, closing_at, tender_status, is_demo, departments(name)").order("closing_at", { ascending: false }).limit(12),
@@ -32,7 +34,7 @@ export default async function HomePage() {
     publicDb.from("attractions").select("slug, name, summary, image_path, image_alt").not("image_path", "is", null).order("sort_order").limit(6),
     publicDb.from("participation_events").select("*").order("starts_at", { ascending: false }).limit(3),
     publicDb.from("leaders").select("*").in("leadership_group", ["political", "administration"]).order("sort_order"),
-    getServices(), getStatistics(),
+    getServices(), getStatistics(), getNewsGroups(),
   ]);
   const news = must(newsR), notices = must(noticesR), tenders = must(tendersR).map((t) => ({ t, open: effectiveTenderStatus(t) === "open" })).sort((a, b) => Number(b.open) - Number(a.open)).slice(0, 3).map(({ t }) => t), vacancies = must(vacanciesR);
   const alerts = must(alertsR).filter((a) => a.starts_at <= now && (!a.ends_at || a.ends_at > now)).slice(0, 2);
@@ -43,7 +45,7 @@ export default async function HomePage() {
   const featured = services.filter((s) => services.filter((x) => x.service_group === s.service_group).indexOf(s) < 2);
   const urgent = alerts.find((a) => a.severity === "emergency" || a.severity === "disruption");
   const openVacancies = vacancies.filter((v) => v.closing_at > now);
-  const [lead, ...moreNews] = news;
+  const lead = news[0];
   const openTender = tenders.find((t) => effectiveTenderStatus(t) === "open");
 
   const announcements: Announcement[] = [
@@ -130,28 +132,7 @@ export default async function HomePage() {
         </section>
       ) : null}
 
-      {lead ? (
-        <section className="wrap mt-20 md:mt-28">
-          <SectionTitle action={{ href: "/news", label: "All news" }}>Latest news</SectionTitle>
-          <div className="mt-9 grid gap-x-14 gap-y-10 lg:grid-cols-[1.35fr_1fr]">
-            <article className="group relative">
-              {lead.image_path ? <div className="overflow-hidden"><Image src={mediaUrl(lead.image_path)!} alt={lead.image_alt ?? ""} width={900} height={560} sizes="(min-width: 1024px) 55vw, 100vw" className="aspect-16/10 w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" /></div> : null}
-              <p className="mt-5 text-sm text-muted">{lead.category}, {formatDate(lead.published_at)}</p>
-              <h3 className="mt-1.5 text-2xl font-semibold leading-tight md:text-3xl"><Link href={`/news/${lead.slug}`} className="decoration-gold-500 decoration-2 underline-offset-4 after:absolute after:inset-0 group-hover:underline">{lead.title}</Link></h3>
-              <p className="mt-3 max-w-2xl text-lg text-muted">{lead.summary}</p>
-            </article>
-            <div className="divide-y divide-line border-y border-line">
-              {moreNews.map((n) => (
-                <article key={n.slug} className="group relative py-6">
-                  <p className="text-sm text-muted">{n.category}, {formatDate(n.published_at)}</p>
-                  <h3 className="mt-1 text-xl font-semibold leading-snug"><Link href={`/news/${n.slug}`} className="decoration-gold-500 decoration-2 underline-offset-4 after:absolute after:inset-0 group-hover:underline">{n.title}</Link></h3>
-                  <p className="mt-2 text-muted">{n.summary}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-      ) : null}
+      <NewsMagazine groups={newsGroups} />
 
       <section className="wrap mt-20 grid gap-x-14 gap-y-14 md:mt-28 lg:grid-cols-2">
         <div>
@@ -197,7 +178,7 @@ export default async function HomePage() {
           {projects.map((p) => (
             <article key={p.id} className="grid items-baseline gap-x-8 gap-y-1 border-b border-line py-5 md:grid-cols-[9rem_1fr_8rem]">
               <p className="tabular text-xl font-semibold text-navy-800">{formatRand(p.budget_rand) ?? <span className="text-base font-normal text-muted">Budget not listed</span>}</p>
-              <div><h3 className="text-lg font-semibold leading-snug">{p.title}</h3><p className="text-muted">{p.summary}</p></div>
+              <div><h3 className="text-lg font-semibold leading-snug"><Link href={`/projects/${p.slug}`} className="decoration-gold-500 decoration-2 underline-offset-4 hover:underline">{p.title}</Link></h3><p className="text-muted">{p.summary}</p></div>
               <p className="md:text-right"><Badge tone={p.progress === "completed" ? "success" : p.progress === "in_progress" ? "gold" : "neutral"}>{projectProgress[p.progress]}</Badge></p>
             </article>
           ))}

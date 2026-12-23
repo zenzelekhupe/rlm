@@ -33,3 +33,11 @@ Complaints store a name, a phone number and an optional email address with the t
 - Reference numbers appear on screen. No SMS or email is sent.
 - Replaced photos and abandoned uploads stay in storage until they are removed there.
 - Two-step sign-in for staff is not built. Supabase supports it, and it is recommended before launch.
+
+## The news magazine
+
+- **Stories** are written under News in the administration. Choose a category, add a photo, and tick "Featured story" to put the story in the slideshow. Up to six featured stories rotate, newest first.
+- **Schedule a story:** set Visibility to Published with a future publication date. The list shows it as Scheduled and the public sees it from that moment, within about a minute.
+- **Photos that do not show the event:** tick "This is a file photo". The website then says "File photo" on the picture and under it.
+- **Links under a story:** one on each line, as text | address. An address such as /news/name-of-story links to another article.
+- **Notices, projects, meetings, vacancies and tenders** join the magazine from their own records. Do not write a second story for them. Closed vacancies and tenders, and past meetings, leave the front page but stay in their category. A meeting whose title begins a story's title is not listed twice.

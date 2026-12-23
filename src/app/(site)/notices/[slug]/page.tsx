@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { FileLink, PdfPreview } from "@/components/site/files";
+import { NewsFooter } from "@/components/site/news/article";
 import { DemoBadge, Facts, PageHeader, RichText } from "@/components/ui";
 import { must } from "@/lib/content";
 import { formatDate } from "@/lib/format";
@@ -35,6 +36,7 @@ export default async function NoticePage({ params }: PageProps<"/notices/[slug]"
           {hasFile ? <PdfPreview src={external ? n.external_url! : `/files/notice/${n.id}?preview=1`} title={n.title} size={null} /> : null}
         </div>
       </div>
+      <div className="wrap"><NewsFooter id={n.id} path={`/notices/${n.slug}`} title={n.title} category="notices" /></div>
     </>
   );
 }

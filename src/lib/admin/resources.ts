@@ -1,5 +1,5 @@
 import type { Module } from "@/lib/admin/auth";
-import { alertServices, alertSeverities, complaintCategories, contactTopics, contentPages, documentCategories, eventKinds, facilityKinds, facilityStatuses, listingKinds, photoAlbums, projectProgress, projectSectors, publishStatuses, serviceGroups, statisticTopics, tenderStatuses } from "@/lib/labels";
+import { alertServices, alertSeverities, complaintCategories, contactTopics, contentPages, documentCategories, eventKinds, facilityKinds, facilityStatuses, listingKinds, photoAlbums, projectProgress, projectSectors, publishStatuses, serviceGroups, statisticTopics, storyCategories, tenderStatuses } from "@/lib/labels";
 import { serviceIconLabels } from "@/content/service-icons";
 
 type Options = [string, string][];
@@ -30,19 +30,23 @@ const linksHint = "One on each line: text | address. For example: Indigent Polic
 const format = "Leave an empty line between paragraphs. Start a line with ## for a heading or - for a list.";
 
 export const resources: Resource[] = [
-  { key: "news", module: "news", table: "news", title: "News", singular: "story", titleField: "title", description: "Stories on the homepage and news page.", slug: true, folder: "news",
+  { key: "news", module: "news", table: "news", title: "News", singular: "story", titleField: "title", description: "The stories in the news magazine on the homepage and the news page.", slug: true, folder: "news",
     search: ["title", "summary"], order: { column: "published_at", ascending: false }, filter: statusFilter, publicPath: (r) => `/news/${r.slug}`,
-    columns: [{ field: "title", label: "Title" }, { field: "category", label: "Topic" }, { field: "published_at", label: "Published", kind: "date" }, statusColumn],
+    columns: [{ field: "title", label: "Title" }, { field: "category", label: "Category" }, { field: "published_at", label: "Published", kind: "date" }, { field: "is_featured", label: "Featured", kind: "label", labels: { true: "Yes", false: "No" } }, statusColumn],
     fields: [
       { name: "title", label: "Title", type: "text", required: true, max: 200, wide: true },
       { name: "summary", label: "Summary", type: "textarea", required: true, max: 500, wide: true, hint: "One or two sentences. Shown in lists and at the top of the story." },
       { name: "body", label: "Story", type: "textarea", max: 30000, wide: true, hint: format },
-      { name: "category", label: "Topic", type: "select", required: true, options: same(["Municipal news", "Council", "Service delivery", "Business", "Planning", "Community", "Tourism"]), initial: "Municipal news" },
+      { name: "category", label: "Category", type: "select", required: true, options: same(storyCategories), initial: "Municipal News", hint: "Vacancies and tenders appear in the news on their own. You do not need to write a story for them." },
       { name: "source_url", label: "Source link", type: "url" },
       { name: "image_path", label: "Photo", type: "image", wide: true },
       { name: "image_alt", label: "Photo description", type: "text", max: 200, wide: true, hint: "Describe the photo for people who cannot see it." },
+      { name: "image_caption", label: "Photo caption", type: "text", max: 300, wide: true, hint: "Shown under the photo on the story page. Say who or what it shows and who took it." },
+      { name: "image_shape", label: "Photo shape", type: "select", required: true, options: options({ landscape: "Landscape (wide)", portrait: "Portrait (tall)" }), initial: "landscape", hint: "A tall photo is shown beside the headline instead of behind it." },
+      { name: "image_is_archive", label: "This is a file photo", type: "checkbox", hint: "Tick this if the photo does not show the event in the story. The website then says “File photo”." },
+      { name: "links", label: "Links under the story", type: "links", wide: true, hint: "One on each line: text | address. Use /news/name-of-story for another article, or a full https:// address for another website." },
       { name: "published_at", label: "Publication date and time", type: "datetime", required: true, group: "Publishing", hint: "A future date keeps the story hidden until then." },
-      status, { name: "is_featured", label: "Lead story on the homepage", type: "checkbox", group: "Publishing" }, demo,
+      status, { name: "is_featured", label: "Featured story", type: "checkbox", group: "Publishing", hint: "Featured stories rotate in the large slideshow on the homepage and the news page." }, demo,
     ] },
   { key: "notices", module: "notices", table: "notices", title: "Notices", singular: "notice", titleField: "title", description: "Official public notices.", slug: true, folder: "notices",
     search: ["title", "notice_number"], order: { column: "published_on", ascending: false }, filter: statusFilter, publicPath: (r) => `/notices/${r.slug}`,
