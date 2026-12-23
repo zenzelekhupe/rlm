@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ConfirmNote } from "@/components/site/content-blocks";
 import { Badge, cx } from "@/components/ui";
+import { directionsTo, facilityPositions } from "@/content/places";
 import { mediaUrl } from "@/lib/content";
 import type { Tables } from "@/lib/database.types";
 import { telHref } from "@/lib/format";
@@ -21,7 +22,7 @@ export async function FacilityList({ facilities, className }: { facilities: Tabl
           {f.description ? <p className="mt-2">{f.description}</p> : null}
           {f.features.length ? <p className="mt-1.5 text-sm text-muted">{f.features.join(", ")}</p> : null}
           {f.hours ? <p className="mt-2"><span className="font-semibold">{t("Hours:")}{" "}</span>{f.hours}</p> : null}
-          <p className="mt-2 flex flex-wrap gap-x-6 gap-y-1">{f.phone ? <a href={telHref(f.phone)} className="tabular text-link">{f.phone}</a> : null}{f.email ? <a href={`mailto:${f.email}`} className="text-link break-all">{f.email}</a> : null}{f.address ? <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${f.name}, ${f.address}, Rustenburg`)}`} target="_blank" rel="noreferrer" className="text-link">{t("Map")}<span className="sr-only">: {f.name} {t("(opens in a new tab)")}</span></a> : null}</p>
+          <p className="mt-2 flex flex-wrap gap-x-6 gap-y-1">{f.phone ? <a href={telHref(f.phone)} className="tabular text-link">{f.phone}</a> : null}{f.email ? <a href={`mailto:${f.email}`} className="text-link break-all">{f.email}</a> : null}{f.address ? <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${f.name}, ${f.address}, Rustenburg`)}`} target="_blank" rel="noreferrer" className="text-link">{t("Map")}<span className="sr-only">: {f.name} {t("(opens in a new tab)")}</span></a> : null}{facilityPositions[f.name] ? <a href={directionsTo(facilityPositions[f.name])} target="_blank" rel="noreferrer" className="text-link">{t("Get directions")}<span className="sr-only">: {f.name} {t("(opens in a new tab)")}</span></a> : null}</p>
           {f.needs_confirmation ? <ConfirmNote>{f.confirmation_note}</ConfirmNote> : null}
         </li>
       ))}
