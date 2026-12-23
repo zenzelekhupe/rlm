@@ -297,6 +297,6 @@
   {"en": "Pictures of Rustenburg", "tn": "Ditshwantsho tsa Rustenburg", "af": "Foto's van Rustenburg", "xh": "Imifanekiso yaseRustenburg"},
   {"en": "On Facebook, {date}", "tn": "Mo Facebook, {date}", "af": "Op Facebook, {date}", "xh": "KuFacebook, {date}"},
   {"en": "Photo: {credit}", "tn": "Senepe: {credit}", "af": "Foto: {credit}", "xh": "Ifoto: {credit}"},
-  {"en": "Previous picture", "tn": "Setshwantsho se se fetileng", "af": "Vorige foto", "xh": "Umfanekiso odlulileyo"},
-  {"en": "Next picture", "tn": "Setshwantsho se se latelang", "af": "Volgende foto", "xh": "Umfanekiso olandelayo"}
+  {"en": "Previous photo", "tn": "Senepe se se fetileng", "af": "Vorige foto", "xh": "Ifoto edlulileyo"},
+  {"en": "Next photo", "tn": "Senepe se se latelang", "af": "Volgende foto", "xh": "Ifoto elandelayo"}
 ]

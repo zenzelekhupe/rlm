@@ -21,11 +21,11 @@ test("the pictures change by themselves and can be paused", async ({ page }) => 
 
 test("next brings other pictures and previous goes back", async ({ page }) => {
   await page.goto("/en");
-  const next = show(page).getByRole("button", { name: "Next picture" }), seen = [await current(page)];
-  await expect(show(page).getByRole("button", { name: "Previous picture" })).toBeDisabled();
+  const next = show(page).getByRole("button", { name: "Next photo" }), seen = [await current(page)];
+  await expect(show(page).getByRole("button", { name: "Previous photo" })).toBeDisabled();
   for (let i = 0; i < 7; i++) { await next.click(); seen.push(await current(page)); }
   expect(new Set(seen).size).toBe(8);
-  await show(page).getByRole("button", { name: "Previous picture" }).click();
+  await show(page).getByRole("button", { name: "Previous photo" }).click();
   expect(await current(page)).toBe(seen[6]);
 });
 

@@ -61,6 +61,14 @@ The positions come from open map data (Overture Maps, OpenStreetMap), not from t
 - The privacy text and the PAIA section, which need legal approval.
 - The security certificate of the official website expires on 30 December 2026. Document links open files there, so they depend on its renewal.
 
+## Photographs supplied in December 2026
+
+- The photographs in `public/images/municipal` came without captions. The website says only what they show. Names, dates, places and events are needed, and permission to use them. The file data of five of them names Hot Ice Productions.
+- What happened in the photograph of people on a pavement, one of them with bolt cutters. It is shown only in the gallery.
+- Whose foundation or donation the school shoes were, and which school received them.
+- The date on which the festive season message was published. The website gives 23 December 2026, the day it was added.
+- The translations of the festive season message, which carries the name of the Executive Mayor.
+
 ## Translations
 
 - Setswana, Afrikaans and isiXhosa texts need a check by fluent speakers. Start with the menus, the report form and its error messages, emergency information, and the names of the directorates and offices.

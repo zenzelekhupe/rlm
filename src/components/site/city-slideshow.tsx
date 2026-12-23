@@ -92,8 +92,8 @@ export function CitySlideshow({ photos, start }: { photos: CityPhoto[]; start: s
         {many ? (
           <div className="flex shrink-0 items-stretch max-sm:border-t max-sm:border-white/20 max-sm:basis-full max-sm:justify-end">
             <button type="button" aria-label={playing ? t("Pause the slideshow") : t("Play the slideshow")} onClick={() => setPlaying(!playing)} className={cx(control, "sm:h-full")}>{playing ? <Pause aria-hidden className="size-4" /> : <Play aria-hidden className="size-4" />}</button>
-            <button type="button" aria-label={t("Previous picture")} disabled={at === 0} onClick={() => step(-1)} className={cx(control, "sm:h-full")}><ChevronLeft aria-hidden className="size-6" /></button>
-            <button type="button" aria-label={t("Next picture")} onClick={() => step(1)} className={cx(control, "sm:h-full")}><ChevronRight aria-hidden className="size-6" /></button>
+            <button type="button" aria-label={t("Previous photo")} disabled={at === 0} onClick={() => step(-1)} className={cx(control, "sm:h-full")}><ChevronLeft aria-hidden className="size-6" /></button>
+            <button type="button" aria-label={t("Next photo")} onClick={() => step(1)} className={cx(control, "sm:h-full")}><ChevronRight aria-hidden className="size-6" /></button>
           </div>
         ) : null}
       </div>

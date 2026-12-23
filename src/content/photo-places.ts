@@ -1,3 +1,5 @@
+import { group, hallMeeting, microphone, panel, schoolShoes, surfacedRoad, type MunicipalPhoto } from "@/content/municipal-photos";
+
 /**
  * Where the photographs of the gallery were taken. The homepage slideshow never shows two pictures with a name in
  * common one after the other. A photograph that is not listed counts as its own place, by its title without numbers:
@@ -20,6 +22,11 @@ export const photoPlaces: Record<string, string[]> = {
   "/images/places/mountain-sanctuary-park.jpg": ["magaliesberg"],
   "/images/places/buffelspoort-dam.jpg": ["magaliesberg"],
 };
+
+/** Photographs of municipal work for the slideshow. Those at the top of the homepage are not used again, nor are close-ups of one person. */
+export const workPhotos: [MunicipalPhoto, ...string[]][] = [
+  [surfacedRoad, "roads"], [hallMeeting], [panel, "municipal banner"], [microphone, "municipal banner"], [schoolShoes, "municipal banner"], [group, "municipal banner"],
+];
 
 /** Gallery photographs that the slideshow leaves out: places outside the municipality, and the pictures at the top of the homepage. */
 export const notInSlideshow = new Set([

@@ -1,5 +1,5 @@
 import "server-only";
-import { notInSlideshow, photoPlaces } from "@/content/photo-places";
+import { notInSlideshow, photoPlaces, workPhotos } from "@/content/photo-places";
 import { getI18n } from "@/i18n/server";
 import { mediaUrl, must } from "@/lib/content";
 import { getFacebookPhotos } from "@/lib/facebook";
@@ -22,12 +22,17 @@ export async function getCityPhotos(): Promise<{ photos: CityPhoto[]; start: str
       weight: posted.length - i, whole: shape < 1.1 || shape > 1.85, credit: null, facebook: { href: p.href, date: formatDate(p.published) },
     };
   });
-  const gallery = stored.flatMap((p, i): CityPhoto[] => notInSlideshow.has(p.image_path) ? [] : [{
+  const gallery = stored.flatMap((p, i): CityPhoto[] => notInSlideshow.has(p.image_path) || p.image_path.startsWith("/images/municipal/") ? [] : [{
     id: p.id, src: mediaUrl(p.image_path)!, alt: shown[i].image_alt, title: shown[i].title, groups: photoPlaces[p.image_path] ?? [p.title.replace(/[\d()]+/g, " ").replace(/\s+/g, " ").trim().toLowerCase()],
     weight: 1, whole: Boolean(p.width && p.height && p.width < p.height), credit: p.credit, facebook: null,
   }]);
 
-  const photos = facebook.length >= ENOUGH ? facebook : [...facebook, ...gallery];
+  // These are newer than the gallery, so they come up more often.
+  const work = workPhotos.map(([p, ...places]): CityPhoto => ({
+    id: p.src, src: p.src, alt: t(p.alt), title: t(p.caption), groups: [p.occasion, ...places], weight: 3, whole: Boolean(p.focus), credit: "Rustenburg Local Municipality", facebook: null,
+  }));
+
+  const photos = facebook.length >= ENOUGH ? facebook : [...facebook, ...work, ...gallery];
   const first = nextPhoto(photos, []), second = first && nextPhoto(photos, [first.id]);
   return { photos, start: [...new Set([first, second].flatMap((p) => (p ? [p.id] : [])))] };
 }
