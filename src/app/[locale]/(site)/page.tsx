@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "@/i18n/link";
 import { Briefcase, FileSearch, FileText, Megaphone, MessageSquareWarning, SearchCheck, TriangleAlert } from "lucide-react";
 import { HomeHero, type Announcement } from "@/components/site/home-hero";
+import { PlacesMap } from "@/components/site/map/municipal-map";
 import { NewsMagazine } from "@/components/site/news/news-magazine";
 import { AlertItem, NoticeItem, TenderItem } from "@/components/site/rows";
 import { Badge, DemoBadge, LinkButton, SectionTitle } from "@/components/ui";
@@ -191,6 +192,8 @@ export default async function HomePage() {
           ))}
         </div>
       </section>
+
+      <div id="map" className="mt-20 scroll-mt-28 md:mt-28"><PlacesMap /></div>
 
       <section className="wrap mt-20 md:mt-28">
         <SectionTitle action={{ href: "/tourism", label: t("Tourism and attractions") }}>{t("Visit and invest")}</SectionTitle>

@@ -393,7 +393,6 @@
   {"en": "Mountains, wildlife and heritage", "tn": "Dithaba, diphologolo le boswa", "af": "Berge, wildlewe en erfenis", "xh": "Iintaba, izilwanyana zasendle nelifa lemveli"},
   {"en": "Rustenburg lies between the Magaliesberg and Pilanesberg, close to Johannesburg and Pretoria.", "tn": "Rustenburg e magareng ga Magaliesberg le Pilanesberg, gaufi le Johannesburg le Pretoria.", "af": "Rustenburg lê tussen die Magaliesberg en Pilanesberg, naby Johannesburg en Pretoria.", "xh": "IRustenburg iphakathi kweMagaliesberg nePilanesberg, kufutshane neGoli nePitoli."},
   {"en": "Places to stay", "tn": "Mafelo a bonno", "af": "Blyplekke", "xh": "Iindawo zokuhlala"},
-  {"en": "In and around the city", "tn": "Mo toropong le mo tikologong", "af": "In en om die stad", "xh": "Esixekweni nakwiindawo ezisingqongileyo"},
   {"en": "A short drive away", "tn": "Loeto lo lokhutshwane ka koloi", "af": "'n Kort rit weg", "xh": "Uhambo olufutshane ngemoto"},
   {"en": "These attractions are outside the municipal area. Their operators set the prices and opening times.", "tn": "Mafelo a a kwa ntle ga mmasepala. Batsamaisi ba one ba baya ditlhotlhwa le dinako tsa go bula.", "af": "Hierdie besienswaardighede is buite die munisipale gebied. Hul operateurs bepaal die pryse en openingstye.", "xh": "Ezi ndawo zingaphandle kommandla kamasipala. Abaqhubi bazo bamisela amaxabiso namaxesha okuvula."},
   {"en": "Vacancies and careers", "tn": "Diphatlhatiro le ditiro", "af": "Vakatures en loopbane", "xh": "Izithuba zemisebenzi namakhondo omsebenzi"},
@@ -564,9 +563,7 @@
   {"en": "Swimming pools", "tn": "Matangwana a go thuma", "af": "Swembaddens", "xh": "Amadama okuqubha"},
   {"en": "Parks", "tn": "Diphaka", "af": "Parke", "xh": "Iipaki"},
   {"en": "Cemeteries", "tn": "Mabitla", "af": "Begraafplase", "xh": "Amangcwaba"},
-  {"en": "Waste sites", "tn": "Mafelo a matlakala", "af": "Afvalterreine", "xh": "Iindawo zenkunkuma"},
   {"en": "Fire stations", "tn": "Diteišene tsa ditimamolelo", "af": "Brandweerstasies", "xh": "Izikhululo zabacimi-mlilo"},
-  {"en": "Municipal offices", "tn": "Dikantoro tsa mmasepala", "af": "Munisipale kantore", "xh": "Ii-ofisi zikamasipala"},
   {"en": "Limited use", "tn": "Tiriso e e lekanyeditsweng", "af": "Beperkte gebruik", "xh": "Usetyenziso olulinganiselweyo"},
   {"en": "Status to be confirmed", "tn": "Seemo se tla tlhomamisiwa", "af": "Status moet bevestig word", "xh": "Ubume kusafuneka buqinisekiswe"},
   {"en": "Water and energy", "tn": "Metsi le maatla", "af": "Water en energie", "xh": "Amanzi namandla"},
@@ -663,5 +660,12 @@
   {"en": "End date", "tn": "Letlha la go fela", "af": "Einddatum", "xh": "Umhla wokuphela"},
   {"en": "Source: <a>official municipal document</a>", "tn": "Motswedi: <a>tokomane ya semmuso ya mmasepala</a>", "af": "Bron: <a>amptelike munisipale dokument</a>", "xh": "Umthombo: <a>uxwebhu olusemthethweni lukamasipala</a>"},
   {"en": "All development projects", "tn": "Diporojeke tsotlhe tsa tlhabololo", "af": "Alle ontwikkelingsprojekte", "xh": "Zonke iiprojekthi zophuhliso"},
-  {"en": "This file is not available.", "tn": "Faele eno ga e yo.", "af": "Hierdie lêer is nie beskikbaar nie.", "xh": "Le fayile ayifumaneki."}
+  {"en": "This file is not available.", "tn": "Faele eno ga e yo.", "af": "Hierdie lêer is nie beskikbaar nie.", "xh": "Le fayile ayifumaneki."},
+  {"en": "Library", "tn": "Laeborari", "af": "Biblioteek", "xh": "Ithala leencwadi"},
+  {"en": "Libraries on the map", "tn": "Dilaeborari mo mmapeng", "af": "Biblioteke op die kaart", "xh": "Amathala eencwadi kwimephu"},
+  {"en": "From Phatsima in the north-west to Mathopestad in the south. Choose a library to see its address and get directions from where you are.", "tn": "Go tswa kwa Phatsima kwa bokonebophirima go fitlha kwa Mathopestad kwa borwa. Tlhopha laeborari go bona aterese ya yona le tsela go tswa kwa o leng teng.", "af": "Van Phatsima in die noordweste tot Mathopestad in die suide. Kies 'n biblioteek om die adres te sien en aanwysings te kry van waar jy is.", "xh": "Ukusuka ePhatsima kumntla-ntshona ukuya eMathopestad emazantsi. Khetha ithala leencwadi ukuze ubone idilesi yalo nendlela ukusuka apho ukhoyo."},
+  {"en": "Find a place in Rustenburg", "tn": "Batla lefelo mo Rustenburg", "af": "Vind 'n plek in Rustenburg", "xh": "Fumana indawo eRustenburg"},
+  {"en": "Police and fire stations, hospitals and clinics, municipal offices, licensing, halls, pools, parks and waste sites, with directions from where you are.", "tn": "Diteišene tsa mapodisi le tsa ditimamolelo, dipetlele le ditleliniki, dikantoro tsa mmasepala, dilaesense, diholo, matamo a go thuma, diphaka le mafelo a matlakala, le tsela go tswa kwa o leng teng.", "af": "Polisie- en brandweerstasies, hospitale en klinieke, munisipale kantore, lisensies, sale, swembaddens, parke en afvalterreine, met aanwysings van waar jy is.", "xh": "Izikhululo zamapolisa nezabacimi-mlilo, izibhedlele neekliniki, ii-ofisi zikamasipala, iilayisenisi, iiholo, amadama okuqubha, iipaki neendawo zenkunkuma, kunye nendlela ukusuka apho ukhoyo."},
+  {"en": "{count} more places are not on the map yet, because their position must still be confirmed.", "tn": "Mafelo a mangwe a le {count} ga a ise a nne mo mmapeng, ka gonne lefelo la ona le santse le tshwanetse go tlhomamisiwa.", "af": "Nog {count} plekke is nog nie op die kaart nie, omdat hulle posisie nog bevestig moet word.", "xh": "Ezinye iindawo eziyi-{count} azikabikho kwimephu, kuba indawo ezikuyo isafuna ukuqinisekiswa."},
+  {"en": "See the full list", "tn": "Bona lenaane lotlhe", "af": "Sien die volledige lys", "xh": "Bona uluhlu olupheleleyo"}
 ]

@@ -35,6 +35,17 @@ The content comes from rustenburg.gov.za, the documents published there and a fe
 - The condition of sports grounds: the IDP says several were vandalised.
 - The list of facilities, which is shorter than the totals in the IDP.
 
+## Positions on the maps
+
+The positions come from open map data (Overture Maps, OpenStreetMap), not from the municipality. Correct them in `src/content/places.ts`.
+
+- Approximate, shown with a dashed ring. Libraries: Boitekong, Marikana, Monnakato, Phatsima, Lethabong, Mamerotse and Mathopestad. Regional Community Centres: Tlhabane, Boitekong, Marikana, Monnakato and Phatsima. Halls: Old Town Hall, Zinniaville, Ben Marais, Monnakato, Phatsima and Marikana. Also Rustenburg Bowling Club, Impala Rugby Club, the Zinniaville and Karlienpark Cemetery, the Waste Management depot, Medicare Hospital, two community health centres and most village clinics.
+- The clinic that houses the Lethabong library, and the school that houses the Mamerotse library: map sources place that school in two spots about a kilometre apart.
+- Not on the map, because no reliable position was found: the Marikana and Phatsima fire stations, the Strumosa garden site, the Marikana clinic, four of the five swimming pools, the community centres of Freedom Park, Ikageng, Lethabong and Rankelenyane, the halls of Boitekong, Paardekraal, Sunrise Park, Meriting and Lethabong, the WA van Zyl and Harry Wulfse halls, and most sports grounds, parks and older cemeteries.
+- Which services the Traffic Department on Swartruggens Road offers, and whether there are other licensing offices.
+- Refuse collection days for each area. The website has no verified list, so the map shows waste sites only.
+- Who runs each clinic. The website names the provincial health department.
+
 ## Tenders and documents
 
 - Publication dates of tenders 0052, 0061 and 0113, and the closing time of 0052.
