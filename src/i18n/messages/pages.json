@@ -711,5 +711,6 @@
   {"en": "If a message or caller gives you a different bank account, do not pay. Phone <a>{number}</a> first.", "tn": "Fa molaetsa kgotsa motho yo o go leletsang a go naya akhaonto e sele ya banka, o se ka wa duela. Letsetsa <a>{number}</a> pele.", "af": "As 'n boodskap of beller vir jou 'n ander bankrekening gee, moenie betaal nie. Bel eers <a>{number}</a>.", "xh": "Ukuba umyalezo okanye umntu okufowunelayo ukunika enye i-akhawunti yebhanki, musa ukuhlawula. Fowunela <a>{number}</a> kuqala."},
   {"en": "Account and billing questions", "tn": "Dipotso ka akhaonto le dituediso", "af": "Vrae oor rekeninge en fakturering", "xh": "Imibuzo nge-akhawunti neebhili"},
   {"en": "See the banking details", "tn": "Bona dintlha tsa banka", "af": "Sien die bankbesonderhede", "xh": "Bona iinkcukacha zebhanki"},
-  {"en": "Arrange to pay off arrears", "tn": "Dira thulaganyo ya go duela melato", "af": "Reël om agterstallige bedrae te betaal", "xh": "Yenza ilungiselelo lokuhlawula amatyala"}
+  {"en": "Arrange to pay off arrears", "tn": "Dira thulaganyo ya go duela melato", "af": "Reël om agterstallige bedrae te betaal", "xh": "Yenza ilungiselelo lokuhlawula amatyala"},
+  {"en": "Protect yourself from fraud", "tn": "Itshireletse mo boferefereng", "af": "Beskerm jouself teen bedrog", "xh": "Zikhusele kubuqhophololo"}
 ]
