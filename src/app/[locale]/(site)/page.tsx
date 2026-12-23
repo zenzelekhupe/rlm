@@ -6,12 +6,14 @@ import { NewsMagazine } from "@/components/site/news/news-magazine";
 import { AlertItem, NoticeItem, TenderItem } from "@/components/site/rows";
 import { Badge, DemoBadge, LinkButton, SectionTitle } from "@/components/ui";
 import { ServiceIcon } from "@/components/site/service-icon";
+import { PlacePanels } from "@/components/site/place-panels";
 import { Portrait } from "@/components/site/person";
-import { mediaUrl, must } from "@/lib/content";
+import { must } from "@/lib/content";
 import { getServices, getSettings, getStatistics } from "@/i18n/content";
 import { telHref } from "@/lib/format";
 import { effectiveTenderStatus, eventKinds, projectProgress } from "@/lib/labels";
 import { getNewsGroups } from "@/lib/news-feed";
+import { toPlace } from "@/lib/places";
 import { publicDb } from "@/lib/supabase/public";
 import { msg } from "@/i18n/translate";
 import { getI18n } from "@/i18n/server";
@@ -35,14 +37,14 @@ export default async function HomePage() {
     publicDb.from("tenders").select("id, reference, title, closing_at, tender_status, is_demo, departments(name)").order("closing_at", { ascending: false }).limit(12),
     publicDb.from("vacancies").select("slug, title, closing_at, is_demo, reference").order("closing_at", { ascending: false }).limit(3),
     publicDb.from("projects").select("*").order("sort_order").limit(5),
-    publicDb.from("attractions").select("slug, name, summary, image_path, image_alt").not("image_path", "is", null).order("sort_order").limit(6),
+    publicDb.from("attractions").select("slug, name, category, summary, location, image_path, image_alt, within_municipality").not("image_path", "is", null).order("sort_order").limit(7),
     publicDb.from("participation_events").select("*").order("starts_at", { ascending: false }).limit(3),
     publicDb.from("leaders").select("*").in("leadership_group", ["political", "administration"]).order("sort_order"),
     getServices(), getStatistics(), getNewsGroups(),
   ]);
   const news = rows("news", must(newsR)), notices = rows("notices", must(noticesR)), tenders = rows("tenders", must(tendersR)).map((x) => ({ x, open: effectiveTenderStatus(x) === "open" })).sort((a, b) => Number(b.open) - Number(a.open)).slice(0, 3).map(({ x }) => x), vacancies = rows("vacancies", must(vacanciesR));
   const alerts = rows("service_alerts", must(alertsR)).filter((a) => a.starts_at <= now && (!a.ends_at || a.ends_at > now)).slice(0, 2);
-  const projects = rows("projects", must(projectsR)), attractions = rows("attractions", must(attractionsR)), events = rows("participation_events", must(eventsR));
+  const projects = rows("projects", must(projectsR)), places = must(attractionsR), attractions = rows("attractions", places).map((a, i) => toPlace(places[i], a)), events = rows("participation_events", must(eventsR));
   const leaders = rows("leaders", must(leadersR)), heads = [...leaders.filter((l) => l.leadership_group === "political"), ...leaders.filter((l) => l.leadership_group === "administration").slice(0, 1)];
   const overview = stats.filter((s) => s.topic === "overview").slice(0, 3);
   // The first two services of every group, so that the list covers the whole municipality.
@@ -194,17 +196,8 @@ export default async function HomePage() {
 
       <section className="wrap mt-20 md:mt-28">
         <SectionTitle action={{ href: "/tourism", label: t("Tourism and attractions") }}>{t("Visit and invest")}</SectionTitle>
-        <ul className="mt-8 grid auto-rows-[15rem] gap-3 sm:grid-cols-2 lg:auto-rows-[17rem] lg:grid-cols-4">
-          {attractions.slice(0, 5).map((a, i) => (
-            <li key={a.slug} className={`group relative overflow-hidden bg-navy-900 ${i === 0 ? "sm:col-span-2 sm:row-span-2" : ""} ${i === 1 ? "lg:col-span-2" : ""} ${i > 3 ? "hidden" : ""}`}>
-              <Image src={mediaUrl(a.image_path)!} alt={a.image_alt ?? ""} fill sizes={i === 0 ? "(min-width: 640px) 50vw, 100vw" : "(min-width: 1024px) 25vw, 50vw"} className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
-              <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-navy-950/90 to-transparent p-5 pt-16 text-white">
-                <h3 className={i === 0 ? "text-2xl font-semibold" : "text-lg font-semibold"}><Link href={`/tourism/${a.slug}`} className="underline-offset-4 after:absolute after:inset-0 group-hover:underline">{a.name}</Link></h3>
-                {i === 0 ? <p className="mt-1 max-w-md">{a.summary}</p> : null}
-              </div>
-            </li>
-          ))}
-        </ul>
+        <p className="mt-4 max-w-2xl text-lg text-muted">{t("Game parks, golf, water slides and mountain walks, all within reach of the city.")}</p>
+        <div className="mt-8"><PlacePanels label={t("Places to visit")} places={attractions} /></div>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-x-10 gap-y-5 bg-gold-100 px-6 py-7 sm:px-9">
           <p className="max-w-2xl text-lg"><strong className="font-semibold">{t("Starting or growing a business?")}</strong> {t("Apply for licences and permits online through LED Connect and get support from Local Economic Development.")}</p>
           <LinkButton href="/business">{t("Business and investment")}</LinkButton>

@@ -1,4 +1,5 @@
 import type { Enums } from "@/lib/database.types";
+import { msg } from "@/i18n/translate";
 
 export const complaintCategories: Record<Enums<"complaint_category">, string> = {
   water: "Water", electricity: "Electricity", roads: "Roads", waste: "Waste management", sewerage: "Sewerage",
@@ -101,3 +102,14 @@ export type NewsCategory = (typeof newsCategories)[number]["key"];
 export const storyCategories = newsCategories.filter((c) => c.key !== "vacancies" && c.key !== "tenders").map((c) => c.label);
 export const newsCategoryLabel = (key: string) => newsCategories.find((c) => c.key === key)?.label ?? "";
 export const newsCategoryKey = (label: string): NewsCategory => newsCategories.find((c) => c.label === label)?.key ?? "municipal";
+
+/** The rows of the tourism page. Every type of attraction in the administration belongs to one of them. */
+export const placeGroups = [
+  { id: "nature", types: ["Nature", "Wildlife"], title: msg("Game parks, mountains and nature"), intro: msg("See the Big Five, walk in the Magaliesberg or spend the day at a dam.") },
+  { id: "holidays", types: ["Holiday"], title: msg("Holiday places"), intro: msg("Resorts and holiday towns for a weekend or longer.") },
+  { id: "family", types: ["Family", "Entertainment"], title: msg("Fun with children"), intro: msg("Water slides, go-karts, trampolines and zip lines.") },
+  { id: "sport", types: ["Sport"], title: msg("Golf and sport"), intro: msg("Play a round of golf or watch a match.") },
+  { id: "shopping", types: ["Shopping"], title: msg("Malls and shopping"), intro: msg("Shops, restaurants and films under one roof.") },
+  { id: "heritage", types: ["Heritage", "Culture"], title: msg("Heritage and culture"), intro: msg("Historic buildings, museums and places that tell the story of the region.") },
+];
+export const placeTypes = placeGroups.flatMap((g) => g.types);

@@ -54,6 +54,7 @@ The browser tests need the local database and the test staff from `scripts/seed-
 | `supabase/seed_official.sql` | Services, facilities, contacts, council and other facts brought over from the official website |
 | `supabase/seed_official_documents.sql` | The document library and tender archive, linked to the official files |
 | `supabase/seed_news_magazine.sql` | Categories, photos, captions and links of the news stories |
+| `supabase/seed_places.sql` | Places to visit, their types and photos |
 | `src/content/file-photos.ts` | Which file photo a notice, project, meeting, vacancy or tender gets |
 | `supabase/seed_demo.sql` | Clearly labelled demonstration complaints |
 | `supabase/preview/schema.sql` | Read-only copy of the content tables for online previews |

@@ -54,3 +54,11 @@ The content comes from rustenburg.gov.za, the documents published there and a fe
 - Setswana, Afrikaans and isiXhosa texts need a check by fluent speakers. Start with the menus, the report form and its error messages, emergency information, and the names of the directorates and offices.
 - The municipality may have its own approved names for directorates, committees and plans in Setswana, Afrikaans and isiXhosa. The website uses descriptive translations and shows the official English name on each directorate page.
 - Tenders, vacancies and official notices are in English until the municipality approves a translation. See [translations.md](translations.md).
+
+## Places to visit
+
+- Most of the places are run by private companies or other public bodies. The details come from their own websites, North West Parks and South African Tourism. Shop counts, phone numbers and what is open change, so check them before the launch.
+- Whether Mountain Sanctuary Park, the Magaliesberg Canopy Tour and Hunters Rest lie inside the municipal boundary. The website lists them without the label "Outside the municipal area".
+- Rustenburg Kloof was left out, because no source confirms that it is open.
+- No reusable photo was found for Rustenburg Golf Club, the three malls, Hunters Rest, Ten Flags, Apex, the canopy tour, Vaalkop Dam and Mphebatho Museum. They show a plain panel. The owners could supply photos.
+- The photo of the Paul Kruger museum is from 1988.

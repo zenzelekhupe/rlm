@@ -1,5 +1,5 @@
 import type { Module } from "@/lib/admin/auth";
-import { alertServices, alertSeverities, complaintCategories, contactTopics, contentPages, documentCategories, eventKinds, facilityKinds, facilityStatuses, listingKinds, photoAlbums, projectProgress, projectSectors, publishStatuses, serviceGroups, statisticTopics, storyCategories, tenderStatuses } from "@/lib/labels";
+import { alertServices, alertSeverities, complaintCategories, contactTopics, contentPages, documentCategories, eventKinds, facilityKinds, facilityStatuses, listingKinds, photoAlbums, placeTypes, projectProgress, projectSectors, publishStatuses, serviceGroups, statisticTopics, storyCategories, tenderStatuses } from "@/lib/labels";
 import { serviceIconLabels } from "@/content/service-icons";
 
 type Options = [string, string][];
@@ -129,7 +129,7 @@ export const resources: Resource[] = [
     columns: [{ field: "name", label: "Name" }, { field: "category", label: "Type" }, { field: "location", label: "Location" }, statusColumn],
     fields: [
       { name: "name", label: "Name", type: "text", required: true, max: 160, wide: true }, { name: "summary", label: "Summary", type: "textarea", required: true, max: 400, wide: true }, { name: "description", label: "Description", type: "textarea", max: 20000, wide: true, hint: format },
-      { name: "category", label: "Type", type: "select", required: true, options: same(["Nature", "Wildlife", "Heritage", "Sport", "Entertainment", "Culture"]), initial: "Nature" }, { name: "location", label: "Location", type: "text", max: 200 },
+      { name: "category", label: "Type", type: "select", required: true, options: same(placeTypes), initial: "Nature" }, { name: "location", label: "Location", type: "text", max: 200 },
       { name: "website", label: "Website", type: "url", wide: true }, { name: "image_path", label: "Photo", type: "image", wide: true }, { name: "image_alt", label: "Photo description", type: "text", max: 200 }, { name: "image_credit", label: "Photo credit", type: "text", max: 200 },
       { name: "within_municipality", label: "Inside the municipal area", type: "checkbox", initial: true }, { name: "sort_order", label: "Position in the list", type: "number", required: true, initial: "0", group: "Publishing" }, status,
     ] },
