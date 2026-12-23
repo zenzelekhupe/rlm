@@ -1,6 +1,6 @@
 import { msg } from "@/i18n/translate";
 
-export type NavItem = { label: string; href: string; children?: { label: string; href: string }[] };
+export type NavItem = { label: string; href: string; children?: { label: string; href: string; keywords?: string }[] };
 
 export const navigation: NavItem[] = [
   { label: msg("Home"), href: "/" },
@@ -17,6 +17,8 @@ export const navigation: NavItem[] = [
   ] },
   { label: msg("Municipal Services"), href: "/services", children: [
     { label: msg("All services"), href: "/services" },
+    // The keywords help the search in every language.
+    { label: msg("Pay your account"), href: "/pay-account", keywords: "bank banking details payment eft standard bank account number branch code reference municipal banka tuelo duela betaal betaling bankbesonderhede hlawula intlawulo ibhanki" },
     { label: msg("Customer care"), href: "/customer-care" },
     { label: msg("Report a problem"), href: "/customer-care/report" },
     { label: msg("Track a complaint"), href: "/customer-care/track" },

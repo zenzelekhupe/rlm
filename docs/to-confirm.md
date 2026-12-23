@@ -24,6 +24,7 @@ The content comes from rustenburg.gov.za, the documents published there and a fe
 
 ## Services and contacts
 
+- Banking details for municipal accounts (`src/content/banking.ts`). The bank and account number match the tender documents of 2025, which give them for tender fees. A page of February 2020 on the official website still shows an ABSA account for paying municipal accounts. No official source was found for the branch code 017045, which bank code lists show as the Barongwa branch in Rustenburg, or for the account type.
 - WhatsApp number: 060 543 6563 or 060 543 6626.
 - Community Development and Planning share the number 014 590 3310.
 - The official website prints an incomplete hotline number (0800 811 22) and an impossible number for Building Services. Both were left out.
