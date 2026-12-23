@@ -11,8 +11,10 @@ export type Announcement = { label: string; title: string; href: string; date: s
 
 const photos = [
   { src: "/images/magaliesberg-mist.jpg", position: "object-[50%_62%]" },
+  { src: "/images/municipal/road-roller.jpg", position: "object-[62%_60%]" },
   { src: "/images/municipal-offices.jpg", position: "object-[50%_40%]" },
   { src: "/images/plein-street.jpg", position: "object-[50%_45%]" },
+  { src: "/images/municipal/meeting-room.jpg", position: "object-[50%_45%]" },
 ];
 
 export function HomeHero({ title, intro, announcements }: { title: string; intro: string; announcements: Announcement[] }) {

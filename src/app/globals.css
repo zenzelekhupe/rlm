@@ -149,3 +149,10 @@
 [data-moving="true"] .place-map-pin.is-on::after { border-color: #fff; animation-duration: 1.3s; animation-delay: 0s; }
 @keyframes place-map-flick { 0% { opacity: 0.95; transform: scale(1); } 55%, 100% { opacity: 0; transform: scale(2.1); } }
 .place-map-list { scrollbar-width: thin; scrollbar-color: var(--color-navy-600) transparent; }
+
+/* Pictures of the city on the homepage: they fade into each other while the current one slowly comes closer. */
+/* The picture that leaves stays underneath until the new one covers it. */
+.city-photo { position: absolute; inset: 0; overflow: hidden; background: var(--color-navy-900); opacity: 0; transition: opacity 0s 1200ms; }
+.city-photo.is-on { z-index: 1; opacity: 1; transition: opacity 1200ms ease-in-out; }
+.city-photo-moves > img { transition: transform 9s ease-out; }
+.city-photo-moves.is-on > img { transform: scale(1.06); }

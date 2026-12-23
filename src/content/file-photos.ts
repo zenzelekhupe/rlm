@@ -1,3 +1,4 @@
+import { hallMeeting, meetingRoom, roadRoller, surfacedRoad } from "@/content/municipal-photos";
 import { msg } from "@/i18n/translate";
 
 /**
@@ -7,12 +8,16 @@ import { msg } from "@/i18n/translate";
 const rules: [RegExp, string, string][] = [
   [/r104|station super|central station|\bbus(es)?\b|transport/i, "/images/gallery/yarona-fleet.jpg", msg("Row of orange Yarona buses photographed from the air")],
   [/plumber/i, "/images/gallery/hydrant-flushing.jpg", msg("Worker flushing water from a hydrant beside a paved road")],
-  [/contractor introduction|resurfacing/i, "/images/gallery/road-paving.jpg", msg("Block-paved road with traffic cones and a worker in blue overalls")],
+  [/resurfacing/i, roadRoller.src, roadRoller.alt],
+  [/contractor introduction/i, "/images/gallery/road-paving.jpg", msg("Block-paved road with traffic cones and a worker in blue overalls")],
   [/road marking/i, "/images/gallery/road-marking.jpg", msg("Newly painted pedestrian crossing on a municipal road")],
-  [/\broads?\b|street|stormwater/i, "/images/gallery/road-construction.jpg", msg("Earthworks beside a main road at dusk")],
+  [/stormwater/i, "/images/gallery/road-construction.jpg", msg("Earthworks beside a main road at dusk")],
+  [/\broads?\b|street/i, surfacedRoad.src, surfacedRoad.alt],
   [/reservoir|pump|\bwater\b/i, "/images/gallery/water-pumps.jpg", msg("Large blue water pipes inside a municipal pump station")],
   [/meeting of council|council meeting|by-law/i, "/images/gallery/council-chamber.jpg", msg("Three officials at the front table of the council chamber")],
-  [/forum|community meeting|public participation/i, "/images/gallery/community-meeting.jpg", msg("Residents standing in a wide circle at an outdoor community meeting")],
+  [/forum|stakeholder/i, meetingRoom.src, meetingRoom.alt],
+  [/public participation/i, hallMeeting.src, hallMeeting.alt],
+  [/community meeting/i, "/images/gallery/community-meeting.jpg", msg("Residents standing in a wide circle at an outdoor community meeting")],
   [/municipal buildings|financial management|credit control|revenue/i, "/images/gallery/mpheni-house.jpg", msg("Missionary Mpheni House, the municipal office tower")],
 ];
 

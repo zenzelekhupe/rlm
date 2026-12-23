@@ -191,3 +191,26 @@ test("the council page finds a councillor by name, area or ward", async ({ page 
   await page.goto("/about/council?q=Phatsima");
   await expect(page.getByRole("main").getByText("Phatsima, Boshoek", { exact: false })).toBeVisible();
 });
+
+for (const [language, words] of [["en", "Design by"], ["tn", "E dirilwe ke"], ["af", "Ontwerp deur"], ["xh", "Iyilwe ngu-"]]) {
+  test(`the footer credits the web designer in ${language}`, async ({ page }) => {
+    await page.goto(`/${language}`);
+    const footer = page.getByRole("contentinfo"), website = footer.getByRole("link", { name: /^Top Service/ }), chat = footer.locator('a[href="https://wa.me/27820873938"]'), number = footer.getByText("082 087 3938");
+    await expect(footer.getByText(words)).toBeVisible();
+    await expect(website).toHaveAttribute("href", "https://www.topss.co.za/");
+    await expect(chat).toHaveAccessibleName(/WhatsApp/);
+    // The number stays out of sight until someone points at the credit or reaches it with the keyboard.
+    await expect(number).toBeHidden();
+    await website.hover();
+    await expect(number).toBeVisible();
+    await number.hover();
+    await expect(number).toBeVisible();
+    expect(await number.evaluate((e) => e.closest("a")?.href)).toBe("https://wa.me/27820873938");
+    await page.mouse.move(0, 0);
+    await expect(number).toBeHidden();
+    await website.focus();
+    await page.keyboard.press("Tab");
+    await expect(chat).toBeFocused();
+    await expect(number).toBeVisible();
+  });
+}

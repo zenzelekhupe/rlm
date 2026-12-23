@@ -7,7 +7,7 @@ The content comes from rustenburg.gov.za, the documents published there and a fe
 - The official website still listed the previous council. The new council comes from the inaugural minutes of 24 November 2026, which list 90 sworn members. The official About page says 72 councillors.
 - The councillors of wards 1, 2, 13 and 14 were matched by inference.
 - The parties of the 45 proportional representation councillors are not published.
-- Spellings that differ between sources: Monaisa or Monaise, Seleke or Seleka, Phutu or Putu, Zumba or Zimba, Kelebogile or Keolebogile Malao, Ernistina or Ernestina Molefe.
+- Whether Cllr K.M. Zimba, listed among the proportional representation councillors in the council minutes, is Cllr Mirranda Zumba of the Mayoral Committee. The names and portfolios of all ten Mayoral Committee members were confirmed on 23 December 2026.
 - The order of the Executive Mayor's first names (Thabang David or David Thabang) and the Speaker's (Reneilwe or Suzan Reneilwe).
 - The title of the Director of Local Economic Development (Mr or Ms).
 - The Director of Planning and Human Settlement, named only on a portrait.
@@ -60,6 +60,14 @@ The positions come from open map data (Overture Maps, OpenStreetMap), not from t
 - Permission to use the municipal logo, the portraits and the photographs taken from the official website and newsletters. The image credits page lists them.
 - The privacy text and the PAIA section, which need legal approval.
 - The security certificate of the official website expires on 30 December 2026. Document links open files there, so they depend on its renewal.
+
+## Photographs supplied in December 2026
+
+- The photographs in `public/images/municipal` came without captions. The website says only what they show. Names, dates, places and events are needed, and permission to use them. The file data of five of them names Hot Ice Productions.
+- What happened in the photograph of people on a pavement, one of them with bolt cutters. It is shown only in the gallery.
+- Whose foundation or donation the school shoes were, and which school received them.
+- The date on which the festive season message was published. The website gives 23 December 2026, the day it was added.
+- The translations of the festive season message, which carries the name of the Executive Mayor.
 
 ## Translations
 

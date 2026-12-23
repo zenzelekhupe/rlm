@@ -1,7 +1,9 @@
 import Link from "@/i18n/link";
 import { PhoneList } from "@/components/site/content-blocks";
+import { PhotoSlideshow } from "@/components/site/photo-slideshow";
 import { DateBlock } from "@/components/site/rows";
 import { Badge, DemoBadge, EmptyState, PageHeader } from "@/components/ui";
+import { withResidents } from "@/content/municipal-photos";
 import * as stored from "@/lib/content";
 import { eventKinds } from "@/lib/labels";
 import type { Tables } from "@/lib/database.types";
@@ -28,6 +30,7 @@ export default async function ParticipationPage() {
       <div className="wrap mt-8 grid gap-x-20 gap-y-16 lg:grid-cols-[minmax(0,1fr)_23rem]">
         <div className="space-y-16">
           <section><h2 className="text-3xl font-semibold">{t("Upcoming meetings")}</h2>{upcoming.length ? <Events events={upcoming} /> : <div className="mt-6"><EmptyState title={t("No upcoming meetings have been published")}>{rich("New dates are announced here and in the <a>public notices</a>.", { a: (x) => <Link href="/notices" className="text-link">{x}</Link> })}</EmptyState></div>}</section>
+          <PhotoSlideshow label={t("Meetings and events in pictures")} photos={withResidents.map((p) => ({ ...p, alt: t(p.alt), caption: t(p.caption) }))} sizes="(min-width: 1024px) 60vw, 100vw" />
           <section><h2 className="text-3xl font-semibold">{t("Ways to take part")}</h2><dl className="mt-6 border-t border-line">{[[msg("Ward meetings"), msg("Your ward councillor and ward committee hold meetings to discuss local needs. Contact your councillor for dates.")], [msg("IDP Representative Forum"), msg("Community groups, businesses and residents discuss the priorities of the Integrated Development Plan.")], [msg("Comment on drafts"), msg("Draft budgets, by-laws and policies are published for comment before council decides.")], [msg("Council meetings"), msg("Ordinary council meetings are open to the public. Notices give the date and venue.")], [msg("Petitions"), msg("Hand petitions to the Office of the Speaker. Include your contact details and a clear request.")]].map(([name, text]) => <div key={name} className="grid gap-x-8 border-b border-line py-5 sm:grid-cols-[14rem_1fr]"><dt className="text-lg font-semibold">{t(name)}</dt><dd className="text-muted">{t(text)}</dd></div>)}</dl></section>
           {past.length ? <section><h2 className="text-3xl font-semibold">{t("Recent meetings")}</h2><Events events={past} /></section> : null}
         </div>

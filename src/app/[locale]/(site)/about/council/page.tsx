@@ -1,7 +1,9 @@
 import Link from "@/i18n/link";
 import { BarTable, SectionColumns, SourceLine } from "@/components/site/content-blocks";
 import { Filters } from "@/components/site/filters";
+import { PhotoSlideshow } from "@/components/site/photo-slideshow";
 import { Badge, EmptyState, PageHeader } from "@/components/ui";
+import { inMeetings } from "@/content/municipal-photos";
 import { must, readText } from "@/lib/content";
 import { getSections, getStatistics } from "@/i18n/content";
 import { publicDb } from "@/lib/supabase/public";
@@ -40,6 +42,10 @@ export default async function CouncilPage({ searchParams }: PageProps<"/[locale]
           })}</ul>
         </section> : null}
         {proportional.length ? <section className="mt-16"><h2 className="text-3xl font-semibold">{t("Proportional representation councillors")}</h2><p className="mt-3 max-w-2xl text-muted">{t("These councillors come from party lists and represent the whole municipality.")}{proportional.every((c) => !c.party) ? ` ${t("The minutes of the first council meeting do not name their parties.")}` : ""}</p><ul className="mt-6 grid gap-x-10 border-t border-line sm:grid-cols-2 lg:grid-cols-3">{proportional.map((c) => <li key={c.id} className="border-b border-line py-3">{c.full_name}{c.party ? <span className="text-muted">, {c.party}</span> : null}{c.needs_confirmation && c.confirmation_note ? <span className="block text-sm text-gold-700">{c.confirmation_note}</span> : null}</li>)}</ul></section> : null}
+        <section className="mt-16 grid items-center gap-x-16 gap-y-8 lg:grid-cols-[1fr_1.6fr]">
+          <div><h2 className="text-3xl font-semibold leading-tight md:text-[2.25rem]">{t("Inside the meeting room")}</h2><p className="mt-4 max-w-md text-lg text-muted">{t("Photographs from meetings at the municipality.")}</p></div>
+          <PhotoSlideshow label={t("Inside the meeting room")} photos={inMeetings.map((p) => ({ ...p, alt: t(p.alt), caption: t(p.caption) }))} sizes="(min-width: 1024px) 60vw, 100vw" />
+        </section>
         <section className="mt-16 grid gap-x-16 gap-y-12 bg-mist p-7 sm:p-10 lg:grid-cols-2">
           <div><BarTable caption={t("Seats by party")} rows={seats} labelHeading={t("Party")} valueHeading={t("Seats")} /><SourceLine rows={seats} /></div>
           <div className="space-y-10">
