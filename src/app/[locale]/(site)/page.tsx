@@ -92,22 +92,8 @@ export default async function HomePage() {
         </section>
       ) : null}
 
-      <section className="wrap mt-20 grid gap-x-16 gap-y-12 md:mt-28 lg:grid-cols-[1.05fr_1fr] lg:items-center">
-        <CitySlideshow {...cityPhotos} />
-        <div>
-          <h2 className="text-3xl font-semibold leading-tight md:text-[2.6rem]">{t("A platinum city at the foot of the Magaliesberg")}</h2>
-          <p className="mt-5 font-serif text-xl leading-relaxed">{t("Rustenburg Local Municipality serves more than half a million people across the city, its townships and its villages, from Phatsima in the west to Marikana in the east.")}</p>
-          <p className="mt-4 text-muted">{t("The municipality provides water, electricity, sanitation, refuse collection, roads and community services. Its council is made up of 45 ward councillors and 45 councillors elected from party lists.")}</p>
-          <dl className="mt-8 grid grid-cols-3 border-y border-line py-6">
-            {overview.map((s) => (
-              <div key={s.id} className="flex flex-col-reverse justify-end border-line px-4 first:pl-0 not-first:border-l"><dt className="mt-1 text-sm leading-snug text-muted">{s.label}</dt><dd className="tabular whitespace-nowrap text-xl font-semibold sm:text-3xl">{s.value}</dd></div>
-            ))}
-          </dl>
-          <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3"><LinkButton href="/about">{t("About the municipality")}</LinkButton><Link href="/about/leadership" className="text-link">{t("Meet the leadership")}</Link></div>
-        </div>
-      </section>
-
-      <section className="mt-24 bg-mist py-20 md:mt-32 md:py-24">
+      {/* The municipality chose the order of the next six sections. Add new sections after Latest tenders. */}
+      <section className="mt-16 bg-mist py-16 md:mt-20 md:py-24">
         <div className="wrap grid gap-12 lg:grid-cols-[1fr_22rem] lg:gap-16">
           <div>
             <SectionTitle action={{ href: "/services", label: t("All municipal services") }}>{t("Municipal services")}</SectionTitle>
@@ -149,21 +135,39 @@ export default async function HomePage() {
 
       <NewsMagazine groups={newsGroups} />
 
-      <section className="wrap mt-20 grid gap-x-14 gap-y-14 md:mt-28 lg:grid-cols-2">
-        <div>
-          <SectionTitle action={{ href: "/notices", label: t("All notices") }}>{t("Public notices")}</SectionTitle>
-          <ul className="mt-6 divide-y divide-line border-y border-line">{notices.map((n) => <NoticeItem key={n.slug} notice={n} />)}</ul>
-        </div>
-        <div className="bg-mist p-6 sm:p-9 lg:-mt-9">
-          <SectionTitle action={{ href: "/service-alerts", label: t("All alerts") }}>{t("Service delivery")}</SectionTitle>
-          {alerts.length ? <ul className="mt-6 space-y-4">{alerts.map((a) => <AlertItem key={a.id} alert={a} />)}</ul> : <p className="mt-6 text-lg">{t("There are no service alerts at the moment.")}</p>}
-          <p className="mt-6 text-muted">{t("Refuse is collected weekly. Put your bin out before 07h00 on collection day.")} <Link href="/services/waste" className="text-link">{t("Refuse rules and landfill hours")}</Link></p>
+      <section className="wrap mt-20 md:mt-28">
+        <SectionTitle action={{ href: "/notices", label: t("All notices") }}>{t("Public notices")}</SectionTitle>
+        <ul className="mt-6 grid border-t border-line lg:grid-cols-2 lg:gap-x-14 [&>li]:border-b [&>li]:border-line">{notices.map((n) => <NoticeItem key={n.slug} notice={n} />)}</ul>
+      </section>
+
+      <section className="mt-20 bg-mist py-16 md:mt-28 md:py-24">
+        <div className="wrap grid gap-x-16 gap-y-12 lg:grid-cols-[1.05fr_1fr] lg:items-center">
+          <CitySlideshow {...cityPhotos} />
+          <div>
+            <h2 className="text-3xl font-semibold leading-tight md:text-[2.6rem]">{t("A platinum city at the foot of the Magaliesberg")}</h2>
+            <p className="mt-5 font-serif text-xl leading-relaxed">{t("Rustenburg Local Municipality serves more than half a million people across the city, its townships and its villages, from Phatsima in the west to Marikana in the east.")}</p>
+            <p className="mt-4 text-muted">{t("The municipality provides water, electricity, sanitation, refuse collection, roads and community services. Its council is made up of 45 ward councillors and 45 councillors elected from party lists.")}</p>
+            <dl className="mt-8 grid grid-cols-3 border-y border-[#c9cfd8] py-6">
+              {overview.map((s) => (
+                <div key={s.id} className="flex flex-col-reverse justify-end border-[#c9cfd8] px-4 first:pl-0 not-first:border-l"><dt className="mt-1 text-sm leading-snug text-muted">{s.label}</dt><dd className="tabular whitespace-nowrap text-xl font-semibold sm:text-3xl">{s.value}</dd></div>
+              ))}
+            </dl>
+            <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3"><LinkButton href="/about">{t("About the municipality")}</LinkButton><Link href="/about/leadership" className="text-link">{t("Meet the leadership")}</Link></div>
+          </div>
         </div>
       </section>
 
       <section className="wrap mt-20 md:mt-28">
         <SectionTitle action={{ href: "/tenders", label: t("All tenders") }}>{t("Latest tenders")}</SectionTitle>
         <ul className="mt-6 divide-y divide-line border-y-2 border-navy-900">{tenders.map((x) => <TenderItem key={x.id} tender={x} />)}</ul>
+      </section>
+
+      <section className="wrap mt-20 md:mt-28">
+        <div className="bg-mist p-6 sm:p-9">
+          <SectionTitle action={{ href: "/service-alerts", label: t("All alerts") }}>{t("Service delivery")}</SectionTitle>
+          {alerts.length ? <ul className="mt-6 grid gap-4 lg:grid-cols-2">{alerts.map((a) => <AlertItem key={a.id} alert={a} />)}</ul> : <p className="mt-6 text-lg">{t("There are no service alerts at the moment.")}</p>}
+          <p className="mt-6 text-muted">{t("Refuse is collected weekly. Put your bin out before 07h00 on collection day.")} <Link href="/services/waste" className="text-link">{t("Refuse rules and landfill hours")}</Link></p>
+        </div>
       </section>
 
       <section className="mt-20 bg-navy-900 text-white md:mt-28">
