@@ -1,3 +1,6 @@
+import type { Locale } from "@/i18n/config";
+import { msg } from "@/i18n/translate";
+
 const zone = "Africa/Johannesburg";
 const dayFormat = new Intl.DateTimeFormat("en-ZA", { day: "numeric", month: "long", year: "numeric", timeZone: zone });
 const shortFormat = new Intl.DateTimeFormat("en-ZA", { day: "numeric", month: "short", year: "numeric", timeZone: zone });
@@ -8,10 +11,33 @@ const partsFormat = new Intl.DateTimeFormat("en-CA", {
 
 type DateInput = string | Date | null | undefined;
 
-export const formatDate = (value: DateInput) => (value ? dayFormat.format(new Date(value)) : "");
-export const formatShortDate = (value: DateInput) => (value ? shortFormat.format(new Date(value)) : "");
+/** Month names are listed here because browsers do not all know Setswana and isiXhosa. */
+const months: Record<Exclude<Locale, "en">, { long: string[]; short: string[] }> = {
+  tn: {
+    long: ["Ferikgong", "Tlhakole", "Mopitlwe", "Moranang", "Motsheganong", "Seetebosigo", "Phukwi", "Phatwe", "Lwetse", "Diphalane", "Ngwanatsele", "Sedimonthole"],
+    short: ["Fer", "Tlh", "Mop", "Mor", "Mot", "See", "Phu", "Pha", "Lwe", "Dip", "Ngw", "Sed"],
+  },
+  af: {
+    long: ["Januarie", "Februarie", "Maart", "April", "Mei", "Junie", "Julie", "Augustus", "September", "Oktober", "November", "Desember"],
+    short: ["Jan", "Feb", "Mrt", "Apr", "Mei", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Des"],
+  },
+  xh: {
+    long: ["Janyuwari", "Februwari", "Matshi", "Epreli", "Meyi", "Juni", "Julayi", "Agasti", "Septemba", "Okthobha", "Novemba", "Disemba"],
+    short: ["Jan", "Feb", "Mat", "Epr", "Mey", "Jun", "Jul", "Aga", "Sep", "Okt", "Nov", "Dis"],
+  },
+};
+const million: Record<Locale, string> = { en: "million", tn: "milione", af: "miljoen", xh: "yezigidi" };
+
+function localDay(value: string | Date, locale: Locale, size: "long" | "short") {
+  if (locale === "en") return (size === "long" ? dayFormat : shortFormat).format(new Date(value));
+  const p = Object.fromEntries(partsFormat.formatToParts(new Date(value)).map((x) => [x.type, x.value]));
+  return `${Number(p.day)} ${months[locale][size][Number(p.month) - 1]} ${p.year}`;
+}
+
+export const formatDate = (value: DateInput, locale: Locale = "en") => (value ? localDay(value, locale, "long") : "");
+export const formatShortDate = (value: DateInput, locale: Locale = "en") => (value ? localDay(value, locale, "short") : "");
 export const formatTime = (value: DateInput) => (value ? timeFormat.format(new Date(value)).replace(":", "h") : "");
-export const formatDateTime = (value: DateInput) => (value ? `${formatDate(value)}, ${formatTime(value)}` : "");
+export const formatDateTime = (value: DateInput, locale: Locale = "en") => (value ? `${formatDate(value, locale)}, ${formatTime(value)}` : "");
 
 /** `2026-12-22T14:30` in South African time, for <input type="datetime-local">. */
 export function toLocalInput(value: DateInput) {
@@ -27,19 +53,31 @@ export function daysUntil(value: string, now = new Date()) {
   return day(new Date(value)) - day(now);
 }
 
+/** The text still has {days} in it, so that it can be translated. */
 export function closingLabel(value: string, now = new Date()) {
-  if (new Date(value) <= now) return "Closed";
+  if (new Date(value) <= now) return msg("Closed");
   const days = daysUntil(value, now);
-  if (days === 0) return "Closes today";
-  if (days === 1) return "Closes tomorrow";
-  return `${days} days left`;
+  if (days === 0) return msg("Closes today");
+  if (days === 1) return msg("Closes tomorrow");
+  return msg("{days} days left");
 }
 
-export function formatRand(value: number | null) {
+export function formatRand(value: number | null, locale: Locale = "en") {
   if (value == null) return null;
-  if (value >= 1_000_000) return `R${(value / 1_000_000).toFixed(1).replace(/\.0$/, "")} million`;
+  if (value >= 1_000_000) {
+    const amount = (value / 1_000_000).toFixed(1).replace(/\.0$/, "");
+    return `R${locale === "af" ? amount.replace(".", ",") : amount} ${million[locale]}`;
+  }
   return `R${Math.round(value).toLocaleString("en-ZA")}`;
 }
+
+/** The date and money formats of one language. Pages get them from getI18n() or useI18n(). */
+export const formatters = (locale: Locale) => ({
+  formatDate: (value: DateInput) => formatDate(value, locale),
+  formatShortDate: (value: DateInput) => formatShortDate(value, locale),
+  formatDateTime: (value: DateInput) => formatDateTime(value, locale),
+  formatRand: (value: number | null) => formatRand(value, locale),
+});
 
 export function formatBytes(bytes: number | null) {
   if (!bytes) return null;

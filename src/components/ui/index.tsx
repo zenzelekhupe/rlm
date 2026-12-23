@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link, { LabelledNav, T } from "@/i18n/client";
 import { ChevronRight } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 
@@ -26,13 +26,13 @@ export function Button({ variant = "primary", className, ...props }: ComponentPr
 
 export type Crumb = { label: string; href?: string };
 
-export function PageHeader({ title, intro, crumbs = [], children }: { title: string; intro?: ReactNode; crumbs?: Crumb[]; children?: ReactNode }) {
+export function PageHeader({ title, titleLang, intro, crumbs = [], children }: { title: string; titleLang?: string; intro?: ReactNode; crumbs?: Crumb[]; children?: ReactNode }) {
   return (
     <div className="relative bg-navy-900 text-white">
       <div className="wrap pb-20 pt-8 md:pb-28 md:pt-10">
-        <nav aria-label="Breadcrumb">
+        <LabelledNav label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-x-1.5 text-sm text-navy-200">
-            <li><Link href="/" className="hover:text-white hover:underline">Home</Link></li>
+            <li><Link href="/" className="hover:text-white hover:underline"><T text="Home" /></Link></li>
             {crumbs.map((c) => (
               <li key={c.label} className="flex items-center gap-1.5">
                 <ChevronRight aria-hidden className="size-3.5" />
@@ -40,8 +40,8 @@ export function PageHeader({ title, intro, crumbs = [], children }: { title: str
               </li>
             ))}
           </ol>
-        </nav>
-        <h1 className="mt-6 max-w-4xl text-3xl font-semibold leading-[1.12] sm:text-4xl md:text-5xl">{title}</h1>
+        </LabelledNav>
+        <h1 lang={titleLang} className="mt-6 max-w-4xl text-3xl font-semibold leading-[1.12] sm:text-4xl md:text-5xl">{title}</h1>
         {intro ? <div className="mt-4 max-w-2xl text-lg leading-relaxed text-navy-100">{intro}</div> : null}
         {children}
       </div>
@@ -77,7 +77,7 @@ export type Tone = keyof typeof tones;
 export function Badge({ tone = "neutral", children }: { tone?: Tone; children: ReactNode }) {
   return <span className={cx("inline-flex items-center whitespace-nowrap rounded-xs px-2 py-0.5 text-[0.8125rem] font-semibold leading-snug", tones[tone])}>{children}</span>;
 }
-export const DemoBadge = () => <Badge tone="danger">Demonstration</Badge>;
+export const DemoBadge = () => <Badge tone="danger"><T text="Demonstration" /></Badge>;
 
 export function EmptyState({ title, children }: { title: string; children?: ReactNode }) {
   return (
@@ -89,10 +89,10 @@ export function EmptyState({ title, children }: { title: string; children?: Reac
 }
 
 /** Plain text from the editor: blank lines split paragraphs, "## " starts a heading, "- " a list item. */
-export function RichText({ text, className }: { text: string; className?: string }) {
+export function RichText({ text, className, lang }: { text: string; className?: string; lang?: string }) {
   const blocks = text.replace(/\r/g, "").split(/\n{2,}/).map((b) => b.trim()).filter(Boolean);
   return (
-    <div className={cx("prose-rlm", className)}>
+    <div lang={lang} className={cx("prose-rlm", className)}>
       {blocks.map((block, i) => {
         if (block.startsWith("## ")) return <h2 key={i}>{block.slice(3)}</h2>;
         const lines = block.split("\n");
@@ -108,11 +108,11 @@ export function Pagination({ page, total, size, params, path }: { page: number; 
   if (pages <= 1) return null;
   const href = (n: number) => `${path}?${new URLSearchParams({ ...Object.fromEntries(Object.entries(params).filter(([, v]) => v)), page: String(n) })}`;
   return (
-    <nav aria-label="Pages" className="mt-10 flex items-center justify-between gap-4 border-t border-line pt-6">
-      {page > 1 ? <Link className="text-link" href={href(page - 1)}>Previous page</Link> : <span />}
-      <span className="text-sm text-muted">Page {page} of {pages}</span>
-      {page < pages ? <Link className="text-link" href={href(page + 1)}>Next page</Link> : <span />}
-    </nav>
+    <LabelledNav label="Pages" className="mt-10 flex items-center justify-between gap-4 border-t border-line pt-6">
+      {page > 1 ? <Link className="text-link" href={href(page - 1)}><T text="Previous page" /></Link> : <span />}
+      <span className="text-sm text-muted"><T text="Page {page} of {pages}" values={{ page, pages }} /></span>
+      {page < pages ? <Link className="text-link" href={href(page + 1)}><T text="Next page" /></Link> : <span />}
+    </LabelledNav>
   );
 }
 

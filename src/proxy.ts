@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { defaultLocale, isLocale, isNeutralPath, LOCALE_COOKIE, localePath, splitLocale } from "@/i18n/config";
 import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from "@/lib/env";
 
 const isDev = process.env.NODE_ENV === "development";
@@ -23,11 +24,23 @@ function contentSecurityPolicy(nonce: string) {
 }
 
 export async function proxy(request: NextRequest) {
+  const { locale, path } = splitLocale(request.nextUrl.pathname);
+  const saved = request.cookies.get(LOCALE_COOKIE)?.value;
+  // Addresses from before the website had languages keep working: they open in the visitor's language.
+  if (!locale && !isNeutralPath(request.nextUrl.pathname)) {
+    const target = request.nextUrl.clone();
+    target.pathname = localePath(isLocale(saved) ? saved : defaultLocale, request.nextUrl.pathname);
+    const redirect = NextResponse.redirect(target, 307);
+    redirect.headers.set("cache-control", "private, no-store");
+    return redirect;
+  }
+
   const nonce = btoa(crypto.randomUUID());
   const csp = contentSecurityPolicy(nonce);
   const headers = new Headers(request.headers);
   headers.set("x-nonce", nonce);
   headers.set("content-security-policy", csp);
+  headers.set("x-path", path);
 
   let response = NextResponse.next({ request: { headers } });
 
@@ -52,6 +65,11 @@ export async function proxy(request: NextRequest) {
       response = NextResponse.redirect(login);
     }
     response.headers.set("cache-control", "private, no-store");
+  }
+
+  // Remembers the language of the page that was opened. Pages that the browser only loads ahead do not count.
+  if (locale && locale !== saved && !request.headers.has("next-router-prefetch") && request.headers.get("sec-purpose") !== "prefetch") {
+    response.cookies.set(LOCALE_COOKIE, locale, { path: "/", maxAge: 31_536_000, sameSite: "lax", secure: request.nextUrl.protocol === "https:" });
   }
 
   response.headers.set("content-security-policy", csp);

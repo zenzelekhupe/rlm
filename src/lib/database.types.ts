@@ -561,6 +561,26 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"translations": {
+                  Row: {
+                    "approved_by": string | null,"id": string,"locale": string,"source": string,"source_hash": string,"text": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "approved_by"?: string | null,"id"?: string,"locale": string,"source": string,"source_hash"?: never,"text": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "approved_by"?: string | null,"id"?: string,"locale"?: string,"source"?: string,"source_hash"?: never,"text"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "translations_approved_by_fkey"
+      columns: ["approved_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"vacancies": {
                   Row: {
                     "closing_at": string,"created_at": string,"created_by": string | null,"department_id": string | null,"description": string,"employment_type": string,"enquiries": string | null,"how_to_apply": string,"id": string,"is_demo": boolean,"location": string | null,"positions": number,"public_salary": string | null,"published_on": string,"qualifications": (string)[],"reference": string,"requirements": (string)[],"responsibilities": (string)[],"salary_authorised": boolean,"salary_text": string | null,"slug": string,"source_url": string | null,"status": Database["public"]['Enums']["publish_status"],"title": string,"updated_at": string
@@ -613,6 +633,11 @@ isOneToOne: false
 "complaint_report":
 { Args: { "p_from": string,"p_to": string }; Returns: Json
                            },
+"document_counts":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "category": Database["public"]['Enums']["document_category"],"total": number,"year": number
+            }[]
+                           },
 "hit_rate_limit":
 { Args: { "p_bucket": string,"p_limit": number,"p_window_seconds": number }; Returns: boolean
                            },
@@ -621,11 +646,6 @@ isOneToOne: false
                            },
 "restore_document_version":
 { Args: { "p_version_id": string }; Returns: undefined
-                           },
-"document_counts":
-{ Args: never; Returns: {
-              "category": Database["public"]["Enums"]["document_category"],"total": number,"year": number
-            }[]
                            },
 "search_site":
 { Args: { "p_limit"?: number,"p_query": string }; Returns: {

@@ -1,11 +1,13 @@
 "use client";
 
 import { useCallback, useRef, useState, useSyncExternalStore } from "react";
-import Link from "next/link";
+import Link from "@/i18n/link";
 import { Accessibility } from "lucide-react";
+import { useI18n } from "@/i18n/client";
+import { msg } from "@/i18n/translate";
 import { useDismiss } from "./use-dismiss";
 
-const textSizes = [["", "Standard"], ["large", "Large"], ["larger", "Larger"]] as const;
+const textSizes = [["", msg("Standard")], ["large", msg("Large")], ["larger", msg("Larger")]] as const;
 
 const listeners = new Set<() => void>();
 const subscribe = (fn: () => void) => { listeners.add(fn); return () => { listeners.delete(fn); }; };
@@ -20,30 +22,32 @@ function save(key: "text" | "contrast", value: string) {
 }
 
 export function DisplayOptions({ idPrefix }: { idPrefix: string }) {
+  const { t } = useI18n();
   const text = useSyncExternalStore(subscribe, read("text"), empty);
   const contrast = useSyncExternalStore(subscribe, read("contrast"), empty);
   return (
     <div className="space-y-4">
       <fieldset>
-        <legend className="mb-1.5 text-sm font-semibold">Text size</legend>
+        <legend className="mb-1.5 text-sm font-semibold">{t("Text size")}</legend>
         <div className="grid grid-cols-3 border border-navy-900">
           {textSizes.map(([value, label]) => (
             <label key={label} className="cursor-pointer border-navy-900 py-2 text-center text-sm font-medium not-first:border-l has-checked:bg-navy-900 has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-gold-500">
-              <input type="radio" name={`${idPrefix}-text`} className="sr-only" checked={text === value} onChange={() => save("text", value)} />{label}
+              <input type="radio" name={`${idPrefix}-text`} className="sr-only" checked={text === value} onChange={() => save("text", value)} />{t(label)}
             </label>
           ))}
         </div>
       </fieldset>
       <label className="flex cursor-pointer items-center gap-3 text-sm font-medium">
         <input type="checkbox" className="size-5 accent-navy-900" checked={contrast === "high"} onChange={(e) => save("contrast", e.target.checked ? "high" : "")} />
-        Higher contrast and underlined links
+        {t("Higher contrast and underlined links")}
       </label>
-      <Link href="/accessibility" className="text-link text-sm">Accessibility information</Link>
+      <Link href="/accessibility" className="text-link text-sm">{t("Accessibility information")}</Link>
     </div>
   );
 }
 
 export function AccessibilityMenu() {
+  const { t } = useI18n();
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -52,7 +56,7 @@ export function AccessibilityMenu() {
   return (
     <div ref={root} className="relative">
       <button ref={button} type="button" aria-expanded={open} aria-controls="display-options" onClick={() => setOpen(!open)} className="flex h-9 items-center gap-2 px-2 hover:text-gold-400">
-        <Accessibility aria-hidden className="size-4" />Accessibility
+        <Accessibility aria-hidden className="size-4" />{t("Accessibility")}
       </button>
       <div id="display-options" data-origin="top-right" className={`t-dropdown absolute right-0 top-full z-10 mt-1 w-80 bg-white p-5 text-ink shadow-xl ring-1 ring-line ${open ? "is-open" : ""}`}>
         <DisplayOptions idPrefix="desktop" />
