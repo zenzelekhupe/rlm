@@ -195,16 +195,44 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
-                },"councillors": {
+                },"contacts": {
                   Row: {
-                    "created_at": string,"email": string | null,"full_name": string,"id": string,"needs_confirmation": boolean,"phone": string | null,"seat": string,"source_url": string | null,"updated_at": string,"ward_number": number | null
+                    "alternative_phone": string | null,"created_at": string,"email": string | null,"hours": string | null,"id": string,"is_emergency": boolean,"name": string,"needs_confirmation": boolean,"note": string | null,"person": string | null,"phone": string | null,"sort_order": number,"source_url": string | null,"status": Database["public"]['Enums']["publish_status"],"topic": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"email"?: string | null,"full_name": string,"id"?: string,"needs_confirmation"?: boolean,"phone"?: string | null,"seat": string,"source_url"?: string | null,"updated_at"?: string,"ward_number"?: number | null
+                    "alternative_phone"?: string | null,"created_at"?: string,"email"?: string | null,"hours"?: string | null,"id"?: string,"is_emergency"?: boolean,"name": string,"needs_confirmation"?: boolean,"note"?: string | null,"person"?: string | null,"phone"?: string | null,"sort_order"?: number,"source_url"?: string | null,"status"?: Database["public"]['Enums']["publish_status"],"topic": string,"updated_at"?: string
                   }
                   Update: {
-                    "created_at"?: string,"email"?: string | null,"full_name"?: string,"id"?: string,"needs_confirmation"?: boolean,"phone"?: string | null,"seat"?: string,"source_url"?: string | null,"updated_at"?: string,"ward_number"?: number | null
+                    "alternative_phone"?: string | null,"created_at"?: string,"email"?: string | null,"hours"?: string | null,"id"?: string,"is_emergency"?: boolean,"name"?: string,"needs_confirmation"?: boolean,"note"?: string | null,"person"?: string | null,"phone"?: string | null,"sort_order"?: number,"source_url"?: string | null,"status"?: Database["public"]['Enums']["publish_status"],"topic"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"content_sections": {
+                  Row: {
+                    "body": string,"created_at": string,"id": string,"image_alt": string | null,"image_path": string | null,"links": NonNullable<Json>,"needs_confirmation": boolean,"page": string,"sort_order": number,"source": string | null,"status": Database["public"]['Enums']["publish_status"],"title": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "body"?: string,"created_at"?: string,"id"?: string,"image_alt"?: string | null,"image_path"?: string | null,"links"?: NonNullable<Json>,"needs_confirmation"?: boolean,"page": string,"sort_order"?: number,"source"?: string | null,"status"?: Database["public"]['Enums']["publish_status"],"title": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "body"?: string,"created_at"?: string,"id"?: string,"image_alt"?: string | null,"image_path"?: string | null,"links"?: NonNullable<Json>,"needs_confirmation"?: boolean,"page"?: string,"sort_order"?: number,"source"?: string | null,"status"?: Database["public"]['Enums']["publish_status"],"title"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"councillors": {
+                  Row: {
+                    "confirmation_note": string | null,"created_at": string,"email": string | null,"full_name": string,"id": string,"needs_confirmation": boolean,"party": string | null,"phone": string | null,"seat": string,"source_url": string | null,"updated_at": string,"ward_number": number | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "confirmation_note"?: string | null,"created_at"?: string,"email"?: string | null,"full_name": string,"id"?: string,"needs_confirmation"?: boolean,"party"?: string | null,"phone"?: string | null,"seat": string,"source_url"?: string | null,"updated_at"?: string,"ward_number"?: number | null
+                  }
+                  Update: {
+                    "confirmation_note"?: string | null,"created_at"?: string,"email"?: string | null,"full_name"?: string,"id"?: string,"needs_confirmation"?: boolean,"party"?: string | null,"phone"?: string | null,"seat"?: string,"source_url"?: string | null,"updated_at"?: string,"ward_number"?: number | null
                   }
                   Relationships: [
                     {
@@ -217,14 +245,14 @@ isOneToOne: false
                   ]
                 },"departments": {
                   Row: {
-                    "code": string,"created_at": string,"email": string | null,"functions": (string)[],"head_name": string | null,"head_title": string | null,"id": string,"is_active": boolean,"location": string | null,"name": string,"phone": string | null,"slug": string,"sort_order": number,"summary": string,"units": NonNullable<Json>,"updated_at": string
+                    "code": string,"created_at": string,"description": string,"email": string | null,"functions": (string)[],"head_name": string | null,"head_title": string | null,"id": string,"image_alt": string | null,"image_path": string | null,"is_active": boolean,"location": string | null,"name": string,"phone": string | null,"slug": string,"sort_order": number,"summary": string,"units": NonNullable<Json>,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "code": string,"created_at"?: string,"email"?: string | null,"functions"?: (string)[],"head_name"?: string | null,"head_title"?: string | null,"id"?: string,"is_active"?: boolean,"location"?: string | null,"name": string,"phone"?: string | null,"slug": string,"sort_order"?: number,"summary"?: string,"units"?: NonNullable<Json>,"updated_at"?: string
+                    "code": string,"created_at"?: string,"description"?: string,"email"?: string | null,"functions"?: (string)[],"head_name"?: string | null,"head_title"?: string | null,"id"?: string,"image_alt"?: string | null,"image_path"?: string | null,"is_active"?: boolean,"location"?: string | null,"name": string,"phone"?: string | null,"slug": string,"sort_order"?: number,"summary"?: string,"units"?: NonNullable<Json>,"updated_at"?: string
                   }
                   Update: {
-                    "code"?: string,"created_at"?: string,"email"?: string | null,"functions"?: (string)[],"head_name"?: string | null,"head_title"?: string | null,"id"?: string,"is_active"?: boolean,"location"?: string | null,"name"?: string,"phone"?: string | null,"slug"?: string,"sort_order"?: number,"summary"?: string,"units"?: NonNullable<Json>,"updated_at"?: string
+                    "code"?: string,"created_at"?: string,"description"?: string,"email"?: string | null,"functions"?: (string)[],"head_name"?: string | null,"head_title"?: string | null,"id"?: string,"image_alt"?: string | null,"image_path"?: string | null,"is_active"?: boolean,"location"?: string | null,"name"?: string,"phone"?: string | null,"slug"?: string,"sort_order"?: number,"summary"?: string,"units"?: NonNullable<Json>,"updated_at"?: string
                   }
                   Relationships: [
                     
@@ -257,14 +285,14 @@ isOneToOne: false
                   ]
                 },"documents": {
                   Row: {
-                    "category": Database["public"]['Enums']["document_category"],"created_at": string,"created_by": string | null,"description": string,"financial_year": string | null,"id": string,"published_on": string | null,"slug": string,"status": Database["public"]['Enums']["publish_status"],"title": string,"updated_at": string
+                    "category": Database["public"]['Enums']["document_category"],"created_at": string,"created_by": string | null,"description": string,"financial_year": string | null,"id": string,"published_on": string | null,"slug": string,"source_title": string | null,"status": Database["public"]['Enums']["publish_status"],"title": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "category": Database["public"]['Enums']["document_category"],"created_at"?: string,"created_by"?: string | null,"description"?: string,"financial_year"?: string | null,"id"?: string,"published_on"?: string | null,"slug": string,"status"?: Database["public"]['Enums']["publish_status"],"title": string,"updated_at"?: string
+                    "category": Database["public"]['Enums']["document_category"],"created_at"?: string,"created_by"?: string | null,"description"?: string,"financial_year"?: string | null,"id"?: string,"published_on"?: string | null,"slug": string,"source_title"?: string | null,"status"?: Database["public"]['Enums']["publish_status"],"title": string,"updated_at"?: string
                   }
                   Update: {
-                    "category"?: Database["public"]['Enums']["document_category"],"created_at"?: string,"created_by"?: string | null,"description"?: string,"financial_year"?: string | null,"id"?: string,"published_on"?: string | null,"slug"?: string,"status"?: Database["public"]['Enums']["publish_status"],"title"?: string,"updated_at"?: string
+                    "category"?: Database["public"]['Enums']["document_category"],"created_at"?: string,"created_by"?: string | null,"description"?: string,"financial_year"?: string | null,"id"?: string,"published_on"?: string | null,"slug"?: string,"source_title"?: string | null,"status"?: Database["public"]['Enums']["publish_status"],"title"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -275,19 +303,39 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
-                },"leaders": {
+                },"facilities": {
                   Row: {
-                    "biography": string | null,"created_at": string,"email": string | null,"full_name": string,"id": string,"image_path": string | null,"leadership_group": string,"needs_confirmation": boolean,"phone": string | null,"position": string,"sort_order": number,"source_url": string | null,"status": Database["public"]['Enums']["publish_status"],"updated_at": string
+                    "address": string | null,"area": string | null,"confirmation_note": string | null,"created_at": string,"description": string,"email": string | null,"facility_status": string,"features": (string)[],"hours": string | null,"id": string,"image_alt": string | null,"image_path": string | null,"kind": string,"name": string,"needs_confirmation": boolean,"phone": string | null,"sort_order": number,"source_url": string | null,"status": Database["public"]['Enums']["publish_status"],"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "biography"?: string | null,"created_at"?: string,"email"?: string | null,"full_name": string,"id"?: string,"image_path"?: string | null,"leadership_group": string,"needs_confirmation"?: boolean,"phone"?: string | null,"position": string,"sort_order"?: number,"source_url"?: string | null,"status"?: Database["public"]['Enums']["publish_status"],"updated_at"?: string
+                    "address"?: string | null,"area"?: string | null,"confirmation_note"?: string | null,"created_at"?: string,"description"?: string,"email"?: string | null,"facility_status"?: string,"features"?: (string)[],"hours"?: string | null,"id"?: string,"image_alt"?: string | null,"image_path"?: string | null,"kind": string,"name": string,"needs_confirmation"?: boolean,"phone"?: string | null,"sort_order"?: number,"source_url"?: string | null,"status"?: Database["public"]['Enums']["publish_status"],"updated_at"?: string
                   }
                   Update: {
-                    "biography"?: string | null,"created_at"?: string,"email"?: string | null,"full_name"?: string,"id"?: string,"image_path"?: string | null,"leadership_group"?: string,"needs_confirmation"?: boolean,"phone"?: string | null,"position"?: string,"sort_order"?: number,"source_url"?: string | null,"status"?: Database["public"]['Enums']["publish_status"],"updated_at"?: string
+                    "address"?: string | null,"area"?: string | null,"confirmation_note"?: string | null,"created_at"?: string,"description"?: string,"email"?: string | null,"facility_status"?: string,"features"?: (string)[],"hours"?: string | null,"id"?: string,"image_alt"?: string | null,"image_path"?: string | null,"kind"?: string,"name"?: string,"needs_confirmation"?: boolean,"phone"?: string | null,"sort_order"?: number,"source_url"?: string | null,"status"?: Database["public"]['Enums']["publish_status"],"updated_at"?: string
                   }
                   Relationships: [
                     
+                  ]
+                },"leaders": {
+                  Row: {
+                    "biography": string | null,"confirmation_note": string | null,"created_at": string,"department_id": string | null,"email": string | null,"full_name": string,"id": string,"image_path": string | null,"leadership_group": string,"needs_confirmation": boolean,"phone": string | null,"position": string,"sort_order": number,"source_url": string | null,"status": Database["public"]['Enums']["publish_status"],"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "biography"?: string | null,"confirmation_note"?: string | null,"created_at"?: string,"department_id"?: string | null,"email"?: string | null,"full_name": string,"id"?: string,"image_path"?: string | null,"leadership_group": string,"needs_confirmation"?: boolean,"phone"?: string | null,"position": string,"sort_order"?: number,"source_url"?: string | null,"status"?: Database["public"]['Enums']["publish_status"],"updated_at"?: string
+                  }
+                  Update: {
+                    "biography"?: string | null,"confirmation_note"?: string | null,"created_at"?: string,"department_id"?: string | null,"email"?: string | null,"full_name"?: string,"id"?: string,"image_path"?: string | null,"leadership_group"?: string,"needs_confirmation"?: boolean,"phone"?: string | null,"position"?: string,"sort_order"?: number,"source_url"?: string | null,"status"?: Database["public"]['Enums']["publish_status"],"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "leaders_department_id_fkey"
+      columns: ["department_id"]
+isOneToOne: false
+      referencedRelation: "departments"
+      referencedColumns: ["id"]
+    }
                   ]
                 },"news": {
                   Row: {
@@ -343,6 +391,20 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"photos": {
+                  Row: {
+                    "album": string,"created_at": string,"credit": string | null,"height": number | null,"id": string,"image_alt": string,"image_path": string,"rights_confirmed": boolean,"sort_order": number,"source_url": string | null,"status": Database["public"]['Enums']["publish_status"],"title": string,"updated_at": string,"width": number | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "album": string,"created_at"?: string,"credit"?: string | null,"height"?: number | null,"id"?: string,"image_alt": string,"image_path": string,"rights_confirmed"?: boolean,"sort_order"?: number,"source_url"?: string | null,"status"?: Database["public"]['Enums']["publish_status"],"title": string,"updated_at"?: string,"width"?: number | null
+                  }
+                  Update: {
+                    "album"?: string,"created_at"?: string,"credit"?: string | null,"height"?: number | null,"id"?: string,"image_alt"?: string,"image_path"?: string,"rights_confirmed"?: boolean,"sort_order"?: number,"source_url"?: string | null,"status"?: Database["public"]['Enums']["publish_status"],"title"?: string,"updated_at"?: string,"width"?: number | null
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"profiles": {
                   Row: {
                     "created_at": string,"department_id": string | null,"email": string,"full_name": string,"id": string,"is_active": boolean,"last_sign_in_at": string | null,"must_change_password": boolean,"role": Database["public"]['Enums']["app_role"],"updated_at": string
@@ -365,14 +427,14 @@ isOneToOne: false
                   ]
                 },"projects": {
                   Row: {
-                    "budget_rand": number | null,"created_at": string,"ends_on": string | null,"id": string,"is_demo": boolean,"location": string | null,"progress": string,"sector": string,"slug": string,"sort_order": number,"source_url": string | null,"starts_on": string | null,"status": Database["public"]['Enums']["publish_status"],"summary": string,"title": string,"updated_at": string
+                    "budget_rand": number | null,"created_at": string,"ends_on": string | null,"financial_year": string | null,"id": string,"is_demo": boolean,"location": string | null,"progress": string,"sector": string,"slug": string,"sort_order": number,"source_url": string | null,"starts_on": string | null,"status": Database["public"]['Enums']["publish_status"],"summary": string,"title": string,"updated_at": string,"ward_number": number | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "budget_rand"?: number | null,"created_at"?: string,"ends_on"?: string | null,"id"?: string,"is_demo"?: boolean,"location"?: string | null,"progress"?: string,"sector": string,"slug": string,"sort_order"?: number,"source_url"?: string | null,"starts_on"?: string | null,"status"?: Database["public"]['Enums']["publish_status"],"summary"?: string,"title": string,"updated_at"?: string
+                    "budget_rand"?: number | null,"created_at"?: string,"ends_on"?: string | null,"financial_year"?: string | null,"id"?: string,"is_demo"?: boolean,"location"?: string | null,"progress"?: string,"sector": string,"slug": string,"sort_order"?: number,"source_url"?: string | null,"starts_on"?: string | null,"status"?: Database["public"]['Enums']["publish_status"],"summary"?: string,"title": string,"updated_at"?: string,"ward_number"?: number | null
                   }
                   Update: {
-                    "budget_rand"?: number | null,"created_at"?: string,"ends_on"?: string | null,"id"?: string,"is_demo"?: boolean,"location"?: string | null,"progress"?: string,"sector"?: string,"slug"?: string,"sort_order"?: number,"source_url"?: string | null,"starts_on"?: string | null,"status"?: Database["public"]['Enums']["publish_status"],"summary"?: string,"title"?: string,"updated_at"?: string
+                    "budget_rand"?: number | null,"created_at"?: string,"ends_on"?: string | null,"financial_year"?: string | null,"id"?: string,"is_demo"?: boolean,"location"?: string | null,"progress"?: string,"sector"?: string,"slug"?: string,"sort_order"?: number,"source_url"?: string | null,"starts_on"?: string | null,"status"?: Database["public"]['Enums']["publish_status"],"summary"?: string,"title"?: string,"updated_at"?: string,"ward_number"?: number | null
                   }
                   Relationships: [
                     
@@ -411,6 +473,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"services": {
+                  Row: {
+                    "body": string,"contacts": NonNullable<Json>,"created_at": string,"department_id": string | null,"icon": string,"id": string,"image_alt": string | null,"image_path": string | null,"intro": string,"links": NonNullable<Json>,"name": string,"report_category": Database["public"]['Enums']["complaint_category"] | null,"service_group": string,"slug": string,"sort_order": number,"source_url": string | null,"status": Database["public"]['Enums']["publish_status"],"summary": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "body"?: string,"contacts"?: NonNullable<Json>,"created_at"?: string,"department_id"?: string | null,"icon"?: string,"id"?: string,"image_alt"?: string | null,"image_path"?: string | null,"intro"?: string,"links"?: NonNullable<Json>,"name": string,"report_category"?: Database["public"]['Enums']["complaint_category"] | null,"service_group"?: string,"slug": string,"sort_order"?: number,"source_url"?: string | null,"status"?: Database["public"]['Enums']["publish_status"],"summary": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "body"?: string,"contacts"?: NonNullable<Json>,"created_at"?: string,"department_id"?: string | null,"icon"?: string,"id"?: string,"image_alt"?: string | null,"image_path"?: string | null,"intro"?: string,"links"?: NonNullable<Json>,"name"?: string,"report_category"?: Database["public"]['Enums']["complaint_category"] | null,"service_group"?: string,"slug"?: string,"sort_order"?: number,"source_url"?: string | null,"status"?: Database["public"]['Enums']["publish_status"],"summary"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "services_department_id_fkey"
+      columns: ["department_id"]
+isOneToOne: false
+      referencedRelation: "departments"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"site_settings": {
                   Row: {
                     "help": string | null,"key": string,"label": string,"setting_group": string,"sort_order": number,"updated_at": string,"value": string
@@ -421,6 +503,20 @@ isOneToOne: false
                   }
                   Update: {
                     "help"?: string | null,"key"?: string,"label"?: string,"setting_group"?: string,"sort_order"?: number,"updated_at"?: string,"value"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"statistics": {
+                  Row: {
+                    "amount": number | null,"created_at": string,"id": string,"label": string,"needs_confirmation": boolean,"note": string | null,"sort_order": number,"source": string | null,"status": Database["public"]['Enums']["publish_status"],"topic": string,"updated_at": string,"value": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount"?: number | null,"created_at"?: string,"id"?: string,"label": string,"needs_confirmation"?: boolean,"note"?: string | null,"sort_order"?: number,"source"?: string | null,"status"?: Database["public"]['Enums']["publish_status"],"topic": string,"updated_at"?: string,"value": string
+                  }
+                  Update: {
+                    "amount"?: number | null,"created_at"?: string,"id"?: string,"label"?: string,"needs_confirmation"?: boolean,"note"?: string | null,"sort_order"?: number,"source"?: string | null,"status"?: Database["public"]['Enums']["publish_status"],"topic"?: string,"updated_at"?: string,"value"?: string
                   }
                   Relationships: [
                     
@@ -451,6 +547,20 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"tourism_listings": {
+                  Row: {
+                    "created_at": string,"description": string,"email": string | null,"id": string,"kind": string,"location": string | null,"name": string,"needs_confirmation": boolean,"phone": string | null,"sort_order": number,"source_url": string | null,"status": Database["public"]['Enums']["publish_status"],"updated_at": string,"website": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"description"?: string,"email"?: string | null,"id"?: string,"kind": string,"location"?: string | null,"name": string,"needs_confirmation"?: boolean,"phone"?: string | null,"sort_order"?: number,"source_url"?: string | null,"status"?: Database["public"]['Enums']["publish_status"],"updated_at"?: string,"website"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"description"?: string,"email"?: string | null,"id"?: string,"kind"?: string,"location"?: string | null,"name"?: string,"needs_confirmation"?: boolean,"phone"?: string | null,"sort_order"?: number,"source_url"?: string | null,"status"?: Database["public"]['Enums']["publish_status"],"updated_at"?: string,"website"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"vacancies": {
                   Row: {
                     "closing_at": string,"created_at": string,"created_by": string | null,"department_id": string | null,"description": string,"employment_type": string,"enquiries": string | null,"how_to_apply": string,"id": string,"is_demo": boolean,"location": string | null,"positions": number,"public_salary": string | null,"published_on": string,"qualifications": (string)[],"reference": string,"requirements": (string)[],"responsibilities": (string)[],"salary_authorised": boolean,"salary_text": string | null,"slug": string,"source_url": string | null,"status": Database["public"]['Enums']["publish_status"],"title": string,"updated_at": string
@@ -479,14 +589,14 @@ isOneToOne: false
                   ]
                 },"wards": {
                   Row: {
-                    "areas": string | null,"number": number
+                    "areas": string | null,"id": string,"number": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "areas"?: string | null,"number": number
+                    "areas"?: string | null,"id"?: string,"number": number
                   }
                   Update: {
-                    "areas"?: string | null,"number"?: number
+                    "areas"?: string | null,"id"?: string,"number"?: number
                   }
                   Relationships: [
                     
@@ -512,6 +622,11 @@ isOneToOne: false
 "restore_document_version":
 { Args: { "p_version_id": string }; Returns: undefined
                            },
+"document_counts":
+{ Args: never; Returns: {
+              "category": Database["public"]["Enums"]["document_category"],"total": number,"year": number
+            }[]
+                           },
 "search_site":
 { Args: { "p_limit"?: number,"p_query": string }; Returns: {
               "dated": string,"href": string,"kind": string,"rank": number,"summary": string,"title": string
@@ -528,7 +643,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "alert_severity": "information"|"planned"|"disruption"|"emergency","app_role": "super_admin"|"municipal_manager"|"communications_officer"|"hr_officer"|"scm_officer"|"department_manager"|"customer_care_agent","complaint_category": "water"|"electricity"|"roads"|"waste"|"sewerage"|"streetlights"|"illegal_dumping"|"municipal_property"|"other","complaint_priority": "low"|"normal"|"high"|"urgent","complaint_status": "submitted"|"received"|"assigned"|"in_progress"|"resolved"|"closed","document_category": "annual_report"|"budget"|"adjustment_budget"|"idp"|"sdbip"|"policy"|"by_law"|"council_document"|"public_notice"|"performance_report"|"procurement"|"strategic_plan","publish_status": "draft"|"published"|"archived","tender_status": "open"|"closed"|"under_evaluation"|"awarded"|"cancelled"
+            "alert_severity": "information"|"planned"|"disruption"|"emergency","app_role": "super_admin"|"municipal_manager"|"communications_officer"|"hr_officer"|"scm_officer"|"department_manager"|"customer_care_agent","complaint_category": "water"|"electricity"|"roads"|"waste"|"sewerage"|"streetlights"|"illegal_dumping"|"municipal_property"|"other","complaint_priority": "low"|"normal"|"high"|"urgent","complaint_status": "submitted"|"received"|"assigned"|"in_progress"|"resolved"|"closed","document_category": "annual_report"|"budget"|"adjustment_budget"|"idp"|"sdbip"|"policy"|"by_law"|"council_document"|"public_notice"|"performance_report"|"procurement"|"strategic_plan"|"financial_report"|"sector_plan"|"performance_agreement"|"valuation_roll"|"map"|"form"|"publication"|"recruitment"|"tender_advert"|"quotation"|"opening_register"|"bid_award","publish_status": "draft"|"published"|"archived","tender_status": "open"|"closed"|"under_evaluation"|"awarded"|"cancelled"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -648,7 +763,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "alert_severity": ["information", "planned", "disruption", "emergency"],"app_role": ["super_admin", "municipal_manager", "communications_officer", "hr_officer", "scm_officer", "department_manager", "customer_care_agent"],"complaint_category": ["water", "electricity", "roads", "waste", "sewerage", "streetlights", "illegal_dumping", "municipal_property", "other"],"complaint_priority": ["low", "normal", "high", "urgent"],"complaint_status": ["submitted", "received", "assigned", "in_progress", "resolved", "closed"],"document_category": ["annual_report", "budget", "adjustment_budget", "idp", "sdbip", "policy", "by_law", "council_document", "public_notice", "performance_report", "procurement", "strategic_plan"],"publish_status": ["draft", "published", "archived"],"tender_status": ["open", "closed", "under_evaluation", "awarded", "cancelled"]
+            "alert_severity": ["information", "planned", "disruption", "emergency"],"app_role": ["super_admin", "municipal_manager", "communications_officer", "hr_officer", "scm_officer", "department_manager", "customer_care_agent"],"complaint_category": ["water", "electricity", "roads", "waste", "sewerage", "streetlights", "illegal_dumping", "municipal_property", "other"],"complaint_priority": ["low", "normal", "high", "urgent"],"complaint_status": ["submitted", "received", "assigned", "in_progress", "resolved", "closed"],"document_category": ["annual_report", "budget", "adjustment_budget", "idp", "sdbip", "policy", "by_law", "council_document", "public_notice", "performance_report", "procurement", "strategic_plan", "financial_report", "sector_plan", "performance_agreement", "valuation_roll", "map", "form", "publication", "recruitment", "tender_advert", "quotation", "opening_register", "bid_award"],"publish_status": ["draft", "published", "archived"],"tender_status": ["open", "closed", "under_evaluation", "awarded", "cancelled"]
           }
         }
 } as const

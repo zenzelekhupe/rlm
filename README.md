@@ -6,7 +6,7 @@ This is a development preview. It does not replace https://www.rustenburg.gov.za
 
 ## What it does
 
-- **Public website:** news, notices, service alerts, tenders, vacancies, documents, departments, leadership, council, IDP, budgets, tourism, projects, search and contact.
+- **Public website:** news, notices, service alerts, tenders, vacancies, a library of more than 2,000 official documents, a tender archive, services, departments, leadership, council, libraries and facilities, IDP, budgets, tourism, projects, photo gallery, search and a contact directory.
 - **Customer care:** residents report a problem with photos, receive a reference number and follow the progress.
 - **Administration at `/admin`:** seven staff roles, complaint handling, publishing, document versions, reports, users, settings and an audit log.
 
@@ -49,6 +49,20 @@ The browser tests need the local database and the test staff from `scripts/seed-
 | `src/lib/labels.ts` | Statuses, categories and role names |
 | `supabase/migrations` | Tables, access rules and storage |
 | `supabase/seed.sql` | Published content, with the source of each record |
+| `supabase/seed_official.sql` | Services, facilities, contacts, council and other facts brought over from the official website |
+| `supabase/seed_official_documents.sql` | The document library and tender archive, linked to the official files |
 | `supabase/seed_demo.sql` | Clearly labelled demonstration complaints |
+| `supabase/preview/schema.sql` | Read-only copy of the content tables for online previews |
+
+## Preview content
+
+New content can be reviewed online before the live website shows it.
+
+1. Run `./scripts/preview-schema.sh` after a migration changes a content table. It writes `supabase/preview/schema.sql`.
+2. Run that file on the hosted database, then the seed files with `public.` and the `search_path` changed to `preview`, without the lines that mention `audit_logs` or the `write_audit` trigger.
+3. Add `preview` to the exposed schemas of the hosted API.
+4. Set `NEXT_PUBLIC_CONTENT_SCHEMA=preview` for the Preview environment in Vercel only.
+
+The preview is read-only. Forms and staff sign-in do not work there. After approval, run the new migrations and seed files on `public`, deploy to production, then drop the `preview` schema.
 
 More: [database](docs/database.md), [deployment](docs/deployment.md), [operations and security](docs/operations.md), [future integrations](docs/integrations.md), [facts to confirm](docs/to-confirm.md).

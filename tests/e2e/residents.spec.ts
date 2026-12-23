@@ -163,3 +163,31 @@ test("sign-in refuses wrong passwords and slows down guessing", async ({ page })
   await page.getByRole("button", { name: "Sign in" }).click();
   await expect(page.getByText(/Too many attempts/)).toBeVisible();
 });
+
+test("the contact directory, facilities and tender archive can be searched", async ({ page }) => {
+  await page.goto("/contact/directory");
+  await page.locator("main input[name=q]").fill("prepaid");
+  await page.locator("main").getByRole("button", { name: "Search" }).click();
+  await expect(page.getByRole("heading", { name: "Prepaid electricity call centre" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Legal Services" })).toHaveCount(0);
+
+  await page.goto("/facilities");
+  await page.locator("main select[name=kind]").selectOption("library");
+  await page.locator("main input[name=q]").fill("Phatsima");
+  await page.locator("main").getByRole("button", { name: "Search" }).click();
+  await expect(page.getByRole("status")).toHaveText("1 facility");
+
+  await page.goto("/tenders/archive?year=2024&category=quotation");
+  await expect(page.locator("main select[name=year]")).toHaveValue("2024");
+  await expect(page.locator("main a[href^='/documents/']").first()).toBeVisible();
+  await page.goto("/documents?category=quotation");
+  await expect(page).toHaveURL(/\/tenders\/archive\?category=quotation/);
+});
+
+test("the council page finds a councillor by name, area or ward", async ({ page }) => {
+  await page.goto("/about/council?q=Rampou");
+  await expect(page.getByRole("main")).toContainText("Cllr Thabang David Rampou");
+  await expect(page.getByRole("heading", { name: "Proportional representation councillors" })).toHaveCount(0);
+  await page.goto("/about/council?q=Phatsima");
+  await expect(page.getByRole("main").getByText("Phatsima, Boshoek", { exact: false })).toBeVisible();
+});

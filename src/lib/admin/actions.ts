@@ -47,6 +47,7 @@ export async function saveRecord(key: string, id: string | null, form: FormData)
     }
 
     const row: Values = { ...values };
+    if (!id && resource.fixed) return { message: "This action is not available." };
     if (!id) {
       if (resource.slug) row.slug = await freeSlug(resource, String(values[resource.titleField]));
       if (["news", "notices", "alerts", "tenders", "vacancies", "documents"].includes(resource.key)) row.created_by = staff.id;
@@ -85,7 +86,7 @@ export async function setStatus(key: string, id: string, status: "draft" | "publ
 
 export async function deleteRecord(key: string, id: string): Promise<ActionResult> {
   const resource = findResource(key);
-  if (!resource || !isId(id)) return { message: "This action is not available." };
+  if (!resource || resource.fixed || !isId(id)) return { message: "This action is not available." };
   try {
     await authorise(resource.module);
     const db = await staffDb();

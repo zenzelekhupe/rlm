@@ -6,7 +6,7 @@ import { staffDb } from "@/lib/supabase/server";
 
 export type Module =
   | "news" | "notices" | "alerts" | "tenders" | "vacancies" | "documents" | "complaints" | "departments" | "leadership"
-  | "projects" | "tourism" | "participation" | "messages" | "users" | "reports" | "audit" | "settings";
+  | "projects" | "tourism" | "participation" | "messages" | "users" | "reports" | "audit" | "settings" | "pages";
 
 export type Staff = Tables<"profiles"> & { can: (module: Module, write?: boolean) => boolean };
 

@@ -2,8 +2,8 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { expectNoSidewaysScroll, session, watchErrors } from "./helpers";
 
-const main = ["/", "/about", "/about/leadership", "/about/municipal-manager", "/about/council", "/departments", "/services", "/customer-care", "/customer-care/report", "/customer-care/track", "/tenders", "/vacancies", "/news", "/notices", "/documents", "/idp", "/budgets-and-reports", "/participation", "/tourism", "/business", "/projects", "/service-alerts", "/contact", "/privacy-and-paia", "/accessibility", "/image-credits", "/search?q=water"];
-const admin = ["/admin", "/admin/complaints", "/admin/messages", "/admin/reports", "/admin/users", "/admin/audit", "/admin/settings", ...["news", "notices", "alerts", "tenders", "vacancies", "documents", "departments", "leaders", "councillors", "projects", "participation", "tourism"].flatMap((r) => [`/admin/content/${r}`, `/admin/content/${r}/new`])];
+const main = ["/", "/about", "/about/leadership", "/about/municipal-manager", "/about/council", "/departments", "/services", "/customer-care", "/customer-care/report", "/customer-care/track", "/tenders", "/vacancies", "/news", "/notices", "/documents", "/idp", "/budgets-and-reports", "/participation", "/tourism", "/business", "/projects", "/service-alerts", "/contact", "/privacy-and-paia", "/accessibility", "/image-credits", "/search?q=water", "/contact/directory", "/contact/directory?topic=Emergencies", "/facilities", "/facilities?kind=cemetery", "/libraries", "/gallery", "/tenders/archive", "/tenders/archive?category=bid_award", "/tourism/plan-your-visit", "/documents?category=policy", "/services/waste-disposal", "/departments/community-development"];
+const admin = ["/admin", "/admin/complaints", "/admin/messages", "/admin/reports", "/admin/users", "/admin/audit", "/admin/settings", ...["news", "notices", "alerts", "tenders", "vacancies", "documents", "departments", "leaders", "councillors", "projects", "participation", "tourism", "services", "facilities", "contacts", "sections", "statistics", "photos", "listings"].flatMap((r) => [`/admin/content/${r}`, `/admin/content/${r}/new`])];
 
 async function check(page: import("@playwright/test").Page, path: string, axe: boolean) {
   const errors = watchErrors(page);
@@ -25,9 +25,10 @@ test.describe("public pages", () => {
     test.skip(info.project.name !== "desktop", "One screen size is enough for status codes.");
     const xml = await (await request.get("/sitemap.xml")).text();
     const paths = [...xml.matchAll(/<loc>https?:\/\/[^/]+([^<]*)<\/loc>/g)].map((m) => m[1] || "/");
-    expect(paths.length).toBeGreaterThan(80);
-    for (let i = 0; i < paths.length; i += 6) {
-      const results = await Promise.all(paths.slice(i, i + 6).map(async (p) => [p, (await request.get(p)).status()]));
+    expect(paths.length).toBeGreaterThan(2000);
+    test.setTimeout(240_000);
+    for (let i = 0; i < paths.length; i += 12) {
+      const results = await Promise.all(paths.slice(i, i + 12).map(async (p) => [p, (await request.get(p)).status()]));
       expect(results.filter(([, s]) => s !== 200)).toEqual([]);
     }
     // One detail page of every kind is also opened in the browser.

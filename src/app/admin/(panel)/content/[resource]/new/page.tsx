@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function NewRecord({ params }: Props) {
   const { resource: key } = await params;
   const r = findResource(key);
-  if (!r) notFound();
+  if (!r || r.fixed) notFound();
   await requireStaff(r.module, true);
   const departments = must(await (await staffDb()).from("departments").select("id, name").order("sort_order")).map((d) => [d.id, d.name] as [string, string]);
   return (

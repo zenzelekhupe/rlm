@@ -40,8 +40,8 @@ export function SiteHeader({ settings }: { settings: Settings }) {
           </div>
         </div>
         <div className="wrap relative flex h-[4.5rem] items-stretch">
-          <Link href="/" className="flex shrink-0 items-center bg-white nav:absolute nav:bottom-0 nav:h-[7.25rem] nav:w-[13.5rem] nav:justify-center nav:px-3 nav:shadow-[0_0_0_1px_var(--color-line)]">
-            <Image src="/images/logo.png" alt="Rustenburg Local Municipality home" width={618} height={259} priority className="h-12 w-auto nav:h-[4.6rem]" sizes="200px" />
+          <Link href="/" className="flex shrink-0 items-center bg-white nav:absolute nav:bottom-0 nav:h-[7.25rem] nav:w-56 nav:justify-center">
+            <Image src="/images/logo.png" alt="Rustenburg Local Municipality home" width={618} height={259} priority className="h-[3.6rem] w-auto nav:h-[5.6rem]" sizes="(min-width: 77.5rem) 214px, 138px" />
           </Link>
           <MainNav settings={settings} />
         </div>

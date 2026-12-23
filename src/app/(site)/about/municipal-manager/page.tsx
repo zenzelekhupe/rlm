@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ConfirmNote, PhoneList } from "@/components/site/content-blocks";
 import { ContactLines, Portrait } from "@/components/site/person";
 import { PageHeader } from "@/components/ui";
 import { getDepartments, must, unitsOf } from "@/lib/content";
-import { telHref } from "@/lib/format";
 import { publicDb } from "@/lib/supabase/public";
 
-export const metadata: Metadata = { title: "Municipal Manager", description: "The Municipal Manager and senior management of Rustenburg Local Municipality." };
+export const metadata: Metadata = { title: "Municipal Manager and directors", description: "The Municipal Manager and senior management of Rustenburg Local Municipality." };
 
 export default async function MunicipalManagerPage() {
   const [result, departments] = await Promise.all([publicDb.from("leaders").select("*").eq("leadership_group", "administration").order("sort_order"), getDepartments()]);
@@ -14,12 +14,17 @@ export default async function MunicipalManagerPage() {
   const office = departments.find((d) => d.code === "OMM");
   return (
     <>
-      <PageHeader title="Municipal Manager" crumbs={[{ label: "About us", href: "/about" }, { label: "Municipal Manager" }]} intro="The Municipal Manager heads the administration and is its accounting officer." />
+      <PageHeader title="Municipal Manager and directors" crumbs={[{ label: "About us", href: "/about" }, { label: "Municipal Manager" }]} intro="The Municipal Manager heads the administration and is its accounting officer. Each director leads a department." />
       <div className="wrap mt-8">
-        {manager ? <section className="grid gap-8 md:grid-cols-[17rem_1fr] md:items-center md:gap-14"><Portrait leader={manager} className="aspect-4/5 w-full max-w-72 text-7xl!" /><div><h2 className="text-3xl font-semibold leading-tight md:text-5xl">{manager.full_name}</h2><p className="mt-5 max-w-2xl font-serif text-xl leading-relaxed">{manager.biography} The office leads strategic planning, performance management, legal services, internal audit and risk management.</p><ContactLines leader={manager} /><p className="mt-6"><Link href="/documents/municipal-manager-performance-agreement-2026-27" className="text-link">Performance agreement 2026/27</Link></p></div></section> : null}
+        {manager ? <section className="grid gap-8 md:grid-cols-[20rem_1fr] md:items-center md:gap-14"><Portrait leader={manager} priority className="aspect-4/5 w-full max-w-80 text-7xl!" /><div><p className="text-lg font-semibold text-gold-700">{manager.position}</p><h2 className="mt-1 text-3xl font-semibold leading-tight md:text-5xl">{manager.full_name}</h2><p className="mt-5 max-w-2xl font-serif text-xl leading-relaxed">{manager.biography} The office leads strategic planning, performance management, legal services, internal audit and risk management.</p><ContactLines leader={manager} /><p className="mt-6"><Link href="/documents/municipal-manager-performance-agreement-2026-27" className="text-link">Performance agreement 2026/27</Link></p></div></section> : null}
+        <section className="mt-20"><h2 className="text-3xl font-semibold">Senior management</h2>
+          <ul className="mt-9 grid gap-x-12 gap-y-12 md:grid-cols-2">{directors.map((l) => { const d = departments.find((x) => x.id === l.department_id); return (
+            <li key={l.id} className="flex gap-6"><Portrait leader={l} className="aspect-4/5 w-28 shrink-0 self-start sm:w-36" /><div><h3 className="text-xl font-semibold leading-snug">{l.full_name}</h3><p className="text-gold-700">{l.position}</p>{l.biography ? <p className="mt-2 text-muted">{l.biography}</p> : null}<ContactLines leader={l} />{d ? <p className="mt-2"><Link href={`/departments/${d.slug}`} className="text-link">{d.name}<span className="sr-only">, department page</span></Link></p> : null}{l.needs_confirmation && l.confirmation_note ? <ConfirmNote>{l.confirmation_note}</ConfirmNote> : null}</div></li>
+          ); })}</ul>
+        </section>
         <div className="mt-20 grid gap-x-16 gap-y-14 lg:grid-cols-2">
-          <section><h2 className="text-3xl font-semibold">Senior management</h2><ul className="mt-6 border-t border-line">{directors.map((l) => <li key={l.id} className="flex flex-wrap items-baseline justify-between gap-x-6 border-b border-line py-4"><div><h3 className="text-lg font-semibold">{l.full_name}</h3><p className="text-muted">{l.position}</p></div>{l.phone ? <a href={telHref(l.phone)} className="tabular text-link">{l.phone}</a> : null}</li>)}</ul></section>
-          {office ? <section><h2 className="text-3xl font-semibold">Units in this office</h2><ul className="mt-6 border-t border-line">{unitsOf(office).map((u) => <li key={u.name} className="flex justify-between gap-6 border-b border-line py-4"><span>{u.name}</span><a href={telHref(u.phone)} className="tabular text-link">{u.phone}</a></li>)}</ul></section> : null}
+          {office ? <section><h2 className="text-3xl font-semibold">Units in the Municipal Manager&apos;s office</h2><PhoneList items={unitsOf(office)} className="mt-6" /></section> : null}
+          <section className="self-start bg-mist p-7 sm:p-9"><h2 className="text-2xl font-semibold">Performance agreements</h2><p className="mt-3 text-muted">Senior managers sign an agreement each year with targets that council and the public can check.</p><p className="mt-5"><Link href="/documents?category=performance_agreement" className="text-link">Performance agreements and plans</Link></p></section>
         </div>
       </div>
     </>

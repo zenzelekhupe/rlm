@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Arc } from "@/components/ui";
-import { mediaUrl, must } from "@/lib/content";
+import { ContentSection } from "@/components/site/content-blocks";
+import { Arc, LinkButton } from "@/components/ui";
+import { getSections, mediaUrl, must } from "@/lib/content";
 import type { Tables } from "@/lib/database.types";
 import { publicDb } from "@/lib/supabase/public";
 
@@ -18,18 +19,20 @@ function Row({ a, flip }: { a: Tables<"attractions">; flip: boolean }) {
 }
 
 export default async function TourismPage() {
-  const all = must(await publicDb.from("attractions").select("*").order("sort_order"));
+  const [attractionsR, sections] = await Promise.all([publicDb.from("attractions").select("*").order("sort_order"), getSections("tourism")]);
+  const all = must(attractionsR);
   const local = all.filter((a) => a.within_municipality), nearby = all.filter((a) => !a.within_municipality);
   return (
     <>
       <section className="relative isolate bg-navy-950 text-white">
         <Image src="/images/waterfall.jpg" alt="" fill priority sizes="100vw" className="-z-10 object-cover object-[50%_35%]" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-navy-950/90 via-navy-950/40 to-navy-950/20" />
-        <div className="wrap flex min-h-[30rem] flex-col justify-end pb-24 pt-16 md:min-h-[38rem] md:pb-36"><h1 className="max-w-3xl text-4xl font-semibold leading-[1.08] md:text-6xl">Mountains, wildlife and heritage</h1><p className="mt-5 max-w-xl text-lg md:text-xl">Rustenburg lies between the Magaliesberg and Pilanesberg, close to Johannesburg and Pretoria.</p></div>
+        <div className="wrap flex min-h-[30rem] flex-col justify-end pb-24 pt-16 md:min-h-[38rem] md:pb-36"><h1 className="max-w-3xl text-4xl font-semibold leading-[1.08] md:text-6xl">Mountains, wildlife and heritage</h1><p className="mt-5 max-w-xl text-lg md:text-xl">Rustenburg lies between the Magaliesberg and Pilanesberg, close to Johannesburg and Pretoria.</p><div className="mt-8 flex flex-wrap gap-3"><LinkButton href="/tourism/plan-your-visit" variant="gold">Plan your visit</LinkButton><LinkButton href="/tourism/plan-your-visit?kind=accommodation" variant="outlineLight">Places to stay</LinkButton></div></div>
         <Arc />
       </section>
       <div className="wrap mt-10">
         <h2 className="text-3xl font-semibold">In and around the city</h2><div className="mt-9 space-y-14 md:space-y-20">{local.map((a, i) => <Row key={a.id} a={a} flip={i % 2 === 1} />)}</div>
+        {sections.length ? <div className="mt-24 grid gap-x-16 gap-y-12 bg-mist p-7 sm:p-12 lg:grid-cols-2">{sections.map((s) => <ContentSection key={s.id} section={s} />)}</div> : null}
         <section className="mt-24 border-t-2 border-navy-900 pt-10"><h2 className="text-3xl font-semibold">A short drive away</h2><p className="mt-2 max-w-2xl text-muted">These attractions are outside the municipal area. Their operators set the prices and opening times.</p><div className="mt-9 space-y-14">{nearby.map((a, i) => <Row key={a.id} a={a} flip={i % 2 === 1} />)}</div></section>
       </div>
     </>

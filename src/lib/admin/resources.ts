@@ -1,10 +1,11 @@
 import type { Module } from "@/lib/admin/auth";
-import { alertServices, alertSeverities, documentCategories, eventKinds, projectProgress, publishStatuses, tenderStatuses } from "@/lib/labels";
+import { alertServices, alertSeverities, complaintCategories, contactTopics, contentPages, documentCategories, eventKinds, facilityKinds, facilityStatuses, listingKinds, photoAlbums, projectProgress, projectSectors, publishStatuses, serviceGroups, statisticTopics, tenderStatuses } from "@/lib/labels";
+import { serviceIconLabels } from "@/content/service-icons";
 
 type Options = [string, string][];
 export type AdminField = {
   name: string; label: string; hint?: string; required?: boolean; max?: number; wide?: boolean; group?: string;
-  type: "text" | "textarea" | "select" | "date" | "datetime" | "number" | "checkbox" | "lines" | "units" | "department" | "image" | "pdf" | "email" | "url";
+  type: "text" | "textarea" | "select" | "date" | "datetime" | "number" | "checkbox" | "lines" | "units" | "links" | "department" | "image" | "pdf" | "email" | "url";
   options?: Options; initial?: string | boolean;
 };
 export type Resource = {
@@ -13,7 +14,7 @@ export type Resource = {
   columns: { field: string; label: string; kind?: "date" | "datetime" | "status" | "label"; labels?: Record<string, string> }[];
   filter?: { field: string; label: string; options: Options };
   slug?: boolean; publicPath?: (row: Record<string, unknown>) => string; folder?: string;
-  files?: "attachments" | "versions"; ownDepartmentOnly?: boolean; fields: AdminField[];
+  files?: "attachments" | "versions"; ownDepartmentOnly?: boolean; fixed?: boolean; fields: AdminField[];
 };
 
 const options = (labels: Record<string, string>): Options => Object.entries(labels);
@@ -22,6 +23,10 @@ const demo: AdminField = { name: "is_demo", label: "Label as a demonstration", t
 const statusColumn = { field: "status", label: "Visibility", kind: "status" } as const;
 const statusFilter = { field: "status", label: "Visibility", options: options(publishStatuses) };
 const same = (values: string[]): Options => values.map((v) => [v, v]);
+const confirm: AdminField = { name: "needs_confirmation", label: "Show “to be confirmed”", type: "checkbox", hint: "Tick this while a detail still has to be checked." };
+const position: AdminField = { name: "sort_order", label: "Position in the list", type: "number", required: true, initial: "0", group: "Publishing" };
+const source: AdminField = { name: "source_url", label: "Source link", type: "url", wide: true };
+const linksHint = "One on each line: text | address. For example: Indigent Policy | /documents/indigent-policy";
 const format = "Leave an empty line between paragraphs. Start a line with ## for a heading or - for a list.";
 
 export const resources: Resource[] = [
@@ -98,10 +103,10 @@ export const resources: Resource[] = [
       { name: "published_on", label: "Publication date", type: "date", required: true, group: "Publishing" }, status, demo,
     ] },
   { key: "documents", module: "documents", table: "documents", title: "Documents", singular: "document", titleField: "title", description: "The public document library, with earlier versions.", slug: true, files: "versions", folder: "library",
-    search: ["title", "description"], order: { column: "updated_at", ascending: false }, filter: { field: "category", label: "Category", options: options(documentCategories) }, publicPath: (r) => `/documents/${r.slug}`,
+    search: ["title", "description", "source_title"], order: { column: "updated_at", ascending: false }, filter: { field: "category", label: "Category", options: options(documentCategories) }, publicPath: (r) => `/documents/${r.slug}`,
     columns: [{ field: "title", label: "Title" }, { field: "category", label: "Category", kind: "label", labels: documentCategories }, { field: "financial_year", label: "Year" }, { field: "published_on", label: "Published", kind: "date" }, statusColumn],
     fields: [
-      { name: "title", label: "Title", type: "text", required: true, max: 240, wide: true }, { name: "description", label: "Description", type: "textarea", max: 1000, wide: true },
+      { name: "title", label: "Title", type: "text", required: true, max: 240, wide: true }, { name: "source_title", label: "Original title", type: "text", max: 300, wide: true, hint: "The title used on the document or the website it came from." }, { name: "description", label: "Description", type: "textarea", max: 1000, wide: true },
       { name: "category", label: "Category", type: "select", required: true, options: options(documentCategories), initial: "policy" }, { name: "financial_year", label: "Financial year", type: "text", max: 7, hint: "For example: 2026/27" },
       { name: "published_on", label: "Publication date", type: "date", group: "Publishing" }, status,
     ] },
@@ -110,8 +115,8 @@ export const resources: Resource[] = [
     columns: [{ field: "title", label: "Project" }, { field: "location", label: "Location" }, { field: "progress", label: "Progress", kind: "label", labels: projectProgress }, statusColumn],
     fields: [
       { name: "title", label: "Project name", type: "text", required: true, max: 200, wide: true }, { name: "summary", label: "Summary", type: "textarea", max: 1000, wide: true },
-      { name: "sector", label: "Sector", type: "select", required: true, options: options({ water: "Water", sanitation: "Sanitation", electricity: "Electricity", roads: "Roads", transport: "Transport", community: "Community", other: "Other" }), initial: "water" },
-      { name: "location", label: "Location", type: "text", max: 160 }, { name: "budget_rand", label: "Budget in rand", type: "number" }, { name: "progress", label: "Progress", type: "select", required: true, options: options(projectProgress), initial: "planned" },
+      { name: "sector", label: "Sector", type: "select", required: true, options: options(projectSectors), initial: "water" },
+      { name: "location", label: "Location", type: "text", max: 160 }, { name: "ward_number", label: "Ward number", type: "number" }, { name: "financial_year", label: "Financial year", type: "text", max: 7, hint: "For example: 2026/27" }, { name: "budget_rand", label: "Budget in rand", type: "number" }, { name: "progress", label: "Progress", type: "select", required: true, options: options(projectProgress), initial: "planned" },
       { name: "starts_on", label: "Start date", type: "date" }, { name: "ends_on", label: "End date", type: "date" }, { name: "source_url", label: "Source link", type: "url", wide: true },
       { name: "sort_order", label: "Position in the list", type: "number", required: true, initial: "0", group: "Publishing" }, status, demo,
     ] },
@@ -131,12 +136,13 @@ export const resources: Resource[] = [
       { name: "title", label: "Title", type: "text", required: true, max: 200, wide: true }, { name: "kind", label: "Type", type: "select", required: true, options: options(eventKinds), initial: "community_meeting" }, { name: "venue", label: "Venue", type: "text", max: 200 },
       { name: "description", label: "Description", type: "textarea", max: 3000, wide: true }, { name: "starts_at", label: "Starts", type: "datetime", required: true }, { name: "ends_at", label: "Ends", type: "datetime" }, { name: "external_url", label: "Link to the notice", type: "url", wide: true }, status, demo,
     ] },
-  { key: "departments", module: "departments", table: "departments", title: "Departments", singular: "department", titleField: "name", description: "Directorates, their functions and phone numbers.", slug: true, ownDepartmentOnly: true,
+  { key: "departments", module: "departments", table: "departments", title: "Departments", singular: "department", titleField: "name", description: "Directorates, their functions and phone numbers.", slug: true, ownDepartmentOnly: true, folder: "departments",
     search: ["name", "code"], order: { column: "sort_order", ascending: true }, publicPath: (r) => `/departments/${r.slug}`,
     columns: [{ field: "name", label: "Department" }, { field: "code", label: "Code" }, { field: "head_name", label: "Head" }, { field: "phone", label: "Phone" }],
     fields: [
       { name: "name", label: "Name", type: "text", required: true, max: 160 }, { name: "code", label: "Code", type: "text", required: true, max: 12 }, { name: "summary", label: "Summary", type: "textarea", max: 500, wide: true },
-      { name: "functions", label: "What the department does", type: "lines", wide: true, hint: "One on each line." }, { name: "units", label: "Units and phone numbers", type: "units", wide: true, hint: "One on each line: name | phone number" },
+      { name: "description", label: "About the department", type: "textarea", max: 20000, wide: true, hint: format },
+      { name: "functions", label: "What the department does", type: "lines", wide: true, hint: "One on each line." }, { name: "units", label: "Units and phone numbers", type: "units", wide: true, hint: "One on each line: name | phone number | what the unit does. The last part is optional." }, { name: "image_path", label: "Photo", type: "image", wide: true }, { name: "image_alt", label: "Photo description", type: "text", max: 300, wide: true },
       { name: "head_title", label: "Title of the head", type: "text", max: 120 }, { name: "head_name", label: "Name of the head", type: "text", max: 120 }, { name: "phone", label: "Office phone", type: "text", max: 30 }, { name: "email", label: "Office email", type: "email", max: 160 }, { name: "location", label: "Office address", type: "text", max: 200, wide: true },
       { name: "sort_order", label: "Position in the list", type: "number", required: true, initial: "0", group: "Publishing" }, { name: "is_active", label: "Show on the website", type: "checkbox", initial: true, group: "Publishing" },
     ] },
@@ -145,13 +151,69 @@ export const resources: Resource[] = [
     columns: [{ field: "full_name", label: "Name" }, { field: "position", label: "Position" }, statusColumn],
     fields: [
       { name: "full_name", label: "Name", type: "text", required: true, max: 120 }, { name: "position", label: "Position", type: "text", required: true, max: 160 },
-      { name: "leadership_group", label: "Group", type: "select", required: true, options: options({ political: "Political leadership", mayoral_committee: "Mayoral Committee", administration: "Administration" }), initial: "mayoral_committee" }, { name: "phone", label: "Phone", type: "text", max: 30 }, { name: "email", label: "Email", type: "email", max: 160 },
-      { name: "biography", label: "About", type: "textarea", max: 3000, wide: true }, { name: "image_path", label: "Portrait", type: "image", wide: true }, { name: "needs_confirmation", label: "Show “to be confirmed” next to the name", type: "checkbox" }, { name: "sort_order", label: "Position in the list", type: "number", required: true, initial: "0", group: "Publishing" }, { ...status, initial: "published" },
+      { name: "leadership_group", label: "Group", type: "select", required: true, options: options({ political: "Political leadership", mayoral_committee: "Mayoral Committee", administration: "Administration" }), initial: "mayoral_committee" }, { name: "department_id", label: "Department", type: "department" }, { name: "phone", label: "Phone", type: "text", max: 30 }, { name: "email", label: "Email", type: "email", max: 160 },
+      { name: "biography", label: "About", type: "textarea", max: 3000, wide: true }, { name: "image_path", label: "Portrait", type: "image", wide: true }, { name: "needs_confirmation", label: "Show “to be confirmed” next to the name", type: "checkbox" }, { name: "confirmation_note", label: "What must be confirmed", type: "text", max: 300, wide: true }, { name: "sort_order", label: "Position in the list", type: "number", required: true, initial: "0", group: "Publishing" }, { ...status, initial: "published" },
     ] },
   { key: "councillors", module: "leadership", table: "councillors", title: "Councillors", singular: "councillor", titleField: "full_name", description: "Ward and proportional representation councillors.",
     search: ["full_name"], order: { column: "ward_number", ascending: true }, filter: { field: "seat", label: "Seat", options: options({ ward: "Ward", proportional: "Proportional representation" }) }, publicPath: () => "/about/council",
-    columns: [{ field: "full_name", label: "Name" }, { field: "seat", label: "Seat", kind: "label", labels: { ward: "Ward", proportional: "Proportional representation" } }, { field: "ward_number", label: "Ward" }],
-    fields: [{ name: "full_name", label: "Name", type: "text", required: true, max: 120 }, { name: "seat", label: "Seat", type: "select", required: true, options: options({ ward: "Ward", proportional: "Proportional representation" }), initial: "ward" }, { name: "ward_number", label: "Ward number", type: "number", hint: "Needed for ward councillors. Leave empty for others." }, { name: "phone", label: "Phone", type: "text", max: 30 }, { name: "email", label: "Email", type: "email", max: 160 }, { name: "needs_confirmation", label: "Needs confirmation", type: "checkbox" }] },
+    columns: [{ field: "full_name", label: "Name" }, { field: "seat", label: "Seat", kind: "label", labels: { ward: "Ward", proportional: "Proportional representation" } }, { field: "ward_number", label: "Ward" }, { field: "party", label: "Party" }],
+    fields: [{ name: "full_name", label: "Name", type: "text", required: true, max: 120 }, { name: "seat", label: "Seat", type: "select", required: true, options: options({ ward: "Ward", proportional: "Proportional representation" }), initial: "ward" }, { name: "ward_number", label: "Ward number", type: "number", hint: "Needed for ward councillors. Leave empty for others." }, { name: "phone", label: "Phone", type: "text", max: 30 }, { name: "email", label: "Email", type: "email", max: 160 }, { name: "needs_confirmation", label: "Needs confirmation", type: "checkbox" }, { name: "party", label: "Party", type: "text", max: 80 }, { name: "confirmation_note", label: "What must be confirmed", type: "text", max: 300, wide: true }] },
+  { key: "wards", module: "leadership", table: "wards", title: "Wards", singular: "ward", titleField: "number", description: "The areas in each ward. Ward numbers are fixed by the Demarcation Board.", fixed: true,
+    search: ["areas"], order: { column: "number", ascending: true }, publicPath: (r) => `/about/council?ward=${r.number}`,
+    columns: [{ field: "number", label: "Ward" }, { field: "areas", label: "Areas" }],
+    fields: [{ name: "areas", label: "Areas in this ward", type: "textarea", max: 1000, wide: true, hint: "Separate the names with commas." }] },
+  { key: "services", module: "pages", table: "services", title: "Services", singular: "service", titleField: "name", description: "The service pages, with procedures, phone numbers and forms.", slug: true, folder: "pages",
+    search: ["name", "summary"], order: { column: "sort_order", ascending: true }, filter: { field: "service_group", label: "Group", options: same(serviceGroups) }, publicPath: (r) => `/services/${r.slug}`,
+    columns: [{ field: "name", label: "Service" }, { field: "service_group", label: "Group" }, statusColumn],
+    fields: [
+      { name: "name", label: "Name", type: "text", required: true, max: 120 }, { name: "service_group", label: "Group", type: "select", required: true, options: same(serviceGroups), initial: "Community" },
+      { name: "summary", label: "Summary", type: "textarea", required: true, max: 300, wide: true }, { name: "intro", label: "Introduction", type: "textarea", max: 600, wide: true }, { name: "body", label: "Information and procedure", type: "textarea", max: 20000, wide: true, hint: format },
+      { name: "contacts", label: "Phone numbers", type: "units", wide: true, hint: "One on each line: name | phone number" }, { name: "links", label: "Forms, documents and links", type: "links", wide: true, hint: linksHint },
+      { name: "department_id", label: "Department", type: "department" }, { name: "report_category", label: "Online report category", type: "select", options: options(complaintCategories), hint: "Adds a button that opens the report form with this category." },
+      { name: "icon", label: "Icon", type: "select", required: true, options: options(serviceIconLabels), initial: "building" }, { name: "image_path", label: "Photo", type: "image", wide: true }, { name: "image_alt", label: "Photo description", type: "text", max: 300, wide: true }, source, position, status,
+    ] },
+  { key: "facilities", module: "pages", table: "facilities", title: "Facilities", singular: "facility", titleField: "name", description: "Libraries, halls, community centres, sports grounds, cemeteries and other places.", folder: "pages",
+    search: ["name", "area", "address"], order: { column: "sort_order", ascending: true }, filter: { field: "kind", label: "Type", options: options(facilityKinds) }, publicPath: (r) => `/facilities?kind=${r.kind}`,
+    columns: [{ field: "name", label: "Name" }, { field: "kind", label: "Type", kind: "label", labels: facilityKinds }, { field: "area", label: "Area" }, { field: "phone", label: "Phone" }, statusColumn],
+    fields: [
+      { name: "name", label: "Name", type: "text", required: true, max: 160 }, { name: "kind", label: "Type", type: "select", required: true, options: options(facilityKinds), initial: "hall" }, { name: "area", label: "Area", type: "text", max: 120 }, { name: "address", label: "Address", type: "text", max: 240 },
+      { name: "phone", label: "Phone", type: "text", max: 60 }, { name: "email", label: "Email", type: "email", max: 160 }, { name: "hours", label: "Opening hours", type: "text", max: 240, wide: true }, { name: "description", label: "Description", type: "textarea", max: 2000, wide: true }, { name: "features", label: "Facilities and programmes", type: "lines", wide: true, hint: "One on each line." },
+      { name: "facility_status", label: "Current state", type: "select", required: true, options: options(facilityStatuses), initial: "open" }, confirm, { name: "confirmation_note", label: "What must be confirmed", type: "text", max: 300, wide: true }, { name: "image_path", label: "Photo", type: "image", wide: true }, { name: "image_alt", label: "Photo description", type: "text", max: 300, wide: true }, source, position, status,
+    ] },
+  { key: "contacts", module: "pages", table: "contacts", title: "Contact directory", singular: "contact", titleField: "name", description: "Phone numbers and email addresses by topic.",
+    search: ["name", "phone", "person"], order: { column: "sort_order", ascending: true }, filter: { field: "topic", label: "Topic", options: same(contactTopics) }, publicPath: (r) => `/contact/directory?topic=${encodeURIComponent(String(r.topic))}`,
+    columns: [{ field: "name", label: "Contact" }, { field: "topic", label: "Topic" }, { field: "phone", label: "Phone" }, statusColumn],
+    fields: [
+      { name: "name", label: "Name of the office or line", type: "text", required: true, max: 160 }, { name: "topic", label: "Topic", type: "select", required: true, options: same(contactTopics), initial: "Customer care" }, { name: "person", label: "Contact person", type: "text", max: 160 }, { name: "phone", label: "Phone", type: "text", max: 30 }, { name: "alternative_phone", label: "Other phone", type: "text", max: 30 }, { name: "email", label: "Email", type: "email", max: 160 },
+      { name: "hours", label: "Hours", type: "text", max: 200 }, { name: "note", label: "Note", type: "text", max: 300, wide: true }, { name: "is_emergency", label: "Emergency number", type: "checkbox" }, confirm, source, position, status,
+    ] },
+  { key: "sections", module: "pages", table: "content_sections", title: "Page content", singular: "section", titleField: "title", description: "Text blocks on the About, council, library, waste, business and tourism pages.", folder: "pages",
+    search: ["title", "body"], order: { column: "sort_order", ascending: true }, filter: { field: "page", label: "Page", options: options(contentPages) },
+    columns: [{ field: "title", label: "Heading" }, { field: "page", label: "Page", kind: "label", labels: contentPages }, statusColumn],
+    fields: [
+      { name: "title", label: "Heading", type: "text", required: true, max: 160 }, { name: "page", label: "Page", type: "select", required: true, options: options(contentPages), initial: "about" }, { name: "body", label: "Text", type: "textarea", max: 20000, wide: true, hint: format }, { name: "links", label: "Links", type: "links", wide: true, hint: linksHint },
+      { name: "image_path", label: "Photo", type: "image", wide: true }, { name: "image_alt", label: "Photo description", type: "text", max: 300, wide: true }, { name: "source", label: "Source", type: "text", max: 240, wide: true }, confirm, position, status,
+    ] },
+  { key: "statistics", module: "pages", table: "statistics", title: "Facts and figures", singular: "figure", titleField: "label", description: "Figures shown on the About, council and investment pages, each with its source.",
+    search: ["label", "value"], order: { column: "sort_order", ascending: true }, filter: { field: "topic", label: "Topic", options: options(statisticTopics) },
+    columns: [{ field: "label", label: "Figure" }, { field: "topic", label: "Topic", kind: "label", labels: statisticTopics }, { field: "value", label: "Value" }, statusColumn],
+    fields: [
+      { name: "label", label: "Label", type: "text", required: true, max: 200 }, { name: "topic", label: "Topic", type: "select", required: true, options: options(statisticTopics), initial: "overview" }, { name: "value", label: "Value as shown", type: "text", required: true, max: 80 }, { name: "amount", label: "Value as a number", type: "number", hint: "Needed only for figures drawn as bars." },
+      { name: "note", label: "Note", type: "text", max: 400, wide: true }, { name: "source", label: "Source", type: "text", max: 240, wide: true }, confirm, position, status,
+    ] },
+  { key: "photos", module: "pages", table: "photos", title: "Photo gallery", singular: "photo", titleField: "title", description: "Photo albums. Publish only photos that the municipality may use.", folder: "pages",
+    search: ["title", "image_alt"], order: { column: "sort_order", ascending: true }, filter: { field: "album", label: "Album", options: same(photoAlbums) }, publicPath: () => "/gallery",
+    columns: [{ field: "title", label: "Title" }, { field: "album", label: "Album" }, { field: "credit", label: "Credit" }, statusColumn],
+    fields: [
+      { name: "title", label: "Title", type: "text", required: true, max: 160 }, { name: "album", label: "Album", type: "select", required: true, options: same(photoAlbums), initial: photoAlbums[0] }, { name: "image_path", label: "Photo", type: "image", required: true, wide: true }, { name: "image_alt", label: "Photo description", type: "text", required: true, max: 300, wide: true, hint: "Describe the photo for people who cannot see it. At least 10 characters." },
+      { name: "credit", label: "Credit", type: "text", max: 200 }, { name: "rights_confirmed", label: "Permission to use this photo is confirmed", type: "checkbox" }, source, position, status,
+    ] },
+  { key: "listings", module: "tourism", table: "tourism_listings", title: "Visitor listings", singular: "listing", titleField: "name", description: "Accommodation, tour operators and visitor information.",
+    search: ["name", "location"], order: { column: "sort_order", ascending: true }, filter: { field: "kind", label: "Type", options: options(listingKinds) }, publicPath: (r) => `/tourism/plan-your-visit?kind=${r.kind}`,
+    columns: [{ field: "name", label: "Name" }, { field: "kind", label: "Type", kind: "label", labels: listingKinds }, { field: "location", label: "Location" }, statusColumn],
+    fields: [
+      { name: "name", label: "Name", type: "text", required: true, max: 160 }, { name: "kind", label: "Type", type: "select", required: true, options: options(listingKinds), initial: "accommodation" }, { name: "description", label: "Description", type: "textarea", max: 600, wide: true }, { name: "location", label: "Location", type: "text", max: 200 }, { name: "phone", label: "Phone", type: "text", max: 30 }, { name: "email", label: "Email", type: "email", max: 160 }, { name: "website", label: "Website", type: "url", wide: true }, confirm, source, position, status,
+    ] },
 ];
 
 export const findResource = (key: string) => resources.find((r) => r.key === key);

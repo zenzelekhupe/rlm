@@ -15,7 +15,8 @@ export function formValues(fields: AdminField[], row?: Record<string, unknown>):
     if (v === null || v === undefined) return [f.name, ""];
     if (f.type === "datetime") return [f.name, toLocalInput(String(v))];
     if (f.type === "lines") return [f.name, (v as string[]).join("\n")];
-    if (f.type === "units") return [f.name, (v as { name: string; phone: string }[]).map((u) => `${u.name} | ${u.phone}`).join("\n")];
+    if (f.type === "units") return [f.name, (v as { name: string; phone: string; note?: string }[]).map((u) => [u.name, u.phone, u.note].filter(Boolean).join(" | ")).join("\n")];
+    if (f.type === "links") return [f.name, (v as { label: string; href: string }[]).map((l) => `${l.label} | ${l.href}`).join("\n")];
     return [f.name, String(v)];
   }));
 }

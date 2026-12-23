@@ -47,7 +47,7 @@ export default async function ResourceList({ params, searchParams }: Props) {
 
   return (
     <>
-      <AdminHeader title={r.title} intro={r.description}>{canWrite && !limited ? <Link href={`/admin/content/${key}/new`} className={smallPrimary}>Add {r.singular}</Link> : null}</AdminHeader>
+      <AdminHeader title={r.title} intro={r.description}>{canWrite && !limited && !r.fixed ? <Link href={`/admin/content/${key}/new`} className={smallPrimary}>Add {r.singular}</Link> : null}</AdminHeader>
       {search.deleted ? <Notice>The {r.singular} has been deleted.</Notice> : null}
       <div className="border border-line bg-white [&>form]:bg-white">
         <Filters path={`/admin/content/${key}`} query={q} placeholder={`Search ${r.title.toLowerCase()}`} filters={r.filter ? [{ name: "filter", label: r.filter.label, options: r.filter.options, value: chosen, any: "All" }] : []} />

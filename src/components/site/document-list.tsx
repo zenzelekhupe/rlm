@@ -20,7 +20,7 @@ export function DocumentList({ documents, heading: H = "h2" }: { documents: Docu
             <div>
               <H className="text-lg font-semibold leading-snug"><Link href={`/documents/${d.slug}`} className="decoration-gold-500 decoration-2 underline-offset-4 hover:underline">{d.title}</Link></H>
               {d.description ? <p className="text-muted">{d.description}</p> : null}
-              <p className="mt-1 flex flex-wrap gap-x-4 text-sm text-muted"><span>{documentCategories[d.category]}</span>{d.financial_year ? <span>{d.financial_year}</span> : null}{d.published_on ? <span>Published {formatDate(d.published_on)}</span> : null}{file?.size_bytes ? <span>{formatBytes(file.size_bytes)}</span> : null}</p>
+              <p className="mt-1 flex flex-wrap gap-x-4 text-sm text-muted"><span>{documentCategories[d.category]}</span>{d.financial_year ? <span>{d.financial_year}</span> : null}{d.published_on ? <span>{formatDate(d.published_on)}</span> : null}{file?.size_bytes ? <span>{formatBytes(file.size_bytes)}</span> : null}</p>
             </div>
             {file ? <a href={`/files/document/${file.id}`} target={file.external_url ? "_blank" : undefined} rel="noreferrer" className="text-link justify-self-start">Download<span className="sr-only"> {d.title}</span></a> : null}
           </li>

@@ -10,12 +10,12 @@ import { DisplayOptions } from "./accessibility-menu";
 import { SocialLinks } from "./social-links";
 import { useDismiss } from "./use-dismiss";
 
-function DesktopItem({ item, active, open, setOpen }: { item: NavItem; active: boolean; open: boolean; setOpen: (href: string | null) => void }) {
+function DesktopItem({ item, active, open, setOpen, end }: { item: NavItem; active: boolean; open: boolean; end: boolean; setOpen: (href: string | null) => void }) {
   const button = useRef<HTMLButtonElement>(null);
   const state = active ? "after:scale-x-100 text-navy-900" : "after:scale-x-0 hover:after:scale-x-100";
   const bar = "relative after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:origin-left after:bg-gold-500 after:transition-transform after:duration-200";
   if (!item.children) {
-    return <li className="flex"><Link href={item.href} aria-current={active ? "page" : undefined} className={`flex items-center px-2 min-[86rem]:px-2.5 ${bar} ${state}`}>{item.label}</Link></li>;
+    return <li className="flex"><Link href={item.href} aria-current={active ? "page" : undefined} className={`flex items-center text-nowrap px-1.5 min-[86rem]:px-2.5 ${bar} ${state}`}>{item.label}</Link></li>;
   }
   const id = `menu-${item.href.slice(1)}`;
   return (
@@ -24,11 +24,11 @@ function DesktopItem({ item, active, open, setOpen }: { item: NavItem; active: b
       onPointerEnter={(e) => e.pointerType === "mouse" && setOpen(item.href)}
       onPointerLeave={(e) => e.pointerType === "mouse" && setOpen(null)}
     >
-      <Link href={item.href} onClick={() => setOpen(null)} className="flex items-center pl-1.5 min-[86rem]:pl-2.5">{item.label}</Link>
-      <button ref={button} type="button" aria-expanded={open} aria-controls={id} aria-label={`${item.label} menu`} onClick={() => setOpen(open ? null : item.href)} className="grid w-6 place-items-center">
+      <Link href={item.href} onClick={() => setOpen(null)} className="flex items-center text-nowrap pl-1.5 min-[86rem]:pl-2.5">{item.label}</Link>
+      <button ref={button} type="button" aria-expanded={open} aria-controls={id} aria-label={`${item.label} menu`} onClick={() => setOpen(open ? null : item.href)} className="grid w-6 place-items-center max-[86rem]:w-5">
         <ChevronDown aria-hidden className={`size-3.5 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
       </button>
-      <ul id={id} className={`t-dropdown absolute left-0 top-full z-10 w-72 border-t-[3px] border-gold-500 bg-white py-2 shadow-xl ${open ? "is-open" : ""}`}>
+      <ul id={id} data-origin={end ? "top-right" : undefined} className={`t-dropdown absolute ${end ? "right-0" : "left-0"} top-full z-10 w-72 border-t-[3px] border-gold-500 bg-white py-2 shadow-xl ${open ? "is-open" : ""}`}>
         {item.children.map((c) => (
           <li key={c.href}><Link href={c.href} onClick={() => setOpen(null)} className="block px-5 py-2.5 font-medium text-ink hover:bg-navy-900 hover:text-white">{c.label}</Link></li>
         ))}
@@ -96,10 +96,10 @@ export function MainNav({ settings }: { settings: Record<string, string> }) {
   const closeMobile = () => setMobile(false);
 
   return (
-    <div ref={root} className="flex flex-1 items-stretch justify-end nav:justify-between nav:pl-[14rem] min-[86rem]:pl-[15rem]">
+    <div ref={root} className="flex flex-1 items-stretch justify-end nav:justify-between nav:pl-[14.75rem] min-[86rem]:pl-[15.25rem]">
       <nav aria-label="Main" className="hidden nav:flex">
         <ul className="flex whitespace-nowrap text-[0.875rem] font-semibold text-ink min-[86rem]:text-[0.9375rem]">
-          {navigation.map((item) => <DesktopItem key={item.href} item={item} active={section === item.href} open={menu === item.href} setOpen={setMenu} />)}
+          {navigation.map((item, i) => <DesktopItem key={item.href} item={item} end={i > navigation.length - 3} active={section === item.href} open={menu === item.href} setOpen={setMenu} />)}
         </ul>
       </nav>
       <div className="flex items-center gap-1">

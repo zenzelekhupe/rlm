@@ -1,26 +1,40 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { FigureRow, SourceLine } from "@/components/site/content-blocks";
 import { DocumentList, documentSelect } from "@/components/site/document-list";
 import { PageHeader } from "@/components/ui";
-import { must } from "@/lib/content";
+import { getStatistics, must } from "@/lib/content";
+import type { Enums } from "@/lib/database.types";
 import { publicDb } from "@/lib/supabase/public";
 
-export const metadata: Metadata = { title: "Budgets and annual reports", description: "Municipal budgets, adjustment budgets, annual reports and performance reports." };
+export const metadata: Metadata = { title: "Budgets and annual reports", description: "Municipal budgets, adjustment budgets, annual reports, financial reports and performance reports." };
+
+const groups: [Enums<"document_category">, string, string][] = [
+  ["budget", "Budgets", "What council approved to raise and spend each year."],
+  ["adjustment_budget", "Adjustment budgets", "Changes to the budget during the year."],
+  ["annual_report", "Annual reports", "What the municipality achieved and how it used its money."],
+  ["financial_report", "Financial reports", "Reports to council on income, spending and the budget."],
+  ["performance_report", "Performance reports", "Results against the targets of the year."],
+  ["valuation_roll", "Valuation rolls", "The property values on which rates are based."],
+];
 
 export default async function BudgetsPage() {
-  const docs = must(await publicDb.from("documents").select(documentSelect).in("category", ["budget", "adjustment_budget", "annual_report", "performance_report"]).order("financial_year", { ascending: false, nullsFirst: false }).order("title"));
-  const groups: [string, string[]][] = [["Budgets", ["budget"]], ["Adjustment budgets", ["adjustment_budget"]], ["Annual reports", ["annual_report"]], ["Performance reports", ["performance_report"]]];
+  const [stats, ...lists] = await Promise.all([
+    getStatistics(),
+    ...groups.map(([c]) => publicDb.from("documents").select(documentSelect, { count: "exact" }).eq("category", c).order("financial_year", { ascending: false, nullsFirst: false }).order("published_on", { ascending: false, nullsFirst: false }).order("title").limit(5)),
+  ]);
+  const budget = stats.filter((s) => s.topic === "budget");
   return (
     <>
       <PageHeader title="Budgets and annual reports" crumbs={[{ label: "Documents", href: "/documents" }, { label: "Budgets and annual reports" }]} intro="How the municipality raises and spends money, and what it delivered." />
       <div className="wrap mt-8">
-        <section className="grid gap-px border-y-2 border-navy-900 bg-line md:grid-cols-3">
-          {[["R7.957 billion", "total revenue"], ["R7.093 billion", "operating expenditure"], ["R449 million", "capital budget"]].map(([n, l]) => <div key={l} className="bg-white py-7 md:px-7 md:first:pl-0"><p className="tabular text-3xl font-semibold md:text-4xl">{n}</p><p className="mt-1 text-muted">{l}, 2026/27</p></div>)}
-        </section>
-        <p className="mt-3 text-sm text-muted">Source: <Link href="/documents/budget-speech-2026-27" className="text-link">Budget speech 2026/27</Link>.</p>
+        <FigureRow rows={budget} className="lg:grid-cols-3!" /><SourceLine rows={budget} />
         <div className="mt-16 space-y-16">
-          {groups.map(([title, cats]) => { const list = docs.filter((d) => cats.includes(d.category)); return list.length ? <section key={title} className="grid gap-x-14 gap-y-5 lg:grid-cols-[17rem_minmax(0,1fr)]"><h2 className="text-2xl font-semibold">{title}</h2><DocumentList documents={list} heading="h3" /></section> : null; })}
+          {groups.map(([category, title, intro], i) => { const list = must(lists[i]), total = lists[i].count ?? 0; return list.length ? (
+            <section key={category} className="grid gap-x-14 gap-y-5 lg:grid-cols-[17rem_minmax(0,1fr)]"><div><h2 className="text-2xl font-semibold">{title}</h2><p className="mt-2 text-muted">{intro}</p></div><div><DocumentList documents={list} heading="h3" />{total > list.length ? <p className="mt-5"><Link href={`/documents?category=${category}`} className="text-link">All {total} documents<span className="sr-only"> under {title.toLowerCase()}</span></Link></p> : null}</div></section>
+          ) : null; })}
         </div>
+        <p className="mt-14 max-w-3xl border-l-4 border-gold-500 bg-mist px-5 py-4">The official website has no separate annual financial statements. Ask the Budget and Treasury Office for them, or <Link href="/privacy-and-paia#paia" className="text-link">request a record</Link>.</p>
       </div>
     </>
   );

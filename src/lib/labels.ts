@@ -30,6 +30,32 @@ export const documentCategories: Record<Enums<"document_category">, string> = {
   annual_report: "Annual reports", budget: "Budgets", adjustment_budget: "Adjustment budgets", idp: "IDP documents", sdbip: "SDBIP",
   policy: "Policies", by_law: "By-laws", council_document: "Council documents", public_notice: "Public notices",
   performance_report: "Performance reports", procurement: "Procurement documents", strategic_plan: "Strategic plans",
+  sector_plan: "Sector plans", financial_report: "Financial statements and reports", performance_agreement: "Performance agreements and plans",
+  valuation_roll: "Valuation rolls", map: "Street maps", form: "Application forms", publication: "Newsletters and media releases", recruitment: "Recruitment archive",
+  tender_advert: "Tender adverts and documents", quotation: "Quotations", opening_register: "Tender opening registers", bid_award: "Awarded bids and deviations",
+};
+
+/** Supply chain records have their own archive page, so that they do not bury the other documents. */
+export const tenderArchive = ["tender_advert", "quotation", "opening_register", "bid_award"] as const satisfies Enums<"document_category">[];
+export const isTenderArchive = (category: string) => (tenderArchive as readonly string[]).includes(category);
+
+export const facilityKinds: Record<string, string> = {
+  library: "Libraries", community_centre: "Regional Community Centres", hall: "Community halls", sport: "Sports facilities", pool: "Swimming pools",
+  park: "Parks", cemetery: "Cemeteries", waste: "Waste sites", fire_station: "Fire stations", office: "Municipal offices",
+};
+export const facilityStatuses: Record<string, string> = { open: "Open", limited: "Limited use", closed: "Closed", unknown: "Status to be confirmed" };
+export const serviceGroups = ["Water and energy", "Waste and environment", "Roads and transport", "Accounts and property", "Planning and business", "Safety and licensing", "Community"];
+export const contactTopics = ["Emergencies", "Customer care", "Water and sanitation", "Electricity", "Roads and transport", "Waste and environment", "Accounts and payments", "Planning, housing and building", "Safety and licensing", "Community and libraries", "Business, tenders and jobs", "Council and administration"];
+export const listingKinds: Record<string, string> = { accommodation: "Accommodation", tour_operator: "Tour operators", information: "Visitor information" };
+export const photoAlbums = ["City and municipal buildings", "Council and community", "Infrastructure and service delivery", "Tourism and nature"];
+/** Pages whose text is managed under Page content. */
+export const contentPages: Record<string, string> = {
+  about: "About the municipality", strategy: "Vision, mission and priorities", council: "Council", mayor: "Office of the Executive Mayor", speaker: "Office of the Speaker", whip: "Office of the Single Whip",
+  libraries: "Libraries", business: "Business and investment", tourism: "Tourism",
+};
+export const statisticTopics: Record<string, string> = {
+  overview: "Overview", population: "Population", population_age: "Population by age", households: "Households", water_access: "Access to water", education: "Education", economy: "Economy", infrastructure: "Infrastructure",
+  health: "Health facilities", council_seats: "Council seats by party", district_seats: "District council seats", needs: "Community needs", budget: "Budget totals", capital_budget: "Capital budget",
 };
 
 export const tenderStatuses: Record<Enums<"tender_status">, string> = {
@@ -42,9 +68,10 @@ export const alertServices: Record<string, string> = {
   water: "Water", electricity: "Electricity", roads: "Roads", waste: "Waste", sewerage: "Sewerage", transport: "Transport", offices: "Municipal offices", other: "Other",
 };
 export const publishStatuses: Record<Enums<"publish_status">, string> = { draft: "Draft", published: "Published", archived: "Archived" };
+export const projectSectors: Record<string, string> = { water: "Water", sanitation: "Sanitation", electricity: "Electricity", roads: "Roads", transport: "Transport", community: "Community", other: "Other" };
 export const projectProgress: Record<string, string> = { planned: "Planned", in_progress: "In progress", completed: "Completed" };
 export const eventKinds: Record<string, string> = {
-  council_meeting: "Council meeting", idp_forum: "IDP forum", public_comment: "Public comment", community_meeting: "Community meeting",
+  council_meeting: "Council meeting", idp_forum: "IDP forum", public_comment: "Public comment", community_meeting: "Community meeting", municipal_event: "Municipal event",
 };
 export const roles: Record<Enums<"app_role">, string> = {
   super_admin: "Super Administrator", municipal_manager: "Municipal Manager", communications_officer: "Communications Officer", hr_officer: "HR Officer",

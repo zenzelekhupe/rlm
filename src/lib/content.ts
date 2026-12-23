@@ -21,8 +21,25 @@ export const getSettings = cache(async (): Promise<Settings> => {
 export const getDepartments = cache(async () =>
   must(await publicDb.from("departments").select("*").order("sort_order")));
 
-export type Unit = { name: string; phone: string };
-export const unitsOf = (d: Pick<Tables<"departments">, "units">) => (Array.isArray(d.units) ? (d.units as Unit[]) : []);
+export type Unit = { name: string; phone: string; note?: string };
+const unitList = (value: unknown) => (Array.isArray(value) ? (value as Unit[]) : []);
+export const unitsOf = (d: Pick<Tables<"departments">, "units">) => unitList(d.units);
+
+export type PageLink = { label: string; href: string };
+export const linksOf = (row: { links: unknown }) => (Array.isArray(row.links) ? (row.links as PageLink[]) : []);
+
+export const getServices = cache(async () => must(await publicDb.from("services").select("*").order("sort_order")));
+export const servicePhones = (s: Pick<Tables<"services">, "contacts">) => unitList(s.contacts);
+
+/** Text blocks that staff manage under Page content. */
+export const getSections = cache(async (page: string) =>
+  must(await publicDb.from("content_sections").select("*").eq("page", page).order("sort_order")));
+
+export const getStatistics = cache(async () => must(await publicDb.from("statistics").select("*").order("sort_order")));
+export type Statistic = Tables<"statistics">;
+
+/** Finds the office number for a contact by its name in the directory. */
+export const getContacts = cache(async () => must(await publicDb.from("contacts").select("*").order("sort_order").order("name")));
 
 /** Files published with the site live in /images; staff uploads live in the public media bucket. */
 export function mediaUrl(path: string | null) {

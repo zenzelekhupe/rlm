@@ -42,7 +42,7 @@ export async function signIn(form: FormData): Promise<ActionResult> {
 
 export async function signOut() {
   const db = await staffDb();
-  await db.auth.signOut();
+  await db.auth.signOut({ scope: "local" });
   redirect("/admin/login?signedout=1");
 }
 

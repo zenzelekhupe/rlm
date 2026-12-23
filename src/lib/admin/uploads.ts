@@ -12,7 +12,7 @@ const kinds: Record<string, { ext: string; bucket: "media" | "documents"; max: n
   "application/vnd.openxmlformats-officedocument.wordprocessingml.document": { ext: "docx", bucket: "documents", max: 50 },
   "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": { ext: "xlsx", bucket: "documents", max: 50 },
 };
-const folders: Record<string, Module> = { news: "news", tourism: "tourism", leadership: "leadership", library: "documents", notices: "notices", tenders: "tenders", vacancies: "vacancies" };
+const folders: Record<string, Module> = { news: "news", tourism: "tourism", leadership: "leadership", pages: "pages", departments: "departments", library: "documents", notices: "notices", tenders: "tenders", vacancies: "vacancies" };
 
 /** Issues a one-time upload link after checking the role. Storage policies check it again. */
 export async function createStaffUpload(folder: string, type: string, size: number): Promise<{ path?: string; url?: string; error?: string }> {

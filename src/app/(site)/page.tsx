@@ -4,8 +4,9 @@ import { Briefcase, FileSearch, FileText, Megaphone, MessageSquareWarning, Searc
 import { HomeHero, type Announcement } from "@/components/site/home-hero";
 import { AlertItem, NoticeItem, TenderItem } from "@/components/site/rows";
 import { Badge, DemoBadge, LinkButton, SectionTitle } from "@/components/ui";
-import { services } from "@/content/services";
-import { getSettings, mediaUrl, must } from "@/lib/content";
+import { ServiceIcon } from "@/components/site/service-icon";
+import { Portrait } from "@/components/site/person";
+import { getServices, getSettings, getStatistics, mediaUrl, must } from "@/lib/content";
 import { formatDate, formatRand, formatShortDate, telHref } from "@/lib/format";
 import { effectiveTenderStatus, eventKinds, projectProgress } from "@/lib/labels";
 import { publicDb } from "@/lib/supabase/public";
@@ -20,20 +21,26 @@ const quickTasks = [
 
 export default async function HomePage() {
   const now = new Date().toISOString();
-  const [settings, newsR, noticesR, alertsR, tendersR, vacanciesR, projectsR, attractionsR, eventsR] = await Promise.all([
+  const [settings, newsR, noticesR, alertsR, tendersR, vacanciesR, projectsR, attractionsR, eventsR, leadersR, services, stats] = await Promise.all([
     getSettings(),
     publicDb.from("news").select("slug, title, summary, category, published_at, image_path, image_alt, is_demo").order("is_featured", { ascending: false }).order("published_at", { ascending: false }).limit(5),
     publicDb.from("notices").select("slug, title, category, published_on, is_demo, notice_number").order("published_on", { ascending: false }).limit(4),
     publicDb.from("service_alerts").select("*").order("starts_at", { ascending: false }).limit(6),
-    publicDb.from("tenders").select("id, reference, title, closing_at, tender_status, is_demo, departments(name)").order("closing_at", { ascending: false }).limit(3),
+    publicDb.from("tenders").select("id, reference, title, closing_at, tender_status, is_demo, departments(name)").order("closing_at", { ascending: false }).limit(12),
     publicDb.from("vacancies").select("slug, title, closing_at, is_demo, reference").order("closing_at", { ascending: false }).limit(3),
     publicDb.from("projects").select("*").order("sort_order").limit(5),
     publicDb.from("attractions").select("slug, name, summary, image_path, image_alt").not("image_path", "is", null).order("sort_order").limit(6),
     publicDb.from("participation_events").select("*").order("starts_at", { ascending: false }).limit(3),
+    publicDb.from("leaders").select("*").in("leadership_group", ["political", "administration"]).order("sort_order"),
+    getServices(), getStatistics(),
   ]);
-  const news = must(newsR), notices = must(noticesR), tenders = must(tendersR), vacancies = must(vacanciesR);
+  const news = must(newsR), notices = must(noticesR), tenders = must(tendersR).map((t) => ({ t, open: effectiveTenderStatus(t) === "open" })).sort((a, b) => Number(b.open) - Number(a.open)).slice(0, 3).map(({ t }) => t), vacancies = must(vacanciesR);
   const alerts = must(alertsR).filter((a) => a.starts_at <= now && (!a.ends_at || a.ends_at > now)).slice(0, 2);
   const projects = must(projectsR), attractions = must(attractionsR), events = must(eventsR);
+  const leaders = must(leadersR), heads = [...leaders.filter((l) => l.leadership_group === "political"), ...leaders.filter((l) => l.leadership_group === "administration").slice(0, 1)];
+  const overview = stats.filter((s) => s.topic === "overview").slice(0, 3);
+  // The first two services of every group, so that the list covers the whole municipality.
+  const featured = services.filter((s) => services.filter((x) => x.service_group === s.service_group).indexOf(s) < 2);
   const urgent = alerts.find((a) => a.severity === "emergency" || a.severity === "disruption");
   const openVacancies = vacancies.filter((v) => v.closing_at > now);
   const [lead, ...moreNews] = news;
@@ -81,8 +88,8 @@ export default async function HomePage() {
           <p className="mt-5 font-serif text-xl leading-relaxed">Rustenburg Local Municipality serves more than half a million people across the city, its townships and its villages, from Phatsima in the west to Marikana in the east.</p>
           <p className="mt-4 text-muted">The municipality provides water, electricity, sanitation, refuse collection, roads and community services. Its council is made up of 45 ward councillors and 45 councillors elected from party lists.</p>
           <dl className="mt-8 grid grid-cols-3 border-y border-line py-6">
-            {[["562 031", "residents, Census 2022"], ["45", "wards"], ["3 423 km²", "municipal area"]].map(([n, l]) => (
-              <div key={l} className="flex flex-col-reverse justify-end border-line px-4 first:pl-0 not-first:border-l"><dt className="mt-1 text-sm leading-snug text-muted">{l}</dt><dd className="tabular whitespace-nowrap text-xl font-semibold sm:text-3xl">{n}</dd></div>
+            {overview.map((s) => (
+              <div key={s.id} className="flex flex-col-reverse justify-end border-line px-4 first:pl-0 not-first:border-l"><dt className="mt-1 text-sm leading-snug text-muted">{s.label}</dt><dd className="tabular whitespace-nowrap text-xl font-semibold sm:text-3xl">{s.value}</dd></div>
             ))}
           </dl>
           <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3"><LinkButton href="/about">About the municipality</LinkButton><Link href="/about/leadership" className="text-link">Meet the leadership</Link></div>
@@ -94,9 +101,9 @@ export default async function HomePage() {
           <div>
             <SectionTitle action={{ href: "/services", label: "All municipal services" }}>Municipal services</SectionTitle>
             <ul className="mt-8 grid border-t border-[#c9cfd8] sm:grid-cols-2 sm:gap-x-10">
-              {services.slice(0, 10).map(({ slug, name, summary, icon: Icon }) => (
+              {featured.map(({ slug, name, summary, icon }) => (
                 <li key={slug} className="group relative flex gap-4 border-b border-[#c9cfd8] py-5">
-                  <Icon aria-hidden strokeWidth={1.5} className="mt-0.5 size-7 shrink-0 text-navy-800" />
+                  <ServiceIcon name={icon} className="mt-0.5 size-7 shrink-0 text-navy-800" />
                   <div><h3 className="text-lg font-semibold leading-snug"><Link href={`/services/${slug}`} className="decoration-gold-500 decoration-2 underline-offset-4 after:absolute after:inset-0 group-hover:underline">{name}</Link></h3><p className="text-[0.9375rem] text-muted">{summary}</p></div>
                 </li>
               ))}
@@ -107,10 +114,21 @@ export default async function HomePage() {
             <p className="mt-3 text-navy-100">Log a water, electricity, road, refuse or sewer problem. You get a reference number to follow its progress.</p>
             <LinkButton href="/customer-care/report" variant="gold" className="mt-6 w-full">Report a problem</LinkButton>
             <LinkButton href="/customer-care/track" variant="outlineLight" className="mt-3 w-full">Track a complaint</LinkButton>
-            <p className="mt-7 border-t border-white/20 pt-5 text-sm text-navy-100">Prefer to call? Phone <a className="tabular font-semibold text-white underline" href={telHref(settings.customer_care)}>{settings.customer_care}</a> and choose option 2.</p>
+            <p className="mt-7 border-t border-white/20 pt-5 text-sm text-navy-100">Prefer to call? Phone <a className="tabular font-semibold text-white underline" href={telHref(settings.customer_care)}>{settings.customer_care}</a> and choose option 2, or use the <Link href="/contact/directory" className="font-semibold text-white underline">contact directory</Link>.</p>
           </aside>
         </div>
       </section>
+
+      {heads.length ? (
+        <section className="wrap mt-20 md:mt-28">
+          <SectionTitle action={{ href: "/about/leadership", label: "Mayoral Committee and offices" }}>Your municipal leaders</SectionTitle>
+          <ul className="mt-9 grid grid-cols-2 gap-x-5 gap-y-10 sm:gap-x-8 lg:grid-cols-4">
+            {heads.map((l) => (
+              <li key={l.id} className="group relative"><div className="overflow-hidden"><Portrait leader={l} className="aspect-4/5 w-full transition-transform duration-500 group-hover:scale-[1.02]" /></div><h3 className="mt-4 text-lg font-semibold leading-snug sm:text-xl"><Link href={l.leadership_group === "administration" ? "/about/municipal-manager" : "/about/leadership"} className="decoration-gold-500 decoration-2 underline-offset-4 after:absolute after:inset-0 group-hover:underline">{l.full_name}</Link></h3><p className="text-muted">{l.position}</p></li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       {lead ? (
         <section className="wrap mt-20 md:mt-28">
@@ -210,7 +228,7 @@ export default async function HomePage() {
           <h2 className="text-2xl font-semibold leading-tight sm:text-3xl md:text-[2.25rem]">Governance and transparency</h2>
           <p className="mt-4 max-w-xl font-serif text-xl leading-relaxed">You have a right to know how the municipality plans, spends and performs. Read the documents, or ask for a record under the Promotion of Access to Information Act.</p>
           <ul className="mt-7 grid border-t border-line sm:grid-cols-2 sm:gap-x-8">
-            {[["Integrated Development Plan", "/idp"], ["Budgets and annual reports", "/budgets-and-reports"], ["Council and ward councillors", "/about/council"], ["By-laws", "/documents?category=by_law"], ["Council minutes", "/documents?category=council_document"], ["Request information (PAIA)", "/privacy-and-paia#paia"]].map(([l, h]) => (
+            {[["Integrated Development Plan", "/idp"], ["Budgets and annual reports", "/budgets-and-reports"], ["Council and ward councillors", "/about/council"], ["Policies", "/documents?category=policy"], ["By-laws", "/documents?category=by_law"], ["Council minutes", "/documents?category=council_document"], ["Tender archive and awards", "/tenders/archive"], ["Request information (PAIA)", "/privacy-and-paia#paia"]].map(([l, h]) => (
               <li key={h} className="border-b border-line"><Link href={h} className="block py-4 font-semibold text-navy-800 decoration-gold-500 decoration-2 underline-offset-4 hover:underline">{l}</Link></li>
             ))}
           </ul>

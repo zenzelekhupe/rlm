@@ -4,13 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Activity, Bell, Briefcase, Building2, CalendarDays, ExternalLink, FileText, FolderKanban, Gavel, HardHat, Landmark, LayoutDashboard, LogOut, Mail, Megaphone, Menu, MessageSquareWarning, Mountain, Newspaper, Settings, ChartColumn, UserCog, Users, X, type LucideIcon } from "lucide-react";
+import { Activity, BedDouble, Bell, Briefcase, Building2, CalendarDays, ExternalLink, FileText, FolderKanban, Gavel, HardHat, Images, Landmark, LayoutDashboard, Library, LogOut, Map as MapIcon, Mail, Megaphone, Menu, MessageSquareWarning, Mountain, Newspaper, PanelsTopLeft, Phone, Settings, Sigma, ChartColumn, UserCog, Users, Wrench, X, type LucideIcon } from "lucide-react";
 import { cx } from "@/components/ui";
 import { signOut } from "@/lib/admin/session";
 
 const icons: Record<string, LucideIcon> = {
   dashboard: LayoutDashboard, complaints: MessageSquareWarning, messages: Mail, news: Newspaper, notices: Megaphone, alerts: Bell, tenders: Gavel, vacancies: Briefcase, documents: FileText,
-  projects: HardHat, participation: CalendarDays, tourism: Mountain, departments: Building2, leaders: Landmark, councillors: Users, users: UserCog, reports: ChartColumn, audit: Activity, settings: Settings,
+  projects: HardHat, participation: CalendarDays, tourism: Mountain, departments: Building2, leaders: Landmark, councillors: Users, wards: MapIcon, listings: BedDouble, services: Wrench, facilities: Library, contacts: Phone, sections: PanelsTopLeft, statistics: Sigma, photos: Images, users: UserCog, reports: ChartColumn, audit: Activity, settings: Settings,
 };
 export type NavGroup = { title: string; items: { href: string; label: string; icon: string; count?: number }[] };
 

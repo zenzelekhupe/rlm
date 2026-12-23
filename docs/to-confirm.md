@@ -1,13 +1,50 @@
 # Facts to confirm with the municipality
 
-The content comes from rustenburg.gov.za and other public sources, read in December 2026. These points were unclear or missing there.
+The content comes from rustenburg.gov.za, the documents published there and a few other public sources, read on 22 and 23 December 2026. These points were unclear, missing or contradicted by another source. The website shows "To be confirmed" beside most of them.
 
-- The spelling of the names of the Speaker and the Chief Whip.
-- Councillors for wards 4, 6, 16, 41, 43 and 45, which the public list leaves out.
-- Wards 7 and 42, where the list shows more than one name.
-- The Director of Planning and Human Settlement, who is not listed.
-- The starting times of council meetings.
-- The name and contact details of the Information Officer.
+## Council and officials
+
+- The official website still listed the previous council. The new council comes from the inaugural minutes of 24 November 2026, which list 90 sworn members. The official About page says 72 councillors.
+- The councillors of wards 1, 2, 13 and 14 were matched by inference.
+- The parties of the 45 proportional representation councillors are not published.
+- Spellings that differ between sources: Monaisa or Monaise, Seleke or Seleka, Phutu or Putu, Zumba or Zimba, Kelebogile or Keolebogile Malao, Ernistina or Ernestina Molefe.
+- The order of the Executive Mayor's first names (Thabang David or David Thabang) and the Speaker's (Reneilwe or Suzan Reneilwe).
+- The title of the Director of Local Economic Development (Mr or Ms).
+- The Director of Planning and Human Settlement, named only on a portrait.
+- The committee members for the new term, and the chair of the Municipal Public Accounts Committee, whose election was deferred.
+- The name and contact details of the Information Officer, and the starting times of council meetings.
+
+## Figures and statements
+
+- Vision: the adopted IDP 2026/27 says "A smart and environmentally friendly city". Posters from December 2026 leave out "smart", and the official About page has an older vision.
+- Population: the 2022 census counted 562 031. The IDP gives a mid-year estimate of 718 943, dated 2022 in one place and 2025 in another. Its male and female percentages are misprinted.
+- Capital budget 2026/27: R482.7 million in the IDP and R449 million in the budget speech. Own funds: R101.6 million or R71 million.
+- The daily water supply figures do not add up to the stated total.
+- The size of Kgaswane Mountain Reserve: 4 000 or 5 300 hectares.
+
+## Services and contacts
+
+- WhatsApp number: 060 543 6563 or 060 543 6626.
+- Community Development and Planning share the number 014 590 3310.
+- The official website prints an incomplete hotline number (0800 811 22) and an impossible number for Building Services. Both were left out.
+- Bins out by 07h00 or by 06h30.
+- Library hours, which the official website still describes as adapted for Covid-19.
+- The indigent income limit of R8 840, which dates from January 2025.
+- The credit control policy, which is a 2016 draft.
+- The corner on which the Old Town Hall stands, the reopening of the WA van Zyl Hall, and the addresses and 2026/27 season of the swimming pools.
+- The condition of sports grounds: the IDP says several were vandalised.
+- The list of facilities, which is shorter than the totals in the IDP.
+
+## Tenders and documents
+
 - Publication dates of tenders 0052, 0061 and 0113, and the closing time of 0052.
+- Tender RLM/BTO/112/2026/27 was withdrawn on 18 December 2026 and is to be advertised again in January 2027.
+- The official website lists two versions of the IDP 2026/27.
+- 30 documents listed on the official website open a "not found" page there and were not brought over.
+- The official website has no separate annual financial statements, and its Careers, Events and Land Use Scheme pages are empty.
+
+## Rights and legal text
+
+- Permission to use the municipal logo, the portraits and the photographs taken from the official website and newsletters. The image credits page lists them.
 - The privacy text and the PAIA section, which need legal approval.
-- Permission to use the municipal logo and the photographs listed on the image credits page.
+- The security certificate of the official website expires on 30 December 2026. Document links open files there, so they depend on its renewal.

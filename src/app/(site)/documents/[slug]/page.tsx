@@ -6,7 +6,7 @@ import { FileLink, PdfPreview } from "@/components/site/files";
 import { EmptyState, Facts, PageHeader } from "@/components/ui";
 import { must } from "@/lib/content";
 import { formatDate } from "@/lib/format";
-import { documentCategories } from "@/lib/labels";
+import { documentCategories, isTenderArchive } from "@/lib/labels";
 import { publicDb } from "@/lib/supabase/public";
 
 const getDocument = cache(async (slug: string) => must(await publicDb.from("documents").select("*, document_versions(*)").eq("slug", slug).limit(1))[0]);
@@ -20,15 +20,17 @@ export default async function DocumentPage({ params }: PageProps<"/documents/[sl
   const d = await getDocument((await params).slug);
   if (!d) notFound();
   const file = d.document_versions.find((v) => v.is_current);
-  const label = documentCategories[d.category];
+  const label = documentCategories[d.category], archive = isTenderArchive(d.category);
+  const home = archive ? { label: "Tender archive", href: "/tenders/archive" } : { label: "Documents", href: "/documents" };
+  const more = `${home.href}?category=${d.category}`;
   return (
     <>
-      <PageHeader title={d.title} crumbs={[{ label: "Documents", href: "/documents" }, { label, href: `/documents?category=${d.category}` }]} intro={d.description || undefined} />
+      <PageHeader title={d.title} crumbs={[...(archive ? [{ label: "Tenders", href: "/tenders" }] : []), home, { label, href: more }]} intro={d.description || undefined} />
       <div className="wrap mt-6 grid gap-x-16 gap-y-10 lg:grid-cols-[21rem_minmax(0,1fr)]">
         <div>
-          <Facts items={[["Category", label], ["Financial year", d.financial_year], ["Published", formatDate(d.published_on)], ["Version", file ? String(file.version) : null], ["About this version", file?.change_note]]} />
+          <Facts items={[["Category", label], ["Financial year", d.financial_year], ["Date", formatDate(d.published_on)], ["Version", file ? String(file.version) : null], ["About this version", file?.change_note], ["Original title", d.source_title && d.source_title !== d.title ? d.source_title : null], ["Source", file?.external_url ? "Official municipal website" : null]]} />
           {file ? <div className="mt-6"><FileLink file={{ href: `/files/document/${file.id}`, title: "Download this document", mime: file.mime_type, size: file.size_bytes, external: Boolean(file.external_url) }} /></div> : null}
-          <Link href={`/documents?category=${d.category}`} className="text-link mt-6 inline-block">More {label.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}</Link>
+          <Link href={more} className="text-link mt-6 inline-block">More {label.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}</Link>
         </div>
         {file?.mime_type === "application/pdf" ? <PdfPreview src={file.external_url ?? `/files/document/${file.id}?preview=1`} title={d.title} size={file.size_bytes} /> : <EmptyState title="A preview is not available for this file">Download it to open it on your device.</EmptyState>}
       </div>

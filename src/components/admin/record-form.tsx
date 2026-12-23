@@ -73,7 +73,7 @@ export function RecordForm({ resource, singular, id, fields, values, departments
     const value = values[f.name] ?? "";
     switch (f.type) {
       case "textarea": return <TextArea {...common} defaultValue={value} rows={f.max && f.max <= 600 ? 3 : 10} className={f.max && f.max <= 600 ? "min-h-20!" : ""} />;
-      case "lines": case "units": return <TextArea {...common} defaultValue={value} rows={6} />;
+      case "lines": case "units": case "links": return <TextArea {...common} defaultValue={value} rows={6} />;
       case "select": return <SelectField {...common} options={f.options!.some(([v]) => v === value) || !value ? f.options! : [[value, value], ...f.options!]} defaultValue={value} />;
       case "department": return <SelectField {...common} options={departments} placeholder="Not set" defaultValue={value} />;
       case "checkbox": return (

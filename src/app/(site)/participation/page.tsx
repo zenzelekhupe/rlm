@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PhoneList } from "@/components/site/content-blocks";
 import { DateBlock } from "@/components/site/rows";
 import { Badge, DemoBadge, EmptyState, PageHeader } from "@/components/ui";
-import { must } from "@/lib/content";
+import { getContacts, must } from "@/lib/content";
 import { formatDateTime } from "@/lib/format";
 import { eventKinds } from "@/lib/labels";
 import type { Tables } from "@/lib/database.types";
@@ -16,6 +17,7 @@ function Events({ events }: { events: Tables<"participation_events">[] }) {
 
 export default async function ParticipationPage() {
   const events = must(await publicDb.from("participation_events").select("*").order("starts_at", { ascending: false }).limit(40));
+  const offices = (await getContacts()).filter((c) => c.phone && ["Public participation and ward committees", "Office of the Speaker", "Integrated Development Plan"].includes(c.name));
   const now = new Date().toISOString();
   const upcoming = events.filter((e) => (e.ends_at ?? e.starts_at) >= now).reverse(), past = events.filter((e) => (e.ends_at ?? e.starts_at) < now);
   return (
@@ -27,7 +29,7 @@ export default async function ParticipationPage() {
           <section><h2 className="text-3xl font-semibold">Ways to take part</h2><dl className="mt-6 border-t border-line">{[["Ward meetings", "Your ward councillor and ward committee hold meetings to discuss local needs. Contact your councillor for dates."], ["IDP Representative Forum", "Community groups, businesses and residents discuss the priorities of the Integrated Development Plan."], ["Comment on drafts", "Draft budgets, by-laws and policies are published for comment before council decides."], ["Council meetings", "Ordinary council meetings are open to the public. Notices give the date and venue."], ["Petitions", "Hand petitions to the Office of the Speaker. Include your contact details and a clear request."]].map(([t, d]) => <div key={t} className="grid gap-x-8 border-b border-line py-5 sm:grid-cols-[14rem_1fr]"><dt className="text-lg font-semibold">{t}</dt><dd className="text-muted">{d}</dd></div>)}</dl></section>
           {past.length ? <section><h2 className="text-3xl font-semibold">Recent meetings</h2><Events events={past} /></section> : null}
         </div>
-        <aside className="self-start bg-mist p-7"><h2 className="text-xl font-semibold">Public participation unit</h2><p className="mt-3">Lesiba Morake, unit manager</p><p className="mt-2"><a href="tel:+27145903866" className="tabular text-link">014 590 3866</a></p><p className="mt-1"><a href="mailto:lmorake@rustenburg.gov.za" className="text-link break-all">lmorake@rustenburg.gov.za</a></p><h2 className="mt-8 text-xl font-semibold">Office of the Speaker</h2><p className="mt-3"><a href="tel:+27145903737" className="tabular text-link">014 590 3737</a></p><p className="mt-1"><a href="mailto:speaker@rustenburg.gov.za" className="text-link break-all">speaker@rustenburg.gov.za</a></p><p className="mt-7 border-t border-[#c9cfd8] pt-5"><Link href="/about/council" className="text-link">Find your ward councillor</Link></p></aside>
+        <aside className="self-start bg-mist p-7"><h2 className="text-xl font-semibold">Who to contact</h2><PhoneList items={offices.map((c) => ({ name: c.name, phone: c.phone!, note: c.email ?? undefined }))} className="mt-4 border-[#c9cfd8]" /><h2 className="mt-8 text-xl font-semibold">Documents and notices</h2><ul className="mt-3 space-y-2.5"><li><Link href="/notices?category=Public+participation" className="text-link">Public participation notices</Link></li><li><Link href="/documents?category=public_notice" className="text-link">Notices in the document library</Link></li><li><Link href="/idp" className="text-link">Integrated Development Plan</Link></li><li><Link href="/about/council" className="text-link">Find your ward councillor</Link></li></ul></aside>
       </div>
     </>
   );

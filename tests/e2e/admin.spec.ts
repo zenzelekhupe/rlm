@@ -45,7 +45,7 @@ test("a news story goes from draft to published to archived to deleted", async (
 test("a document gets a file, a second version, a preview and a restore", async ({ page, browser, request }) => {
   const title = `Test policy ${unique()}`;
   await page.goto("/admin/content/documents/new");
-  await page.getByLabel("Title").fill(title);
+  await page.getByLabel("Title", { exact: true }).fill(title);
   await page.getByLabel(/^Financial year/).fill("2026/2027");
   await page.getByLabel("Visibility").selectOption("published");
   await page.getByRole("button", { name: "Create document" }).click();
@@ -207,4 +207,34 @@ test("signing out ends the session", async ({ browser }) => {
   await expect(page.getByText("You have signed out.")).toBeVisible();
   await page.goto("/admin/complaints");
   await expect(page).toHaveURL(/\/admin\/login\?next=/);
+});
+
+test("a service and a contact are managed by staff and appear on the website", async ({ page, browser }) => {
+  const name = `Test service ${unique()}`;
+  await page.goto("/admin/content/services/new");
+  await page.getByLabel("Name", { exact: true }).fill(name);
+  await page.getByLabel("Summary").fill("A service for automated checks.");
+  await page.getByLabel("Visibility").selectOption("published");
+  await page.getByRole("button", { name: "Create service" }).click();
+  await expect(page.getByText("The service has been created.")).toBeVisible();
+  const visitor = await (await browser.newContext(signedOut)).newPage();
+  await visitor.goto("/services");
+  await visitor.getByRole("link", { name }).click();
+  await expect(visitor.getByRole("heading", { level: 1, name })).toBeVisible();
+  await page.getByRole("button", { name: "Delete", exact: true }).click();
+  await page.getByRole("button", { name: "Delete service" }).click();
+  await expect(page.getByText("The service has been deleted.")).toBeVisible();
+
+  const office = `Test office ${unique()}`;
+  await page.goto("/admin/content/contacts/new");
+  await page.getByLabel("Name of the office or line").fill(office);
+  await page.getByLabel(/^Phone/).fill("014 590 0000");
+  await page.getByLabel("Visibility").selectOption("published");
+  await page.getByRole("button", { name: "Create contact" }).click();
+  await expect(page.getByText("The contact has been created.")).toBeVisible();
+  await visitor.goto(`/contact/directory?q=${encodeURIComponent(office)}`);
+  await expect(visitor.getByRole("heading", { name: office })).toBeVisible();
+  await page.getByRole("button", { name: "Delete", exact: true }).click();
+  await page.getByRole("button", { name: "Delete contact" }).click();
+  await expect(page.getByText("The contact has been deleted.")).toBeVisible();
 });

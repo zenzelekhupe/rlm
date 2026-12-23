@@ -16,7 +16,8 @@ export default async function PanelLayout({ children }: { children: React.ReactN
   const groups: NavGroup[] = [
     { title: "", items: [{ href: "/admin", label: "Dashboard", icon: "dashboard" }, ...link("complaints", "/admin/complaints", "Complaints", "complaints", complaints?.count), ...link("messages", "/admin/messages", "Contact messages", "messages", messages?.count), ...link("reports", "/admin/reports", "Reports", "reports")] },
     { title: "Publishing", items: content(["news", "notices", "alerts", "tenders", "vacancies", "documents"]) },
-    { title: "Municipality", items: content(["departments", "leaders", "councillors", "projects", "participation", "tourism"]) },
+    { title: "Municipality", items: content(["departments", "leaders", "councillors", "wards", "projects", "participation", "tourism", "listings"]) },
+    { title: "Website content", items: content(["services", "facilities", "contacts", "sections", "statistics", "photos"]) },
     { title: "System", items: [...link("users", "/admin/users", "Users", "users"), ...link("audit", "/admin/audit", "Audit log", "audit"), ...link("settings", "/admin/settings", "Website settings", "settings")] },
   ].filter((g) => g.items.length);
   return <Shell groups={groups} name={staff.full_name} role={roles[staff.role]}>{children}</Shell>;

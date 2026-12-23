@@ -96,7 +96,8 @@ describe("admin editors", () => {
   it("only defines fields and columns that make sense together", () => {
     for (const r of resources) {
       expect(new Set(r.fields.map((f) => f.name)).size).toBe(r.fields.length);
-      expect(r.fields.some((f) => f.name === r.titleField)).toBe(true);
+      // A fixed list, such as the wards, may show a title that staff cannot change.
+      expect(r.fixed || r.fields.some((f) => f.name === r.titleField)).toBe(true);
       if (r.fields.some((f) => f.type === "image" || f.type === "pdf")) expect(r.folder).toBeTruthy();
     }
   });

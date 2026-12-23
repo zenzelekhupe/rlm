@@ -42,6 +42,9 @@ update public.profiles set must_change_password = false where email like 't-%@te
 insert into public.news (id, slug, title, summary, status, published_at) values
   ('bbbbbbbb-0000-0000-0000-000000000001', 't-draft', 'T draft', 'A test story', 'draft', now()), ('bbbbbbbb-0000-0000-0000-000000000002', 't-future', 'T future', 'A test story', 'published', now() + interval '2 days'),
   ('bbbbbbbb-0000-0000-0000-000000000003', 't-live', 'T live', 'A test story', 'published', now() - interval '1 day');
+insert into public.services (slug, name, service_group, summary, status) values ('t-draft', 'T draft service', 'Community', 'A test service', 'draft');
+insert into public.contacts (topic, name, phone, status) values ('Customer care', 'T draft contact', '0140000000', 'draft');
+insert into public.photos (title, album, image_path, image_alt, status) values ('T draft photo', 'Tourism and nature', '/images/x.jpg', 'A test picture', 'draft');
 insert into public.vacancies (id, slug, title, reference, closing_at, status, published_on, salary_text, salary_authorised) values
   ('bbbbbbbb-0000-0000-0000-000000000004', 't-vac', 'T vacancy', 'T/1', now() + interval '9 days', 'draft', current_date, 'R1', false);
 insert into public.attachments (id, vacancy_id, title, external_url) values ('bbbbbbbb-0000-0000-0000-000000000005', 'bbbbbbbb-0000-0000-0000-000000000004', 'T file', 'https://example.org/a.pdf');
@@ -70,6 +73,13 @@ select pg_temp.ok(pg_temp.try('select public.submit_complaint(''{}'')') = -1, 'p
 select pg_temp.ok(pg_temp.try('select public.complaint_report(current_date, current_date)') = -1, 'public cannot run complaint reports') \g /dev/null
 select pg_temp.ok(pg_temp.try('insert into storage.objects (bucket_id, name) values (''documents'', ''library/x.pdf'')') = -1, 'public cannot upload documents') \g /dev/null
 
+select pg_temp.ok((select count(*) > 25 from public.services) and not exists (select 1 from public.services where slug = 't-draft'), 'public sees published services only') \g /dev/null
+select pg_temp.ok(not exists (select 1 from public.contacts where name = 'T draft contact') and not exists (select 1 from public.photos where title = 'T draft photo'), 'public sees no draft contacts or photographs') \g /dev/null
+select pg_temp.ok(pg_temp.try('update public.facilities set name = ''x''') = -1 and pg_temp.try('delete from public.statistics') = -1 and pg_temp.try('insert into public.content_sections (page, title) values (''about'', ''x'')') = -1 and pg_temp.try('delete from public.tourism_listings') = -1, 'public cannot change facilities, figures, page text or listings') \g /dev/null
+select pg_temp.ok((select sum(total) from public.document_counts()) = (select count(*) from public.documents), 'document totals count what the public can see') \g /dev/null
+select pg_temp.ok(not exists (select 1 from public.search_site('draft service') where title = 'T draft service'), 'search does not reveal drafts') \g /dev/null
+select pg_temp.ok(exists (select 1 from public.search_site('library') where kind = 'Facility') and exists (select 1 from public.search_site('billing') where kind = 'Contact'), 'search finds facilities and contacts') \g /dev/null
+
 -- Accounts without a role ----------------------------------------------------------
 set local role authenticated;
 select pg_temp.become('aaaaaaaa-0000-0000-0000-000000000009') \g /dev/null
@@ -88,10 +98,14 @@ select pg_temp.ok((select count(*) = 3 from public.news where slug like 't-%'), 
 select pg_temp.ok(pg_temp.try('update public.news set title = ''T draft 2'' where slug = ''t-draft''') = 1, 'communications can edit news') \g /dev/null
 select pg_temp.ok(pg_temp.try('update public.tenders set title = ''x''') < 1, 'communications cannot edit tenders') \g /dev/null
 select pg_temp.ok((select count(*) = 0 from public.complaints), 'communications cannot read complaints') \g /dev/null
+select pg_temp.ok(pg_temp.try('update public.services set status = ''published'' where slug = ''t-draft''') = 1 and pg_temp.try('update public.contacts set note = ''x'' where name = ''T draft contact''') = 1 and pg_temp.try('delete from public.photos where title = ''T draft photo''') = 1, 'communications can manage services, contacts and photographs') \g /dev/null
+select pg_temp.ok(pg_temp.try('insert into storage.objects (bucket_id, name) values (''media'', ''pages/x.jpg'')') = 1, 'communications can upload page photographs') \g /dev/null
 select pg_temp.ok((select count(*) = 0 from public.vacancies where slug = 't-vac'), 'communications cannot see draft vacancies') \g /dev/null
 select pg_temp.become('aaaaaaaa-0000-0000-0000-000000000004') \g /dev/null
 select pg_temp.ok(pg_temp.try('update public.vacancies set status = ''published'' where slug = ''t-vac''') = 1, 'HR can publish a vacancy') \g /dev/null
 select pg_temp.ok(pg_temp.try('update public.news set title = ''x''') < 1, 'HR cannot edit news') \g /dev/null
+select pg_temp.ok(pg_temp.try('update public.services set name = ''x''') < 1 and pg_temp.try('update public.contacts set name = ''x''') < 1 and pg_temp.try('update public.statistics set value = ''x''') < 1, 'HR cannot edit services, contacts or figures') \g /dev/null
+select pg_temp.ok(pg_temp.try('insert into storage.objects (bucket_id, name) values (''media'', ''pages/y.jpg'')') = -1, 'HR cannot upload page photographs') \g /dev/null
 select pg_temp.ok(pg_temp.try('insert into storage.objects (bucket_id, name) values (''documents'', ''tenders/x.pdf'')') = -1, 'HR cannot upload tender files') \g /dev/null
 select pg_temp.ok(pg_temp.try('insert into storage.objects (bucket_id, name) values (''documents'', ''vacancies/x.pdf'')') = 1, 'HR can upload vacancy files') \g /dev/null
 select pg_temp.become('aaaaaaaa-0000-0000-0000-000000000005') \g /dev/null

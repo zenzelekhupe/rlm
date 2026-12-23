@@ -39,14 +39,14 @@ export default async function EditRecord({ params, searchParams }: Props) {
 
   return (
     <>
-      <AdminHeader back={{ href: `/admin/content/${key}`, label: r.title }} title={String(row[r.titleField])}>
+      <AdminHeader back={{ href: `/admin/content/${key}`, label: r.title }} title={r.fixed ? `${r.title.replace(/s$/, "")} ${row[r.titleField]}` : String(row[r.titleField])}>
         {row.status ? <PublishBadge status={String(row.status)} /> : null}
         {live && r.publicPath ? <a href={r.publicPath(row)} target="_blank" className={smallButton}>View on website</a> : null}
       </AdminHeader>
       {created ? <Notice>The {r.singular} has been created.{r.files ? " You can add files below." : ""}</Notice> : null}
       {key === "documents" && row.status === "published" && !versions?.data?.length ? <Notice tone="gold">This document is published but has no file yet.</Notice> : null}
       {canWrite ? (
-        <RecordForm key={String(row.updated_at ?? id)} resource={key} singular={r.singular} id={id} fields={r.fields} values={values} departments={departmentList} folder={r.folder} mediaBase={`${SUPABASE_URL}/storage/v1/object/public/media`} canDelete={!limited} />
+        <RecordForm key={String(row.updated_at ?? id)} resource={key} singular={r.singular} id={id} fields={r.fields} values={values} departments={departmentList} folder={r.folder} mediaBase={`${SUPABASE_URL}/storage/v1/object/public/media`} canDelete={!limited && !r.fixed} />
       ) : (
         <div className="border border-line bg-white p-6"><p className="mb-4 text-muted">Your role can read this {r.singular} but cannot change it.</p><Facts items={r.fields.map((f) => [f.label, <span key={f.name} className="whitespace-pre-line break-words">{f.type === "department" ? departmentList.find(([d]) => d === values[f.name])?.[1] : f.type === "checkbox" ? (values[f.name] === "true" ? "Yes" : "No") : f.options?.find(([v]) => v === values[f.name])?.[1] ?? values[f.name]}</span>])} /></div>
       )}
