@@ -293,5 +293,10 @@
   {"en": "Whole municipality", "tn": "Mmasepala otlhe", "af": "Hele munisipaliteit", "xh": "Umasipala wonke"},
   {"en": "In and around the city", "tn": "Mo toropong le mo tikologong", "af": "In en om die stad", "xh": "Esixekweni nakwiindawo ezisingqongileyo"},
   {"en": "Pay your account", "tn": "Duela akhaonto ya gago", "af": "Betaal jou rekening", "xh": "Hlawula i-akhawunti yakho"},
-  {"en": "Copying is blocked in this browser. Select the number to copy it.", "tn": "Go kopisa go thibetswe mo sebatling seno. Tlhopha nomoro go e kopisa.", "af": "Kopiëring is in hierdie blaaier geblokkeer. Merk die nommer om dit te kopieer.", "xh": "Ukukopa kuvaliwe kwesi sikhangeli. Khetha inombolo ukuze uyikope."}
+  {"en": "Copying is blocked in this browser. Select the number to copy it.", "tn": "Go kopisa go thibetswe mo sebatling seno. Tlhopha nomoro go e kopisa.", "af": "Kopiëring is in hierdie blaaier geblokkeer. Merk die nommer om dit te kopieer.", "xh": "Ukukopa kuvaliwe kwesi sikhangeli. Khetha inombolo ukuze uyikope."},
+  {"en": "Pictures of Rustenburg", "tn": "Ditshwantsho tsa Rustenburg", "af": "Foto's van Rustenburg", "xh": "Imifanekiso yaseRustenburg"},
+  {"en": "On Facebook, {date}", "tn": "Mo Facebook, {date}", "af": "Op Facebook, {date}", "xh": "KuFacebook, {date}"},
+  {"en": "Photo: {credit}", "tn": "Senepe: {credit}", "af": "Foto: {credit}", "xh": "Ifoto: {credit}"},
+  {"en": "Previous picture", "tn": "Setshwantsho se se fetileng", "af": "Vorige foto", "xh": "Umfanekiso odlulileyo"},
+  {"en": "Next picture", "tn": "Setshwantsho se se latelang", "af": "Volgende foto", "xh": "Umfanekiso olandelayo"}
 ]

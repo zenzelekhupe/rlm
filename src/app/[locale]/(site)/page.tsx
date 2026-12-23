@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "@/i18n/link";
 import { Banknote, Briefcase, FileSearch, FileText, Megaphone, MessageSquareWarning, SearchCheck, TriangleAlert } from "lucide-react";
 import { HomeHero, type Announcement } from "@/components/site/home-hero";
+import { CitySlideshow } from "@/components/site/city-slideshow";
 import { BankingCard } from "@/components/site/banking-details";
 import { PlacesMap } from "@/components/site/map/municipal-map";
 import { NewsMagazine } from "@/components/site/news/news-magazine";
@@ -10,6 +10,7 @@ import { Badge, DemoBadge, LinkButton, SectionTitle } from "@/components/ui";
 import { ServiceIcon } from "@/components/site/service-icon";
 import { PlacePanels } from "@/components/site/place-panels";
 import { Portrait } from "@/components/site/person";
+import { getCityPhotos } from "@/lib/city-photos";
 import { must } from "@/lib/content";
 import { getServices, getSettings, getStatistics } from "@/i18n/content";
 import { telHref } from "@/lib/format";
@@ -32,7 +33,7 @@ const quickTasks = [
 export default async function HomePage() {
   const { t, rich, rows, formatDate, formatShortDate, formatRand } = await getI18n();
   const now = new Date().toISOString();
-  const [settings, newsR, noticesR, alertsR, tendersR, vacanciesR, projectsR, attractionsR, eventsR, leadersR, services, stats, newsGroups] = await Promise.all([
+  const [settings, newsR, noticesR, alertsR, tendersR, vacanciesR, projectsR, attractionsR, eventsR, leadersR, services, stats, newsGroups, cityPhotos] = await Promise.all([
     getSettings(),
     publicDb.from("news").select("slug, title, published_at").order("is_featured", { ascending: false }).order("published_at", { ascending: false }).limit(1),
     publicDb.from("notices").select("slug, title, category, published_on, is_demo, notice_number").order("published_on", { ascending: false }).limit(4),
@@ -43,7 +44,7 @@ export default async function HomePage() {
     publicDb.from("attractions").select("slug, name, category, summary, location, image_path, image_alt, within_municipality").not("image_path", "is", null).order("sort_order").limit(7),
     publicDb.from("participation_events").select("*").order("starts_at", { ascending: false }).limit(3),
     publicDb.from("leaders").select("*").in("leadership_group", ["political", "administration"]).order("sort_order"),
-    getServices(), getStatistics(), getNewsGroups(),
+    getServices(), getStatistics(), getNewsGroups(), getCityPhotos(),
   ]);
   const news = rows("news", must(newsR)), notices = rows("notices", must(noticesR)), tenders = rows("tenders", must(tendersR)).map((x) => ({ x, open: effectiveTenderStatus(x) === "open" })).sort((a, b) => Number(b.open) - Number(a.open)).slice(0, 3).map(({ x }) => x), vacancies = rows("vacancies", must(vacanciesR));
   const alerts = rows("service_alerts", must(alertsR)).filter((a) => a.starts_at <= now && (!a.ends_at || a.ends_at > now)).slice(0, 2);
@@ -90,10 +91,7 @@ export default async function HomePage() {
       ) : null}
 
       <section className="wrap mt-20 grid gap-x-16 gap-y-12 md:mt-28 lg:grid-cols-[1.05fr_1fr] lg:items-center">
-        <div className="relative pb-10 pr-8 sm:pr-24">
-          <Image src="/images/municipal-offices.jpg" alt={t("Missionary Mpheni House, the head office of the municipality")} width={1100} height={790} sizes="(min-width: 1024px) 48vw, 100vw" className="aspect-4/3 w-full object-cover" />
-          <Image src="/images/waterfall.jpg" alt={t("Walkers below a waterfall in the Magaliesberg")} width={420} height={420} sizes="260px" className="absolute bottom-0 right-0 aspect-square w-2/5 max-w-64 border-8 border-white object-cover" />
-        </div>
+        <CitySlideshow {...cityPhotos} />
         <div>
           <h2 className="text-3xl font-semibold leading-tight md:text-[2.6rem]">{t("A platinum city at the foot of the Magaliesberg")}</h2>
           <p className="mt-5 font-serif text-xl leading-relaxed">{t("Rustenburg Local Municipality serves more than half a million people across the city, its townships and its villages, from Phatsima in the west to Marikana in the east.")}</p>

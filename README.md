@@ -57,6 +57,8 @@ The browser tests need the local database and the test staff from `scripts/seed-
 | `supabase/seed_places.sql` | Places to visit, their types and photos |
 | `src/content/places.ts` | Positions of the libraries and other places on the maps, and places run by others such as police stations |
 | `src/components/site/map` | The dotted map. `raster.ts` holds the outline, towns and main roads |
+| `src/content/photo-places.ts` | Which gallery photos the homepage slideshow leaves out, and which show the same place |
+| `docs/facebook-photos.md` | How the slideshow takes photos from the municipality's Facebook page |
 | `src/content/file-photos.ts` | Which file photo a notice, project, meeting, vacancy or tender gets |
 | `supabase/seed_demo.sql` | Clearly labelled demonstration complaints |
 | `supabase/preview/schema.sql` | Read-only copy of the content tables for online previews |

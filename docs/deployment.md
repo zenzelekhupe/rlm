@@ -22,6 +22,7 @@ Import the repository and set these variables for Production and Preview:
 | `NEXT_PUBLIC_SUPABASE_URL` | Project URL |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Publishable key |
 | `SUPABASE_SECRET_KEY` | Secret key. Mark it as sensitive. Never give it a `NEXT_PUBLIC_` name |
+| `FACEBOOK_PAGE_TOKEN` | Optional. Page access token for the photos of the homepage slideshow. Mark it as sensitive. See [facebook-photos.md](facebook-photos.md) |
 | `NEXT_PUBLIC_SITE_URL` | The address of the website |
 | `NEXT_PUBLIC_OFFICIAL_SITE` | Leave out, or `false`, for a preview |
 
